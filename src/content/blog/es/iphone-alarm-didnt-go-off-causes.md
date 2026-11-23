@@ -2,7 +2,7 @@
 title: "¿La alarma del iPhone no sonó? Las 7 causas reales"
 description: "La alarma de tu iPhone nunca sonó. Las siete causas que de verdad lo explican, cómo comprobar cada una esta noche y cuáles le toca arreglar a Apple."
 pubDate: 2026-08-31T08:00:00-04:00
-updatedDate: 2026-11-07T12:00:00-05:00
+updatedDate: 2026-11-13T12:00:00-05:00
 heroImage: ../../../assets/blog/iphone-alarm-didnt-go-off-causes/hero.jpg
 heroImageAlt: "Ilustración plana de un iPhone en silencio, boca arriba sobre una mesita de noche al amanecer, iluminado por una luz coral y ámbar en un dormitorio de índigo profundo."
 category: tips-and-tricks

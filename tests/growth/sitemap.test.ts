@@ -86,16 +86,26 @@ test('priority ranks by page type and is the same in every language', () => {
   }
 });
 
-test('lastmod comes from the built post, the newest post per index, and the legal stamps', () => {
+test('lastmod comes from the built post or feature page, the newest page per index, and the stamps', () => {
   const dist = mkdtempSync(join(tmpdir(), 'sitemap-'));
   const post = (file: string, modified: string) => {
     mkdirSync(join(dist, file, '..'), { recursive: true });
     writeFileSync(join(dist, file), `<head><meta property="article:modified_time" content="${modified}" /></head>`);
   };
+  const feature = (file: string, updated: string) => {
+    mkdirSync(join(dist, file, '..'), { recursive: true });
+    writeFileSync(
+      join(dist, file),
+      `<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","dateModified":"${updated}"}]}</script>`,
+    );
+  };
   try {
     post('blog/old.html', '2026-08-01T23:00:00.000Z');
     post('blog/new.html', '2026-09-10T23:00:00.000Z');
     post('es/blog/old.html', '2026-08-15T23:00:00.000Z');
+    feature('features/loud-alarm-clock.html', '2026-11-13');
+    feature('features/math-alarm-clock.html', '2026-11-07');
+    feature('es/features/object-scan-alarm.html', '2026-11-07');
 
     assert.equal(sitemapLastmod(url('/blog/old'), dist)?.toISOString(), '2026-08-01T23:00:00.000Z');
     assert.equal(sitemapLastmod(url('/es/blog/old'), dist)?.toISOString(), '2026-08-15T23:00:00.000Z');
@@ -105,8 +115,17 @@ test('lastmod comes from the built post, the newest post per index, and the lega
 
     assert.equal(sitemapLastmod(url('/privacy'), dist)?.toISOString().slice(0, 10), PRIVACY.lastUpdated);
     assert.equal(sitemapLastmod(url('/terms'), dist)?.toISOString().slice(0, 10), SITE.lastUpdated);
-    for (const path of ['/', '/es', '/support', '/features', '/es/features/object-scan-alarm']) {
-      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
+    // A feature page carries its own updatedDate; a hub moves with its newest page, in its own language only.
+    assert.equal(sitemapLastmod(url('/features/loud-alarm-clock'), dist)?.toISOString(), '2026-11-13T17:00:00.000Z');
+    assert.equal(sitemapLastmod(url('/features/math-alarm-clock'), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
+    assert.equal(sitemapLastmod(url('/es/features/object-scan-alarm'), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
+    assert.equal(sitemapLastmod(url('/features'), dist)?.toISOString(), '2026-11-13T17:00:00.000Z');
+    assert.equal(sitemapLastmod(url('/es/features'), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
+    for (const path of ['/', '/es', '/support']) {
+      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-11-13T17:00:00.000Z', path);
+    }
+    for (const path of ['/es/support', '/press', '/compare/wakesharp-vs-alarmy']) {
+      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-11-07T17:00:00.000Z', path);
     }
     assert.equal(sitemapLastmod(url('/about'), dist)?.toISOString(), '2026-10-23T16:00:00.000Z');
     // No recorded date means no lastmod, never a guessed one.

@@ -25,8 +25,13 @@ import STORE from '../src/data/store-assets.json';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src', 'content', 'features');
-/** The date stamped on every page: when the copy was last checked against the apps. */
+/**
+ * The date stamped on every page: when the copy was last checked against the
+ * apps. A page whose own copy changed later carries that day as `updated`
+ * below; the later of the two wins, so a newer RELEASE.checked supersedes it.
+ */
 const UPDATED = RELEASE.checked;
+const updatedDate = (page) => (page.updated && page.updated > UPDATED ? page.updated : UPDATED);
 const CHECK = process.argv.includes('--check');
 const LENIENT = process.argv.includes('--lenient');
 /** The seven languages the store artwork exists in (src/lib/store-assets.ts); the rest show the English frames. */
@@ -42,7 +47,8 @@ const artworkLocale = (code) => (['en', 'es', 'ru', 'tr', 'de', 'fr', 'ar'].incl
  * scripts/import-store.mjs) and the refresh `screens` text that describes it.
  */
 const PAGES = [
-  { slug: 'loud-alarm-clock', order: 0, feature: 0, screen: 'tones', missions: [], intro: (r) => r.loud, check: (r) => r.volume },
+  // updated 2026-11-13: Loud is an iPhone sound category while Google Play serves 2.9.
+  { slug: 'loud-alarm-clock', order: 0, feature: 0, screen: 'tones', missions: [], updated: '2026-11-13', intro: (r) => r.loud, check: (r) => r.volume },
   { slug: 'object-scan-alarm', order: 1, feature: 1, screen: 'scan', missions: ['object_scan'], intro: (r) => r.scan, check: (r) => r.backup },
   { slug: 'math-alarm-clock', order: 2, feature: 2, screen: 'missions', missions: ['math_sprint'], intro: (r) => r.missionsIntro, check: (r) => r.repeat },
   { slug: 'puzzle-alarm-clock', order: 3, feature: 3, screen: 'missions', missions: ['memory_match', 'sequence_recall', 'colour_clash', 'type_quote', 'name_five', 'surprise'], bullets: true, intro: (r) => r.missionsIntro, check: (r) => r.repeat },
@@ -80,7 +86,7 @@ function render(locale, page) {
     `translationOf: ${quote(page.slug)}`,
     `order: ${page.order}`,
     `missions: [${page.missions.map(quote).join(', ')}]`,
-    `updatedDate: ${quote(UPDATED)}`,
+    `updatedDate: ${quote(updatedDate(page))}`,
     `release: ${quote(RELEASE.version)}`,
     `screenshot: ${quote(screenshot)}`,
     `screenshotAlt: ${quote(r.screens[page.screen])}`,

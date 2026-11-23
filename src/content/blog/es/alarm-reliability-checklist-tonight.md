@@ -3,7 +3,7 @@ title: "La lista de 6 puntos de esta noche para una alarma que de verdad suene"
 seoTitle: "Cómo asegurarte de que tu alarma suene: lista de 6 puntos"
 description: "Seis comprobaciones antes de dormir para que tu alarma suene de verdad: volumen, permisos, No molestar, límites de batería, el cargador y un respaldo."
 pubDate: 2026-08-31T19:00:00-04:00
-updatedDate: 2026-09-24T12:00:00-04:00
+updatedDate: 2026-11-13T12:00:00-05:00
 heroImage: ../../../assets/blog/alarm-reliability-checklist-tonight/hero.jpg
 heroImageAlt: "Ilustración plana de un teléfono cargándose en una mesita de noche, con una pequeña lista de comprobación flotando a su lado, en coral y ámbar sobre índigo profundo."
 category: tips-and-tricks

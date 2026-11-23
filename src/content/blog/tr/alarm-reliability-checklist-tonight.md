@@ -3,7 +3,7 @@ title: "Gerçekten Çalan Bir Alarm İçin Bu Gecenin 6 Maddelik Kontrol Listesi
 seoTitle: "Alarmın Çaldığından Emin Olun: 6 Maddelik Kontrol Listesi"
 description: "Alarmınızın gerçekten çalması için yatmadan önce altı kontrol: ses düzeyi, izinler, Rahatsız Etmeyin, pil kısıtlamaları, şarj ve bir yedek alarm."
 pubDate: 2026-08-31T19:00:00-04:00
-updatedDate: 2026-09-24T12:00:00-04:00
+updatedDate: 2026-11-13T12:00:00-05:00
 heroImage: ../../../assets/blog/alarm-reliability-checklist-tonight/hero.jpg
 heroImageAlt: "Gece komodinde şarj olan bir telefonun düz çizimi; yanında küçük bir kontrol listesi süzülüyor, koyu çivit mavisi üzerine mercan ve kehribar tonlarında."
 category: tips-and-tricks

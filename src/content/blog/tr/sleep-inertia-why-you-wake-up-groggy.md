@@ -3,7 +3,7 @@ title: "Uyku Ataleti: Neden Sersem Uyanırsınız (ve Nasıl Zinde Uyanırsını
 seoTitle: "Uyku Ataleti: Neden Sersem Uyanırsınız ve Ne Yapmalı"
 description: "Beyniniz uyandıktan sonra tam açılmak için 15 ila 60 dakika ister. İşte uyku ataletinin bilimi ve sersemlik penceresini gerçekten kısaltan şeyler."
 pubDate: 2026-08-27T12:00:00-04:00
-updatedDate: 2026-09-28T12:00:00-04:00
+updatedDate: 2026-11-13T12:00:00-05:00
 heroImage: ../../../assets/blog/sleep-inertia-why-you-wake-up-groggy/hero.jpg
 heroImageAlt: "Şafakta yatağın kenarında oturan sersem bir kişinin, pencereden sızan gün doğumu ışığında parlayan telefonuna uzanışını gösteren çizim."
 category: sleep-science

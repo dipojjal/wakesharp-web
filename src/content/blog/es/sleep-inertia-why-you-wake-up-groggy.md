@@ -3,7 +3,7 @@ title: "Inercia del sueño: por qué despiertas atontado (y cómo despertar lúc
 seoTitle: "Inercia del sueño: por qué despiertas atontado y qué hacer"
 description: "Tu cerebro tarda de 15 a 60 minutos en arrancar del todo después de despertar. La ciencia de la inercia del sueño y lo que de verdad acorta esa niebla."
 pubDate: 2026-08-27T12:00:00-04:00
-updatedDate: 2026-09-28T12:00:00-04:00
+updatedDate: 2026-11-13T12:00:00-05:00
 heroImage: ../../../assets/blog/sleep-inertia-why-you-wake-up-groggy/hero.jpg
 heroImageAlt: "Ilustración de una persona atontada sentada en el borde de la cama al amanecer, alargando la mano hacia un teléfono iluminado mientras la luz del alba entra por la ventana."
 category: sleep-science

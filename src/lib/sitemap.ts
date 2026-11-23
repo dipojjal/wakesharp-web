@@ -83,26 +83,48 @@ function postModified(file: string): Date {
   return new Date(match[1]);
 }
 
+const FEATURE_MODIFIED = /"dateModified":"(\d{4}-\d{2}-\d{2})"/;
+
+/**
+ * A built feature page's own updatedDate, which FeaturePage writes into its
+ * WebPage JSON-LD (scripts/build-feature-pages.mjs sets it). Read at 17:00 UTC,
+ * the time of day the hand-set stamps below use.
+ */
+function featureModified(file: string): Date {
+  const match = FEATURE_MODIFIED.exec(readFileSync(file, 'utf8'));
+  if (!match) throw new Error(`${file} has no dateModified`);
+  return new Date(`${match[1]}T17:00:00Z`);
+}
+
+/** The latest `modified` among the pages built in `dir`. */
+function newest(dir: string, modified: (file: string) => Date): Date {
+  const pages = readdirSync(dir).filter((f) => f.endsWith('.html'));
+  return new Date(Math.max(...pages.map((f) => modified(join(dir, f)).getTime())));
+}
+
 /**
  * <lastmod>, only where the site records when a page changed: a post's
- * modified time, a blog index's newest post, the legal pages' stamped dates.
- * Every other page gets none rather than a guess - Google stops trusting
- * lastmod on a site whose dates turn out to be wrong. Reads the built pages,
- * so `distDir` must already hold them (true when @astrojs/sitemap runs).
+ * modified time, a blog index's newest post, a feature page's updatedDate, the
+ * feature hub's newest page, the legal pages' stamped dates and the hand-set
+ * stamps below. Every other page gets none rather than a guess - Google stops
+ * trusting lastmod on a site whose dates turn out to be wrong. Reads the built
+ * pages, so `distDir` must already hold them (true when @astrojs/sitemap runs).
  */
 export function sitemapLastmod(page: string, distDir: string): Date | undefined {
   const [prefix, path] = splitLocale(page);
+  // 2026-11-13: the homepage's Loud section says Loud is iPhone-only while Google Play serves 2.9,
+  // and the English support page's guide list shows the posts' new headlines.
+  if (path === '/' || (path === '/support' && prefix === '')) return new Date('2026-11-13T17:00:00Z');
   // 2026-11-07: the bold store screenshots, the 2.29 in-app screens and the $29.99 yearly price.
-  if (path === '/' || path === '/features' || path.startsWith('/features/') || path === '/support' || path === '/press' || path === '/compare/wakesharp-vs-alarmy') return new Date('2026-11-07T17:00:00Z');
+  if (path === '/support' || path === '/press' || path === '/compare/wakesharp-vs-alarmy') return new Date('2026-11-07T17:00:00Z');
   if (path === '/about') return new Date('2026-10-23T16:00:00Z');
   if (path === '/privacy') return new Date(PRIVACY.lastUpdated);
   if (path === '/terms') return new Date(SITE.lastUpdated);
+  if (path.startsWith('/features/')) return featureModified(join(distDir, `${prefix}${path}.html`));
+  // The hub lists every feature page in its language, with its title and description.
+  if (path === '/features') return newest(join(distDir, prefix, 'features'), featureModified);
   if (path.startsWith('/blog/')) return postModified(join(distDir, `${prefix}${path}.html`));
-  if (path === '/blog') {
-    // Each language's index lists exactly its own live posts: the files built here.
-    const dir = join(distDir, prefix, 'blog');
-    const posts = readdirSync(dir).filter((f) => f.endsWith('.html'));
-    return new Date(Math.max(...posts.map((f) => postModified(join(dir, f)).getTime())));
-  }
+  // Each language's index lists exactly its own live posts: the files built here.
+  if (path === '/blog') return newest(join(distDir, prefix, 'blog'), postModified);
   return undefined;
 }

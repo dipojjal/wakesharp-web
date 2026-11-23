@@ -2,7 +2,7 @@
 title: "iPhone Alarmı Çalmadı mı? 7 Gerçek Neden"
 description: "iPhone alarmınız hiç çalmadı. Bunu gerçekten açıklayan yedi neden, her birini bu gece nasıl kontrol edeceğiniz ve hangilerinin Apple'a kaldığı."
 pubDate: 2026-08-31T08:00:00-04:00
-updatedDate: 2026-11-07T12:00:00-05:00
+updatedDate: 2026-11-13T12:00:00-05:00
 heroImage: ../../../assets/blog/iphone-alarm-didnt-go-off-causes/hero.jpg
 heroImageAlt: "Şafakta komodinin üstünde yüzü yukarı bakacak şekilde duran sessiz bir iPhone'un düz çizimi; koyu çivit mavisi bir yatak odasında mercan ve kehribar ışığıyla aydınlatılmış."
 category: tips-and-tricks

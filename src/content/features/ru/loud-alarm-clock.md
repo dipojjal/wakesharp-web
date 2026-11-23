@@ -7,7 +7,7 @@ lang: "ru"
 translationOf: "loud-alarm-clock"
 order: 0
 missions: []
-updatedDate: "2026-11-07"
+updatedDate: "2026-11-13"
 release: "2.30"
 screenshot: "../../../assets/store/2.29/ru/tones.webp"
 screenshotAlt: "Категория громких звуков"
