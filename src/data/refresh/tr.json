@@ -1,6 +1,6 @@
 {
   "releaseNotice": "WakeSharp 2.30 App Store’da yayında. Google Play’de 2.9 sürümü var, bu yüzden burada anlatılan bazı özellikler şimdilik yalnızca iPhone’da. Son güncellemeyi App Store veya Google Play’den indirin.",
-  "hero": "Yüksek Ses kategorisinden bir ses seç, ardından alarm çalınca ne yapacağına karar ver. Birkaç matematik sorusu çöz, bir şişeyi tara veya yürüyüş göreviyle hareket et.",
+  "hero": "Alarmınız çaldığında WakeSharp size bitirmeniz gereken bir görev verir: bir nesneyi bulup tarayın, iPhone’unuzun kamerasıyla sayılan squat ya da şınav yapın, biraz yürüyün veya birkaç matematik problemi çözün. Ertelerseniz, görev bitene kadar bir dakika içinde yeniden çalar.",
   "loudTitle": "Dikkatini çekecek bir sesle başla",
   "loud": "iPhone’da Yüksek Ses, alarmın ses seçicisindeki bir kategoridir. Sesleri dinle ve bu alarm için istediğini kaydet. Seçtiğin sesi kullanılabilir herhangi bir görevle eşleştirebilirsin. Google Play’de 2.9 sürümü var ve bu sürümde Yüksek Ses kategorisi henüz yok; Android’de mevcut sesleri dinle ve en çok dikkatini çekeni seç.",
   "volume": "iPhone’da sistem alarmının sesini iOS yönetir. Yüksek sesli bir ton bu ayarı değiştirmez. Android’de alarm sesini kontrol et ve Rahatsız Etmeyin ayarında alarmlara izin ver. Kendi telefonunda bir deneme yap.",

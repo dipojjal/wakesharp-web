@@ -4,11 +4,11 @@ export const home = {
   "hero": {
     "kicker": "Der Wecker für Tiefschläfer",
     "heading": {
-      "pre": "Wach auf. Und zwar ",
-      "accent": "hellwach.",
-      "post": "Nicht nur wach."
+      "pre": "Der Wecker mit ",
+      "accent": "Missionen,",
+      "post": "der dafür sorgt, dass du aufwachst"
     },
-    "lede": "Wähle einen Ton aus der Kategorie Laut und eine Aufgabe für den Wecker. Löse ein paar Rechnungen, scanne eine Flasche oder komm mit einer Gehmission in Bewegung.",
+    "lede": "Wenn dein Wecker klingelt, gibt dir WakeSharp eine Mission, die du erledigen musst: Spür einen Gegenstand auf und scanne ihn, mach Kniebeugen oder Liegestütze, die dein iPhone mit der Kamera zählt, geh eine Runde oder löse ein paar Rechenaufgaben. Nach dem Schlummern klingelt er innerhalb einer Minute erneut, bis die Mission erledigt ist.",
     "phoneAlt": "Nächster Wecker und Morgenübersicht"
   },
   "mission": {

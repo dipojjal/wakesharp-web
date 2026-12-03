@@ -4,11 +4,11 @@ export const home = {
   "hero": {
     "kicker": "Alarm untuk orang yang susah bangun",
     "heading": {
-      "pre": "Bangun ",
-      "accent": "sigap.",
-      "post": "Bukan sekadar terjaga."
+      "pre": "Alarm ",
+      "accent": "berbasis misi",
+      "post": "yang memastikan Anda bangun"
     },
-    "lede": "Pilih suara dari kategori Loud, lalu tentukan tugas saat alarm berbunyi. Kerjakan soal matematika, pindai botol, atau mulai bergerak dengan misi berjalan.",
+    "lede": "Saat alarm Anda berbunyi, WakeSharp memberi Anda misi untuk diselesaikan: cari sebuah benda lalu pindai, lakukan squat atau push-up yang dihitung kamera iPhone Anda, berjalanlah sebentar, atau kerjakan beberapa soal matematika. Tunda alarmnya dan alarm berbunyi lagi dalam satu menit, sampai misi selesai.",
     "phoneAlt": "Alarm berikutnya dan ringkasan pagi"
   },
   "mission": {

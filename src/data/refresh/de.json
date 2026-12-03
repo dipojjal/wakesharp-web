@@ -1,6 +1,6 @@
 {
   "releaseNotice": "WakeSharp 2.30 ist im App Store. Google Play hat Version 2.9, einige hier beschriebene Funktionen gibt es also vorerst nur auf dem iPhone. Lade das aktuelle Update im App Store oder bei Google Play herunter.",
-  "hero": "Wähle einen Ton aus der Kategorie Laut und eine Aufgabe für den Wecker. Löse ein paar Rechnungen, scanne eine Flasche oder komm mit einer Gehmission in Bewegung.",
+  "hero": "Wenn dein Wecker klingelt, gibt dir WakeSharp eine Mission, die du erledigen musst: Spür einen Gegenstand auf und scanne ihn, mach Kniebeugen oder Liegestütze, die dein iPhone mit der Kamera zählt, geh eine Runde oder löse ein paar Rechenaufgaben. Nach dem Schlummern klingelt er innerhalb einer Minute erneut, bis die Mission erledigt ist.",
   "loudTitle": "Beginne mit einem auffälligen Ton",
   "loud": "Auf dem iPhone ist Laut eine Kategorie in der Tonauswahl. Höre dir die Töne an und speichere einen für diesen Wecker. Du kannst ihn mit jeder verfügbaren Mission kombinieren. Google Play hat Version 2.9, in der die Kategorie Laut noch fehlt. Höre dir unter Android die angebotenen Töne an und wähle den, den du am deutlichsten wahrnimmst.",
   "volume": "Auf dem iPhone regelt iOS die Lautstärke des Systemweckers. Ein lauter Ton ändert diese Einstellung nicht. Prüfe auf Android die Weckerlautstärke und erlaube Wecker in Nicht stören. Teste den Ton auf deinem Telefon.",

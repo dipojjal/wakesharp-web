@@ -4,11 +4,11 @@ export const home = {
   "hero": {
     "kicker": "O despertador para quem tem sono pesado",
     "heading": {
-      "pre": "Acorde ",
-      "accent": "afiado.",
-      "post": "Não só acordado."
+      "pre": "Despertador ",
+      "accent": "com missões",
+      "post": "que garante que você acorde"
     },
-    "lede": "Escolha um som na categoria Loud e decida o que fazer quando o alarme tocar. Resolva contas, escaneie uma garrafa ou comece a se mover com uma missão de caminhada.",
+    "lede": "Quando o alarme toca, o WakeSharp passa uma missão para você cumprir: encontre um objeto e escaneie, faça agachamentos ou flexões contados pela câmera do seu iPhone, dê uma caminhada ou resolva algumas contas. Adie o alarme e ele toca de novo em até um minuto, até a missão ser concluída.",
     "phoneAlt": "Próximo alarme e resumo da manhã"
   },
   "mission": {

@@ -4,11 +4,11 @@ export const home = {
   "hero": {
     "kicker": "Le réveil pour gros dormeurs",
     "heading": {
-      "pre": "Réveillez-vous ",
-      "accent": "affûté.",
-      "post": "Pas seulement réveillé."
+      "pre": "Le réveil ",
+      "accent": "à missions",
+      "post": "qui s’assure que vous êtes bien réveillé"
     },
-    "lede": "Choisissez un son dans la catégorie Forte, puis votre mission au réveil. Résolvez quelques calculs, scannez une bouteille ou faites quelques pas.",
+    "lede": "Quand votre alarme sonne, WakeSharp vous donne une mission à accomplir : partez à la recherche d’un objet et scannez-le, faites des squats ou des pompes comptés par la caméra de votre iPhone, marchez un peu ou résolvez quelques calculs. Reportez-la et elle sonne de nouveau en moins d’une minute, jusqu’à ce que la mission soit terminée.",
     "phoneAlt": "La prochaine alarme et votre matinée"
   },
   "mission": {

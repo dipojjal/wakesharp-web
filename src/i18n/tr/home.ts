@@ -4,11 +4,11 @@ export const home = {
   "hero": {
     "kicker": "Ağır uyuyanlar için alarm saati",
     "heading": {
-      "pre": "Uyanın, hem de ",
-      "accent": "zinde.",
-      "post": "Sadece uyanık değil."
+      "pre": "Uyanmanızı sağlayan ",
+      "accent": "görevli",
+      "post": "çalar saat"
     },
-    "lede": "Yüksek Ses kategorisinden bir ses seç, ardından alarm çalınca ne yapacağına karar ver. Birkaç matematik sorusu çöz, bir şişeyi tara veya yürüyüş göreviyle hareket et.",
+    "lede": "Alarmınız çaldığında WakeSharp size bitirmeniz gereken bir görev verir: bir nesneyi bulup tarayın, iPhone’unuzun kamerasıyla sayılan squat ya da şınav yapın, biraz yürüyün veya birkaç matematik problemi çözün. Ertelerseniz, görev bitene kadar bir dakika içinde yeniden çalar.",
     "phoneAlt": "Sıradaki alarm ve sabah özeti"
   },
   "mission": {
