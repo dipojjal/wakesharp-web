@@ -7,8 +7,8 @@ import { TOOL_SLUGS, toolCopy } from '../i18n/tools';
 import { localePath, type Alternate } from '../i18n/routes';
 import type { EnabledLocale } from '../i18n/config';
 import icon from '../assets/brand/icon.png';
-interface Props { pageId: string; locale: EnabledLocale; switchTo: Alternate[]; fallbackPath: string; blogHref: string }
-const { pageId, locale, switchTo, fallbackPath, blogHref } = Astro.props;
+interface Props { pageId: string; locale: EnabledLocale; switchTo: Alternate[]; fallbackPath: string; blogHref: string; ctaLabel?: string }
+const { pageId, locale, switchTo, fallbackPath, blogHref, ctaLabel } = Astro.props;
 const t = getCatalog(locale.code).shell;
 const tools = toolCopy(locale.code);
 const href = (p: string) => localePath(locale,p);
@@ -22,7 +22,7 @@ const links = [[t.nav.features,href('/features')],[t.nav.pricing,href('/#pricing
     <details class="tools-menu"><summary>{tools.tools}</summary><div class="tools-dropdown"><a href={href('/tools')}>{tools.all}</a>{TOOL_SLUGS.map((slug,i) => <a href={href('/tools/'+slug)}>{tools.pages[i].title}</a>)}</div></details>
     {links.slice(2).map(([label,url]) => <a href={url}>{label}</a>)}
   </nav>
-  <div class="header-actions"><LanguageMenu locale={locale} switchTo={switchTo} fallbackPath={fallbackPath}/><DownloadButton pageId={pageId} placement="header" label={t.nav.cta} compact localeCode={locale.code}/></div>
+  <div class="header-actions"><LanguageMenu locale={locale} switchTo={switchTo} fallbackPath={fallbackPath}/><DownloadButton pageId={pageId} placement="header" label={ctaLabel ?? t.nav.cta} compact localeCode={locale.code}/></div>
   <details class="mobile-nav"><summary aria-label={tools.menu}>☰</summary><nav aria-label={t.nav.aria}>{links.map(([label,url])=><a href={url}>{label}</a>)}<a href={href('/#faq')}>{t.nav.faq}</a><a href={href('/tools')}><strong>{tools.tools}</strong></a>{TOOL_SLUGS.map((slug,i)=><a href={href('/tools/'+slug)}>{tools.pages[i].title}</a>)}</nav></details>
  </div>
 </header>

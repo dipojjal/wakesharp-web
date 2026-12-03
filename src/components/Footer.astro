@@ -17,8 +17,10 @@ interface Props {
   fallbackPath: string;
   /** The Blog link target: the locale's own index when it has posts, else /blog. */
   blogHref: string;
+  /** Overrides the download button label. Store links and tracking stay the same. */
+  ctaLabel?: string;
 }
-const { pageId, locale, switchTo, fallbackPath, blogHref } = Astro.props;
+const { pageId, locale, switchTo, fallbackPath, blogHref, ctaLabel } = Astro.props;
 const t = getCatalog(locale.code).shell;
 const href = (p: string): string => localePath(locale, p);
 const year = new Date().getFullYear();
@@ -73,7 +75,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-8" style="--press-ink: var(--color-night-dim)"><StoreButtons pageId={pageId} placement="footer" localeCode={locale.code} press="compact"/></div>
+    <div class="mt-8" style="--press-ink: var(--color-night-dim)"><StoreButtons pageId={pageId} placement="footer" localeCode={locale.code} press="compact" label={ctaLabel}/></div>
     {import.meta.env.PUBLIC_POSTHOG_KEY && <button type="button" data-analytics-settings class="mt-6 underline text-sm">{toolCopy(locale.code).settings}</button>}
     <LanguageList locale={locale} switchTo={switchTo} fallbackPath={fallbackPath} />
 

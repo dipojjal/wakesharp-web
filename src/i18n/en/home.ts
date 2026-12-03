@@ -1,13 +1,13 @@
 export const home = {
   "title": "Loud Alarm Clock for Heavy Sleepers | WakeSharp",
   "hero": {
-    "kicker": "A loud alarm clock for heavy sleepers",
+    "kicker": "An alarm clock for heavy sleepers",
     "heading": {
-      "pre": "Wake up ",
-      "accent": "sharp.",
-      "post": "Not just awake."
+      "pre": "Know tonight if your alarm will ",
+      "accent": "ring.",
+      "post": "Be up when it does."
     },
-    "lede": "Pick a sound from the Loud category, then choose what you want to do when the alarm rings. Solve a few math problems, scan a bottle, or get moving with a walking mission.",
+    "lede": "Before bed, WakeSharp reads the settings that stop alarms and gives you a plain verdict. In the morning, snooze it and it rings again within a minute, until you finish a mission.",
     "phoneAlt": "Your next alarm and morning overview"
   },
   "mission": {
@@ -194,23 +194,23 @@ export const home = {
       "perMonth": "/month",
       "yearly": "Yearly",
       "monthlyPlan": "Monthly",
-      "trialBadge": "{trialDays}-day free trial",
-      "trial": "**Free for {trialDays} days**, then {annual} a year",
-      "trialCancel": "Cancel at least 24 hours before the trial ends and you won’t be charged.",
-      "monthly": "Billed every month, with no free trial",
+      "trialBadge": "{trialDays}-day trial",
+      "trial": "Try it for {trialDays} days. Then {annual} a year.",
+      "trialCancel": "Cancel at least 24 hours before the trial ends and you won’t be charged. Cancel any time in your App Store or Google Play account.",
+      "monthly": "No trial on monthly. The yearly plan has the 7-day trial.",
       "included": "Both plans include all of WakeSharp Unlimited:",
       "features": [
-        "Every wake-up mission, and up to four in a row if you like",
-        "Your full Sharpness history, badges and achievements",
+        "The reliability check, so you know tonight whether it will ring",
+        "Every wake-up mission, and up to four in a row on iPhone",
         "Calendar alarms that can move when your first meeting does",
         "Shift rotations, profiles, and as many alarms as you need",
-        "The reliability check and every alarm tone",
+        "Your full Sharpness history, badges and achievements",
         "Every Lark scene, alarm wallpaper and celebration",
         "Group alarms on iPhone, and the watch app on both wrists",
         "No ads"
       ]
     },
-    "billing": "Yearly and monthly are billed by Apple or Google and renew until cancelled. Cancel any time in your store account, and note that deleting the app does not cancel a subscription. The free trial is for eligible new subscribers. See the [Terms](terms).",
+    "billing": "Yearly and monthly are billed by Apple or Google and renew until cancelled. Cancel any time in your App Store or Google Play account, and note that deleting the app does not cancel a subscription. The 7-day trial is for eligible new subscribers. See the [Terms](terms).",
     "usdNote": "Prices are shown in US dollars; the App Store and Google Play show the price for your country."
   },
   "faq": {
@@ -258,7 +258,7 @@ export const home = {
       },
       {
         "q": "What does WakeSharp cost?",
-        "a": "There is one plan, WakeSharp Unlimited, and it includes everything. New subscribers can start with a {trialDays}-day free trial of the yearly plan, then {annual} a year, or choose the monthly plan at {monthly} a month, which has no trial. Prices are in US dollars; the App Store and Google Play show the price for your country. WakeSharp shows no ads."
+        "a": "There is one plan, WakeSharp Unlimited, and it includes everything. New subscribers can start a {trialDays}-day trial of the yearly plan, then {annual} a year, about $2.50 a month and 75% less than paying monthly. The monthly plan is {monthly} a month, with no trial. Cancel at least 24 hours before the trial ends and you won’t be charged. Prices are in US dollars; the App Store and Google Play show the price for your country. WakeSharp shows no ads."
       },
       {
         "q": "I bought Lifetime. Do I keep it?",
@@ -266,7 +266,7 @@ export const home = {
       },
       {
         "q": "How do I cancel?",
-        "a": "Through the App Store or Google Play, any time, including during the free trial. Deleting the app does not cancel a subscription."
+        "a": "Through the App Store or Google Play, any time, including during the 7-day trial. Deleting the app does not cancel a subscription."
       },
       {
         "q": "Does it track me?",

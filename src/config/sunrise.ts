@@ -42,14 +42,16 @@ export interface SunriseStop {
 export const SUNRISE = [
   { id: 'hero', from: '#10111F', to: '#16172E', tone: 'night' },
   { id: 'loud', from: '#16172E', to: '#241D3E', tone: 'night' },
-  { id: 'scan', from: '#241D3E', to: '#2E2246', tone: 'night' },
+  { id: 'scan', from: '#241D3E', to: '#2E2246', tone: 'night', cards: true },
   { id: 'mission', from: '#2E2246', to: '#452A57', tone: 'night', cards: true },
+  // Directly under the three lead sections. Flat #452A57 so it meets mission and gallery.
+  // Cards stay white; HomePage sets their ink so it does not inherit the night tone.
+  { id: 'pricing', from: '#452A57', to: '#452A57', tone: 'night' },
   { id: 'gallery', from: '#452A57', to: '#452A57', tone: 'night' },
   { id: 'smart', from: '#452A57', to: '#5B355E', tone: 'night' },
   { id: 'sharp', from: '#5B355E', to: '#F5A578', tone: 'twilight', scrim: true },
   { id: 'platforms', from: '#F5A578', to: '#FCC88E', tone: 'amber' },
-  { id: 'reliable', from: '#FCC88E', to: '#FDDCBA', tone: 'dawn' },
-  { id: 'pricing', from: '#FDDCBA', to: '#FFF3E2', tone: 'morning' },
+  { id: 'reliable', from: '#FCC88E', to: '#FFF3E2', tone: 'dawn' },
   { id: 'faq', from: '#FFF3E2', to: '#FFF7EB', tone: 'morning' },
   { id: 'from-blog', from: '#FFF7EB', to: '#FFF7EB', tone: 'morning' },
   { id: 'developer', from: '#FFF7EB', to: '#FFF7EB', tone: 'morning' },
