@@ -121,10 +121,11 @@ test('lastmod comes from the built post or feature page, the newest page per ind
     assert.equal(sitemapLastmod(url('/es/features/object-scan-alarm'), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
     assert.equal(sitemapLastmod(url('/features'), dist)?.toISOString(), '2026-11-13T17:00:00.000Z');
     assert.equal(sitemapLastmod(url('/es/features'), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
-    for (const path of ['/', '/es', '/support']) {
-      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-11-13T17:00:00.000Z', path);
+    for (const path of ['/', '/es', '/press']) {
+      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-12-02T17:00:00.000Z', path);
     }
-    for (const path of ['/es/support', '/press', '/compare/wakesharp-vs-alarmy']) {
+    assert.equal(sitemapLastmod(url('/support'), dist)?.toISOString(), '2026-11-13T17:00:00.000Z');
+    for (const path of ['/es/support', '/compare/wakesharp-vs-alarmy']) {
       assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-11-07T17:00:00.000Z', path);
     }
     assert.equal(sitemapLastmod(url('/about'), dist)?.toISOString(), '2026-10-23T16:00:00.000Z');

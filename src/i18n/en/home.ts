@@ -3,11 +3,11 @@ export const home = {
   "hero": {
     "kicker": "An alarm clock for heavy sleepers",
     "heading": {
-      "pre": "Know tonight if your alarm will ",
-      "accent": "ring.",
-      "post": "Be up when it does."
+      "pre": "",
+      "accent": "Mission-based",
+      "post": "alarm clock that ensures you wake up"
     },
-    "lede": "Before bed, WakeSharp reads the settings that stop alarms and gives you a plain verdict. In the morning, snooze it and it rings again within a minute, until you finish a mission.",
+    "lede": "When your alarm rings, WakeSharp gives you a mission to finish: hunt down an object and scan it, do squats or push-ups counted by your iPhone’s camera, walk it off, or solve a few math problems. Snooze it and it rings again within a minute, until the mission is done.",
     "phoneAlt": "Your next alarm and morning overview"
   },
   "mission": {

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SunriseSection from '../components/SunriseSection.astro';
 import FeatureRow from '../components/FeatureRow.astro';
-import PhoneFrame from '../components/PhoneFrame.astro';
+import { Picture } from 'astro:assets';
 import StoreButtons from '../components/StoreButtons.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import PressBadge from '../components/PressBadge.astro';
@@ -19,7 +19,7 @@ import { isDefaultLocale, type EnabledLocale } from '../i18n/config';
 import { blogIndexPath, getPublishedPosts, postPath, sourceSlugOf } from '../lib/blog';
 import { publicMissions } from '../lib/product';
 import { refreshCopy } from '../lib/refresh';
-import { capture } from '../lib/store-assets';
+import { capture, storeAssets } from '../lib/store-assets';
 interface Props { locale: EnabledLocale }
 const { locale } = Astro.props;
 const { home: t, shell } = getCatalog(locale.code);
@@ -39,16 +39,22 @@ const localPosts = await getPublishedPosts(locale.code);
 const featured = FEATURED.map(slug => localPosts.find(p => sourceSlugOf(p) === slug)).filter((p): p is NonNullable<typeof p> => Boolean(p));
 const blogHref = await blogIndexPath(locale);
 const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.find(m => m.id === fact.id)! }));
+/** The hero shows App Store frame 03, the mission tiles, as the listing does (owner, 2026-12-02). */
+const missionsFrame = storeAssets(locale.code,'iphone').find(a => a.order === 3)!;
 ---
 <BaseLayout title={t.title} description={shell.siteDescription} path={href('/')} locale={locale} alternates={alternatesFor('/')} downloadLabel={english ? trialCta : undefined}>
   <JsonLd locale={locale} />
   <SunriseSection id="hero" class="!pt-12 sm:!pt-16">
-    <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
-      <div>
+    {/* Three cells so a phone shows the mission tiles straight after the description; from lg the tiles stand beside both text cells. */}
+    <div class="grid gap-x-12 gap-y-8 lg:grid-cols-[1.15fr_1fr]">
+      <div class="lg:col-start-1 lg:row-start-1">
         <Lark pose="asleep" width={110} priority />
         <h1 class="mt-6 text-[clamp(2.5rem,7vw,4.25rem)] leading-[1.08]"><span class="mb-3 block text-base uppercase tracking-wider">{t.hero.kicker}</span>{t.hero.heading.pre}<span class="accent">{t.hero.heading.accent}</span> {t.hero.heading.post}</h1>
         <p class="lede mt-6">{r.hero}</p>
-        <div class="mt-7">
+      </div>
+      <div class="hero-missions flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-4"><Picture src={missionsFrame.image} alt={r.captions[2]} widths={[320,640,960]} sizes="(max-width: 640px) 72vw, 320px" formats={['avif','webp']} fallbackFormat="webp" quality={80} loading="eager" decoding="sync" fetchpriority="high" /></div>
+      <div class="lg:col-start-1 lg:row-start-2">
+        <div>
           {english ? (
             <div class="flex flex-col items-start gap-3">
               <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -65,7 +71,6 @@ const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.
         </div>
         <ReleaseNotice localeCode={locale.code}/>
       </div>
-      <div class="flex justify-center"><PhoneFrame src={capture(locale.code,'home')} alt={r.screens.home} width={290} priority tilt={-2}/></div>
     </div>
   </SunriseSection>
   <SunriseSection id="loud" anchor="features">
@@ -270,6 +275,14 @@ const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.
 <style>
   h2 { font-size:clamp(1.8rem,4.5vw,2.8rem); line-height:1.15; }
   details summary::-webkit-details-marker { display: none; }
+  /* App Store frame 03 in the hero: a card with the listing's own rounded corners. */
+  .hero-missions :global(img) {
+    width: min(320px, 72vw);
+    height: auto;
+    border-radius: 1.75rem;
+    rotate: -2deg;
+    box-shadow: 0 24px 40px rgb(0 0 0 / 0.42);
+  }
   /* The yearly plan's trial, on the card's top edge: the download button's own
      coral and ink, 7.7:1. */
   /* Pricing sits on a night band. The cards stay the morning surface, so their ink does too. */

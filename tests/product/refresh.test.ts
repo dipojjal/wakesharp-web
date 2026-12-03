@@ -61,7 +61,8 @@ test('pricing shows both plans with the trial beside the yearly price, home down
   assert.ok(home.indexOf('id="mission"')<home.indexOf('id="pricing"'),locale.code);
   assert.ok(home.indexOf('id="pricing"')<home.indexOf('id="gallery"'),locale.code);
   if(locale.code==='en'){
-   assert.ok(home.includes('Know tonight if your alarm will'));
+   assert.match(home,/<span class="accent"[^>]*>Mission-based<\/span> alarm clock that ensures you wake up/);
+   assert.ok(!home.includes('Know tonight if your alarm will'));
    assert.ok(home.includes('See what it costs'));
    assert.match(home,/What it <span class="accent"[^>]*>costs<\/span>/);
    assert.ok(home.includes('No ads. No sleep tracking.'));

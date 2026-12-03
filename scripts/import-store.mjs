@@ -39,7 +39,7 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const langDir = (lang) => (lang === 'en' ? '' : `${lang}/`);
 
 /** The gallery set, frames 01 to 09, in upload order. */
-const GALLERY = { set: 'ab-bold', drawn: '2026-11-07', dir: 'Store/ab-bold', frames: 9 };
+const GALLERY = { set: 'ab-bold', drawn: '2026-11-21', dir: 'Store/ab-bold', frames: 9 };
 /**
  * The 2.29 listing frame each in-app screen is cut from. Frame 01 is left out:
  * its phone runs off the bottom of the canvas. 05 (the pact) is shown nowhere.

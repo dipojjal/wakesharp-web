@@ -1,6 +1,6 @@
 {
   "releaseNotice": "WakeSharp 2.30 is live on the App Store. Google Play has version 2.9, so some features described here are iPhone-only for now. Get the latest update from the App Store or Google Play.",
-  "hero": "Before bed, WakeSharp reads the settings that stop alarms and gives you a plain verdict. In the morning, snooze it and it rings again within a minute, until you finish a mission.",
+  "hero": "When your alarm rings, WakeSharp gives you a mission to finish: hunt down an object and scan it, do squats or push-ups counted by your iPhone’s camera, walk it off, or solve a few math problems. Snooze it and it rings again within a minute, until the mission is done.",
   "loudTitle": "Start with a sound you will notice",
   "loud": "On iPhone, Loud is a sound category in the alarm editor. Open the sound picker, listen to the tones, and choose the one you want for that alarm. You can pair the same tone with any available mission. Google Play has version 2.9, which does not have the Loud category yet, so on Android, preview the tones it offers and choose the one you notice most.",
   "volume": "On iPhone, system alarm volume is controlled by iOS. Choosing a Loud tone does not override that setting. On Android, check the alarm volume and allow alarms in Do Not Disturb. Test the sound on your own phone before relying on it.",
