@@ -4,6 +4,8 @@ import SunriseSection from '../components/SunriseSection.astro';
 import FeatureRow from '../components/FeatureRow.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
 import StoreButtons from '../components/StoreButtons.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import PressBadge from '../components/PressBadge.astro';
 import StoreGallery from '../components/StoreGallery.astro';
 import ReleaseNotice from '../components/ReleaseNotice.astro';
 import Lark from '../components/Lark.astro';
@@ -26,6 +28,11 @@ const english = isDefaultLocale(locale);
 const href = (path: string) => localePath(locale,path);
 const feature = (slug: string) => href(`/features/${slug}`);
 const vars = { ios:shell.requirements.ios,android:shell.requirements.android,annual:SITE.unlimited.annual,monthly:SITE.unlimited.monthly,trialDays:SITE.unlimited.trialDays };
+const trialCta = 'Start your 7-day trial';
+const monthlyUsd = Number(SITE.unlimited.monthly.slice(1));
+const annualUsd = Number(SITE.unlimited.annual.slice(1));
+const yearlyPerMonth = (annualUsd / 12).toFixed(2);
+const lessThanMonthly = Math.round((1 - annualUsd / (monthlyUsd * 12)) * 100);
 const links = { terms: href('/terms') };
 const FEATURED = ['iphone-alarm-didnt-go-off-causes','alarm-reliability-checklist-tonight','sleep-inertia-why-you-wake-up-groggy'];
 const localPosts = await getPublishedPosts(locale.code);
@@ -33,7 +40,7 @@ const featured = FEATURED.map(slug => localPosts.find(p => sourceSlugOf(p) === s
 const blogHref = await blogIndexPath(locale);
 const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.find(m => m.id === fact.id)! }));
 ---
-<BaseLayout title={t.title} description={shell.siteDescription} path={href('/')} locale={locale} alternates={alternatesFor('/')}>
+<BaseLayout title={t.title} description={shell.siteDescription} path={href('/')} locale={locale} alternates={alternatesFor('/')} downloadLabel={english ? trialCta : undefined}>
   <JsonLd locale={locale} />
   <SunriseSection id="hero" class="!pt-12 sm:!pt-16">
     <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
@@ -41,73 +48,104 @@ const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.
         <Lark pose="asleep" width={110} priority />
         <h1 class="mt-6 text-[clamp(2.5rem,7vw,4.25rem)] leading-[1.08]"><span class="mb-3 block text-base uppercase tracking-wider">{t.hero.kicker}</span>{t.hero.heading.pre}<span class="accent">{t.hero.heading.accent}</span> {t.hero.heading.post}</h1>
         <p class="lede mt-6">{r.hero}</p>
-        <div class="mt-7"><StoreButtons pageId="home" placement="hero" localeCode={locale.code} press="full" /></div>
+        <div class="mt-7">
+          {english ? (
+            <div class="flex flex-col items-start gap-3">
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <DownloadButton pageId="home" placement="hero" localeCode={locale.code} label={trialCta} />
+                <a href="#pricing" class="inline-flex min-h-11 items-center font-bold underline underline-offset-4">See what it costs</a>
+              </div>
+              <p class="max-w-xl text-sm leading-relaxed">7-day trial on the yearly plan, then {SITE.unlimited.annual} a year. Cancel any time. On the App Store and Google Play. A few features are iPhone-only for now.</p>
+              <p class="max-w-xl text-sm leading-relaxed">No ads. No sleep tracking. Your calendar is read on your phone and never transmitted.</p>
+              <PressBadge variant="full" localeCode={locale.code} class="mt-3 self-stretch" />
+            </div>
+          ) : (
+            <StoreButtons pageId="home" placement="hero" localeCode={locale.code} press="full" />
+          )}
+        </div>
         <ReleaseNotice localeCode={locale.code}/>
       </div>
       <div class="flex justify-center"><PhoneFrame src={capture(locale.code,'home')} alt={r.screens.home} width={290} priority tilt={-2}/></div>
     </div>
   </SunriseSection>
   <SunriseSection id="loud" anchor="features">
-    <FeatureRow screenshot={capture(locale.code,'tones')} alt={r.screens.tones} side="left">
-      <h2>{r.loudTitle}</h2><p class="lede mt-5">{r.loud}</p><p class="dim mt-4">{r.volume}</p>
-      <p class="mt-5"><a class="underline font-bold" href={feature('loud-alarm-clock')}>{r.features[0]![0]}</a></p>
-    </FeatureRow>
+    {english ? (
+      <div class="max-w-3xl">
+        <h2>Know tonight whether it will <span class="accent">ring</span></h2>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed">Open Settings → Alarm reliability. WakeSharp reads what can stop an alarm on your phone: permissions, alarm volume, notification settings, lock-screen takeover and battery restrictions. Then it gives you a plain verdict: it will ring, it may not, or it cannot.</p>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed">If your phone won’t tell it something, WakeSharp says so instead of showing a green tick.</p>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed">No app can ring a phone that is switched off or out of battery. For a morning you can’t miss, set a second alarm on another device.</p>
+      </div>
+    ) : (
+      <FeatureRow screenshot={capture(locale.code,'tones')} alt={r.screens.tones} side="left">
+        <h2>{r.loudTitle}</h2><p class="lede mt-5">{r.loud}</p><p class="dim mt-4">{r.volume}</p>
+        <p class="mt-5"><a class="underline font-bold" href={feature('loud-alarm-clock')}>{r.features[0]![0]}</a></p>
+      </FeatureRow>
+    )}
   </SunriseSection>
   <SunriseSection id="scan">
-    <FeatureRow screenshot={capture(locale.code,'scan')} alt={r.screens.scan} side="right">
-      <h2>{r.scanTitle}</h2><p class="lede mt-5">{r.scan}</p>
-      <ol class="mt-5 list-decimal space-y-2 ps-5">{(r.features[1]![2] as string[]).map(step => <li>{step}</li>)}</ol>
-      <p class="mt-5"><a class="underline font-bold" href={feature('object-scan-alarm')}>{r.features[1]![0]}</a></p>
-    </FeatureRow>
+    {english ? (
+      <>
+        <FeatureRow screenshot={capture(locale.code,'missions')} alt={r.screens.missions} side="left">
+          <h2>Snooze it. It <span class="accent">rings again.</span></h2>
+          <p class="lede mt-5">Stop it or snooze it and it rings again until your mission is done. On iPhone that is within 30 seconds. On Android it is a minute later, for up to an hour.</p>
+          <p class="mt-4">Pick a mission that needs you awake: math, a photo of the spot you chose last night, a bottle, mug or sink to find and scan, or real steps. On iPhone, chain up to four. Squats and Push-ups, counted by the camera, are iPhone-only for now. On iPhone you can also pick a tone from the Loud category. Your phone’s own controls still work.</p>
+        </FeatureRow>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-mission-directory>
+          {missions.map(m => <li class="rounded-xl border border-white/15 bg-white/[0.06] p-5" data-mission-id={m.id}>
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><a class="font-bold underline underline-offset-4" href={feature(m.feature)}>{m.name}</a><span class="dim text-xs">{m.kind}</span></div><p class="dim mt-2">{m.body}</p>
+          </li>)}
+        </ul>
+        <p class="mt-6"><a class="underline font-bold" href={href('/features')}>{r.hubTitle}</a></p>
+      </>
+    ) : (
+      <FeatureRow screenshot={capture(locale.code,'scan')} alt={r.screens.scan} side="right">
+        <h2>{r.scanTitle}</h2><p class="lede mt-5">{r.scan}</p>
+        <ol class="mt-5 list-decimal space-y-2 ps-5">{(r.features[1]![2] as string[]).map(step => <li>{step}</li>)}</ol>
+        <p class="mt-5"><a class="underline font-bold" href={feature('object-scan-alarm')}>{r.features[1]![0]}</a></p>
+      </FeatureRow>
+    )}
   </SunriseSection>
   <SunriseSection id="mission">
-    <FeatureRow screenshot={capture(locale.code,'missions')} alt={r.screens.missions} side="left">
-      <h2>{t.mission.heading.pre}<span class="accent">{t.mission.heading.accent}</span>{t.mission.heading.post}</h2><p class="lede mt-5">{r.missionsIntro}</p>
-      <p class="dim mt-4">{r.repeat}</p>
-    </FeatureRow>
-    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-mission-directory>
-      {missions.map(m => <li class="rounded-xl border border-white/15 bg-white/[0.06] p-5" data-mission-id={m.id}>
-        <div class="flex flex-wrap items-baseline justify-between gap-2"><a class="font-bold underline underline-offset-4" href={feature(m.feature)}>{m.name}</a><span class="dim text-xs">{m.kind}</span></div><p class="dim mt-2">{m.body}</p>
-      </li>)}
-    </ul>
-    <p class="mt-6"><a class="underline font-bold" href={href('/features')}>{r.hubTitle}</a></p>
+    {english ? (
+      <FeatureRow screenshot={capture(locale.code,'rotation')} alt={r.screens.rotation} side="right">
+        <h2>Wake time that follows <span class="accent">your week</span></h2>
+        <p class="lede mt-5">“Ring 90 minutes before my first meeting.” WakeSharp reads your calendar on your phone, re-checks it overnight, and moves the alarm when the meeting moves. Set an earliest and a latest time so an odd calendar can’t drag it somewhere absurd. It is optional and read-only.</p>
+        <p class="mt-4">Not every week is a week. Shift rotations handle patterns like two days on, two nights, four off, with a preview and a way to skip one date without deleting anything.</p>
+        <p class="mt-5 flex flex-wrap gap-4"><a class="underline" href={feature('calendar-alarm-clock')}>{r.features[6]![0]}</a><a class="underline" href={feature('shift-work-alarm-clock')}>{r.features[7]![0]}</a></p>
+      </FeatureRow>
+    ) : (
+      <>
+        <FeatureRow screenshot={capture(locale.code,'missions')} alt={r.screens.missions} side="left">
+          <h2>{t.mission.heading.pre}<span class="accent">{t.mission.heading.accent}</span>{t.mission.heading.post}</h2><p class="lede mt-5">{r.missionsIntro}</p>
+          <p class="dim mt-4">{r.repeat}</p>
+        </FeatureRow>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-mission-directory>
+          {missions.map(m => <li class="rounded-xl border border-white/15 bg-white/[0.06] p-5" data-mission-id={m.id}>
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><a class="font-bold underline underline-offset-4" href={feature(m.feature)}>{m.name}</a><span class="dim text-xs">{m.kind}</span></div><p class="dim mt-2">{m.body}</p>
+          </li>)}
+        </ul>
+        <p class="mt-6"><a class="underline font-bold" href={href('/features')}>{r.hubTitle}</a></p>
+      </>
+    )}
   </SunriseSection>
-  <SunriseSection id="gallery"><h2>{r.galleryTitle}</h2><StoreGallery localeCode={locale.code}/></SunriseSection>
-  <SunriseSection id="smart">
-    <FeatureRow screenshot={capture(locale.code,'rotation')} alt={r.screens.rotation} side="right">
-      <h2>{t.smart.heading.pre}<span class="accent">{t.smart.heading.accent}</span>{t.smart.heading.post}</h2>
-      <p class="lede mt-5">{t.smart.lede}</p><p class="dim mt-4">{t.smart.shifts}</p>
-      <p class="mt-5 flex flex-wrap gap-4"><a class="underline" href={feature('calendar-alarm-clock')}>{r.features[6]![0]}</a><a class="underline" href={feature('shift-work-alarm-clock')}>{r.features[7]![0]}</a></p>
-      <h3 class="mt-8 text-xl">{t.together.heading.pre}{t.together.heading.accent}{t.together.heading.post}</h3><p class="mt-3">{t.together.cards[0]!.body}</p>
-    </FeatureRow>
-  </SunriseSection>
-  <SunriseSection id="sharp">
-    <FeatureRow screenshot={capture(locale.code,'stats')} alt={r.screens.stats} side="left" scrim>
-      <h2>{r.scoreTitle}</h2><p class="lede mt-5">{r.score}</p><p class="mt-4 dim">{r.warmup}</p>
-      <p class="mt-5"><a class="underline font-bold" href={feature('sharpness-score')}>{r.features[8]![0]}</a></p>
-    </FeatureRow>
-  </SunriseSection>
-  <SunriseSection id="platforms">
-    <div class="max-w-3xl"><h2>Apple Watch &amp; Android</h2><p class="lede mt-5">{r.watch}</p><p class="mt-4">{r.android}</p><p class="mt-4">{shell.requirements.ios} · {shell.requirements.android}</p></div>
-    <StoreGallery localeCode={locale.code} platform="watch"/>
-  </SunriseSection>
-  <SunriseSection id="reliable">
-    <div class="grid gap-8 lg:grid-cols-2">
-      <div><h2>{shell.footer.support}</h2><p class="mt-5">{t.reliable.lede}</p><p class="mt-4"><a class="underline font-bold" href={href('/support')}>{shell.footer.support}</a></p></div>
-      <div><h2>{shell.footer.privacy}</h2><p class="mt-5">{r.backup}</p><p class="mt-4"><a class="underline font-bold" href={href('/privacy')}>{shell.footer.privacy}</a></p></div>
-    </div>
-  </SunriseSection>
-  {/* ── 13. Pricing ─────────────────────────────────────────────────────── */}
+  {/* ── Pricing, directly under the three lead sections ─────────────── */}
   <SunriseSection id="pricing">
     <div class="max-w-2xl">
-      <h2 class="text-[clamp(1.9rem,5vw,3rem)]">{t.pricing.heading.pre}<span class="accent">{t.pricing.heading.accent}</span>{t.pricing.heading.post}</h2>
+      {english ? (
+        <>
+          <h2 class="text-[clamp(1.9rem,5vw,3rem)]">What it <span class="accent">costs</span></h2>
+          <p class="mt-4 text-[clamp(1.4rem,3vw,2.1rem)] font-extrabold leading-tight">{t.pricing.heading.pre}<span class="accent">{t.pricing.heading.accent}</span>{t.pricing.heading.post}</p>
+        </>
+      ) : (
+        <h2 class="text-[clamp(1.9rem,5vw,3rem)]">{t.pricing.heading.pre}<span class="accent">{t.pricing.heading.accent}</span>{t.pricing.heading.post}</h2>
+      )}
       <p class="lede mt-5">{t.pricing.lede}</p>
     </div>
 
-    {/* One plan, paid yearly or monthly. Each card's billed amount is its largest
-        figure, and the free trial (the yearly plan's) never appears without the
-        price that follows it (claims-matrix.md; App Review 3.1.2(c) holds the
-        app's own paywall to the same rule). */}
+    {/* One plan, paid yearly or monthly. The billed amount stays the largest figure.
+        The trial sentence names the price that follows the trial (claims-matrix.md;
+        App Review 3.1.2(c) holds the app's own paywall to the same rule). */}
     <div class="mt-10 grid max-w-3xl gap-5 sm:grid-cols-2">
       <div class="card relative mt-3 p-7 pt-9 ring-2 ring-[var(--color-coral)]" data-plan="yearly">
         <p class="trial-badge"><Rich text={t.pricing.unlimited.trialBadge} vars={vars} /></p>
@@ -115,8 +153,9 @@ const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.
         <p class="mt-1 text-4xl font-extrabold">
           {SITE.unlimited.annual}<span class="text-base font-semibold dim">{t.pricing.unlimited.perYear}</span>
         </p>
-        <p class="mt-3"><Rich text={t.pricing.unlimited.trial} vars={vars} strongClass="font-extrabold" /></p>
-        <p class="mt-2 text-sm dim">{t.pricing.unlimited.trialCancel}</p>
+        {english && <p class="mt-3">{SITE.unlimited.annual} a year. That is about ${yearlyPerMonth} a month, {lessThanMonthly}% less than paying monthly.</p>}
+        <p class="mt-4 text-2xl font-extrabold leading-snug"><Rich text={t.pricing.unlimited.trial} vars={vars} strongClass="font-extrabold" /></p>
+        <p class="mt-3 leading-relaxed">{t.pricing.unlimited.trialCancel}</p>
       </div>
       <div class="card p-7 sm:mt-3 sm:pt-9" data-plan="monthly">
         <h3 class="text-xl">{t.pricing.unlimited.monthlyPlan}</h3>
@@ -145,7 +184,40 @@ const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.
     </p>
     {!english && <p class="mt-3 max-w-2xl text-sm dim">{t.pricing.usdNote}</p>}
   </SunriseSection>
-
+  <SunriseSection id="gallery"><h2>{r.galleryTitle}</h2><StoreGallery localeCode={locale.code}/></SunriseSection>
+  <SunriseSection id="smart">
+    {english ? (
+      <div class="max-w-3xl">
+        <h2>{t.together.heading.pre}<span class="accent">{t.together.heading.accent}</span>{t.together.heading.post}</h2>
+        <p class="lede mt-5">{t.together.lede}</p>
+        <p class="mt-4">{t.together.cards[0]!.body}</p>
+        <p class="dim mt-4">{t.together.note}</p>
+      </div>
+    ) : (
+      <FeatureRow screenshot={capture(locale.code,'rotation')} alt={r.screens.rotation} side="right">
+        <h2>{t.smart.heading.pre}<span class="accent">{t.smart.heading.accent}</span>{t.smart.heading.post}</h2>
+        <p class="lede mt-5">{t.smart.lede}</p><p class="dim mt-4">{t.smart.shifts}</p>
+        <p class="mt-5 flex flex-wrap gap-4"><a class="underline" href={feature('calendar-alarm-clock')}>{r.features[6]![0]}</a><a class="underline" href={feature('shift-work-alarm-clock')}>{r.features[7]![0]}</a></p>
+        <h3 class="mt-8 text-xl">{t.together.heading.pre}{t.together.heading.accent}{t.together.heading.post}</h3><p class="mt-3">{t.together.cards[0]!.body}</p>
+      </FeatureRow>
+    )}
+  </SunriseSection>
+  <SunriseSection id="sharp">
+    <FeatureRow screenshot={capture(locale.code,'stats')} alt={r.screens.stats} side="left" scrim>
+      <h2>{r.scoreTitle}</h2><p class="lede mt-5">{r.score}</p><p class="mt-4 dim">{r.warmup}</p>
+      <p class="mt-5"><a class="underline font-bold" href={feature('sharpness-score')}>{r.features[8]![0]}</a></p>
+    </FeatureRow>
+  </SunriseSection>
+  <SunriseSection id="platforms">
+    <div class="max-w-3xl"><h2>Apple Watch &amp; Android</h2><p class="lede mt-5">{r.watch}</p><p class="mt-4">{r.android}</p><p class="mt-4">{shell.requirements.ios} · {shell.requirements.android}</p></div>
+    <StoreGallery localeCode={locale.code} platform="watch"/>
+  </SunriseSection>
+  <SunriseSection id="reliable">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div><h2>{shell.footer.support}</h2><p class="mt-5">{t.reliable.lede}</p><p class="mt-4"><a class="underline font-bold" href={href('/support')}>{shell.footer.support}</a></p></div>
+      <div><h2>{shell.footer.privacy}</h2><p class="mt-5">{r.backup}</p><p class="mt-4"><a class="underline font-bold" href={href('/privacy')}>{shell.footer.privacy}</a></p></div>
+    </div>
+  </SunriseSection>
   {/* ── 14. FAQ ─────────────────────────────────────────────────────────── */}
   <SunriseSection id="faq">
     <h2 class="text-[clamp(1.9rem,5vw,3rem)]">{t.faq.heading.pre}<span class="accent">{t.faq.heading.accent}</span>{t.faq.heading.post}</h2>
@@ -190,7 +262,7 @@ const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.
       <Lark pose="encouraging" width={170} />
       <h2 class="mt-6 text-[clamp(1.9rem,5vw,3rem)]">{t.cta.heading.pre}<span class="accent">{t.cta.heading.accent}</span>{t.cta.heading.post}</h2>
       <p class="lede mx-auto mt-5 text-center">{t.cta.lede}</p>
-      <div class="mt-8 w-full max-w-2xl"><StoreButtons pageId="home" tone="light" align="center" placement="home-bottom" localeCode={locale.code} press="full" /></div>
+      <div class="mt-8 w-full max-w-2xl"><StoreButtons pageId="home" tone="light" align="center" placement="home-bottom" localeCode={locale.code} press="full" label={english ? trialCta : undefined} /></div>
     </div>
   </SunriseSection>
 </BaseLayout>
@@ -200,6 +272,9 @@ const missions = publicMissions().map(fact => ({ ...fact, ...t.mission.missions.
   details summary::-webkit-details-marker { display: none; }
   /* The yearly plan's trial, on the card's top edge: the download button's own
      coral and ink, 7.7:1. */
+  /* Pricing sits on a night band. The cards stay the morning surface, so their ink does too. */
+  :global(#pricing) .card { color: var(--color-morning-text); }
+  :global(#pricing) .card .dim { color: #655750; }
   .trial-badge {
     position: absolute;
     top: 0;

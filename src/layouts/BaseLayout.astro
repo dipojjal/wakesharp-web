@@ -31,6 +31,8 @@ interface Props {
   fallbackPath?: string;
   /** For pages that duplicate an English page (the localized legal routes). */
   canonicalOverride?: string;
+  /** Overrides the header and footer download label. The home page uses the trial wording. */
+  downloadLabel?: string;
 }
 const {
   title,
@@ -48,6 +50,7 @@ const {
   switchTo = alternates,
   fallbackPath = '/',
   canonicalOverride,
+  downloadLabel,
 } = Astro.props;
 const shell = getCatalog(locale.code).shell;
 // The locale's own /blog index when it has posts, else the English one.
@@ -77,9 +80,9 @@ const blogHref = await blogIndexPath(locale);
   </head>
   <body class="min-h-dvh">
     <a class="skip-link" href="#main">{shell.skipLink}</a>
-    <Header pageId={pageIdFor(path)} locale={locale} switchTo={switchTo} fallbackPath={fallbackPath} blogHref={blogHref} />
+    <Header pageId={pageIdFor(path)} locale={locale} switchTo={switchTo} fallbackPath={fallbackPath} blogHref={blogHref} ctaLabel={downloadLabel} />
     <main id="main"><slot /></main>
-    <Footer pageId={pageIdFor(path)} locale={locale} switchTo={switchTo} fallbackPath={fallbackPath} blogHref={blogHref} />
+    <Footer pageId={pageIdFor(path)} locale={locale} switchTo={switchTo} fallbackPath={fallbackPath} blogHref={blogHref} ctaLabel={downloadLabel} />
     <Analytics />
     <WebsiteAnalytics locale={locale} />
   </body>
