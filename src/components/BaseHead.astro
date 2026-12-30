@@ -4,6 +4,7 @@ import '../styles/global.css';
 import { getCatalog } from '../i18n/catalog';
 import type { Alternate } from '../i18n/routes';
 import type { EnabledLocale } from '../i18n/config';
+import { searchTitle } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -28,11 +29,12 @@ interface Props {
   canonicalOverride?: string;
 }
 
+const { path } = Astro.props;
+// Pages whose copy reads the same in two languages get their own search title.
+const title = searchTitle(path, Astro.props.title);
 const {
-  title,
   ogTitle = title,
   description,
-  path,
   noindex = false,
   ogType = 'website',
   image,
