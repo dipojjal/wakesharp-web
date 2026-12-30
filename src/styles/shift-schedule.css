@@ -1,0 +1,193 @@
+/* The shift schedule maker and its pages, on top of tools.css. The doubled classes
+   (.tool-page.ss-page) win over tools.css whichever file the build puts first. */
+.tool-page.ss-page{padding-top:1.25rem}
+.tool-page.ss-page .tool-breadcrumb{margin-bottom:1rem}
+.tool-page.ss-page h1{font-size:clamp(1.9rem,4vw,2.9rem);max-width:none}
+.tool-page.ss-page .tool-intro{font-size:1.06rem;line-height:1.6;max-width:78ch;margin:.6rem 0 1.25rem}
+.tool-panel.ss-tool{padding:clamp(.9rem,2vw,1.6rem);scroll-margin-top:5rem}
+.ss-tool [hidden]{display:none!important}
+
+/* Controls */
+.ss-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem 1rem}
+.ss-tool .ss-fields label{margin:0;min-width:0}
+.ss-tool .ss-fields input,.ss-tool .ss-fields select{padding:.55rem .7rem;margin-top:.3rem;min-height:44px;min-width:0;text-overflow:ellipsis}
+.ss-tool .ss-fields input[type=date],.ss-tool .ss-fields input[type=time]{-webkit-appearance:none;appearance:none}
+.ss-own-note{font-size:.88rem;line-height:1.5;margin-top:.6rem;color:#655750}
+.ss-more{margin-top:.7rem;font-size:.92rem}
+.ss-more summary{cursor:pointer;font-weight:750;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.ss-more[open] summary{margin-bottom:.6rem}
+.ss-tool .tool-error:empty{display:none}
+
+/* The sheet */
+.ss-sheet{margin-top:1rem;border-top:1px solid #e1dad2;padding-top:1rem}
+.ss-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem 1.5rem}
+.ss-head h2{font-size:1.35rem;line-height:1.3}
+.ss-head p{font-size:.9rem;line-height:1.5;color:#655750}
+.ss-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.ss-tool .ss-actions button{margin:0;padding:.5rem .9rem;font-size:.86rem;background:#fff}
+.ss-tool .ss-actions button:hover{border-color:var(--color-coral-ink);background:#fff7eb}
+.ss-tool .ss-actions button:first-child{background:var(--color-night-deep);color:var(--color-night-text);border-color:var(--color-night-deep)}
+.ss-link{margin-top:.75rem}
+.ss-stats{display:grid;grid-template-columns:repeat(7,auto);gap:.6rem 1.4rem;justify-content:space-between;margin-top:.8rem;padding:.75rem 1rem;background:#faf6ef;border-radius:.9rem}
+.ss-stats dt{font-size:.78rem;color:#655750}
+.ss-stats dd{font-weight:800;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.ss-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.8rem 0;font-size:.84rem;list-style:none;padding:0}
+.ss-legend li{display:flex;align-items:center;gap:.45rem}
+.ss-legend i{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:.3rem;font-style:normal;font-size:.72rem;font-weight:800}
+.ss-year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.3rem;align-items:start}
+.ss-month{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+.ss-month caption{text-align:start;font-weight:800;font-size:.95rem;padding:0 2px .15rem}
+.ss-month th{font-size:.7rem;font-weight:700;color:#655750;padding-bottom:.1rem}
+.ss-month td{height:2.05rem;text-align:center;font-size:.8rem;line-height:1.05;border-radius:.3rem;vertical-align:middle}
+.ss-month td b{display:block;font-size:.6rem;font-weight:800;line-height:1}
+.ss-holidays{margin-top:1rem;font-size:.88rem;line-height:1.6}
+.ss-holidays p{font-weight:800}
+.ss-holidays ul{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;list-style:none;padding:0}
+.ss-made{display:none}
+.ss-fine{margin-top:1rem;font-size:.84rem;line-height:1.6;color:#655750;max-width:95ch}
+.ss-fine a{text-decoration:underline;color:var(--color-morning-text);font-weight:700}
+
+/* Shift colors. Each one also carries a letter wherever it stands for a day. */
+.c-d{background:#fabf59;color:#332921;fill:#fabf59}
+.c-s{background:#f58c6b;color:#2a1f18;fill:#f58c6b}
+.c-n{background:#2b2b4f;color:#f5f2fa;fill:#2b2b4f}
+.c-f{background:#f0828c;color:#2a1a1c;fill:#f0828c}
+.c-k{background:#cfe6d6;color:#24402f;fill:#a9d3b7}
+.c-o{background:#f7f1e8;color:#655750;fill:#ece3d6}
+.c-h{outline:2px solid #b3261e;outline-offset:-1px}
+
+/* Crew chart */
+.ss-crews{margin-top:1.5rem;border-top:1px solid #e1dad2;padding-top:1.1rem}
+.ss-crews h2{font-size:1.15rem;margin-bottom:.6rem}
+.ss-scroll{overflow-x:auto;padding:3px 3px .6rem;overscroll-behavior-x:contain}
+.ss-crew{width:100%;border-collapse:separate;border-spacing:2px;font-size:.76rem;font-variant-numeric:tabular-nums}
+.ss-crew caption{display:none}
+.ss-crew th{font-weight:700;white-space:nowrap;text-align:center;color:#655750}
+.ss-crew thead tr:first-child th{text-align:start}
+.ss-crew th span{display:block;font-size:.64rem;font-weight:600}
+.ss-crew th.ss-we{background:#f0e6d8;border-radius:.25rem}
+.ss-crew th:first-child[scope=row],.ss-crew thead tr:first-child th:first-child{position:sticky;inset-inline-start:0;background:#fff;text-align:start;padding-inline-end:.6rem;z-index:1}
+.ss-crew td{min-width:1.6rem;height:1.85rem;text-align:center;font-weight:800;border-radius:.25rem}
+.ss-you th{color:var(--color-morning-text);font-weight:800}
+
+/* Strips */
+.ss-strip{display:inline-flex;gap:1px;width:100%;max-width:26rem;height:1.15rem;vertical-align:middle}
+.ss-strip i{flex:1 1 0;min-width:2px;border-radius:2px}
+.ss-strip .c-o{background:#e9dfd1}
+.ss-mini{display:block;width:100%;max-width:21rem;height:auto}
+.ss-lines{display:grid;gap:.9rem;margin:1rem 0;padding:0;list-style:none}
+.ss-lines li{line-height:1.5}
+.ss-lines .ss-strip{display:flex;margin-top:.35rem}
+
+/* The text below the tool: one centred column, the release notice included. Three
+   classes, because the notice's own component sets its width and margin with two. */
+.tool-page.ss-page .release-notice{max-width:46rem;margin:1rem auto 1.25rem}
+.ss-body{max-width:46rem;margin:2.75rem auto 0;line-height:1.8}
+.ss-body h2{font-size:1.45rem;line-height:1.35;margin:2.25rem 0 .6rem}
+.ss-body h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+.ss-body p+p{margin-top:.9rem}
+.ss-body a{text-decoration:underline;text-underline-offset:3px}
+.ss-body ul:not(.ss-lines){list-style:disc;padding-inline-start:1.3rem;margin:.7rem 0}
+.ss-body details{border-bottom:1px solid #e1dad2;padding:.7rem 0}
+.ss-body summary{cursor:pointer;font-weight:750}
+.ss-body details p{margin-top:.5rem}
+.ss-load{display:inline-flex;align-items:center;border:1px solid #958b82;border-radius:999px;background:#fff;padding:.35rem .9rem;min-height:40px;margin:.25rem .3rem .25rem 0;font-weight:750;font-size:.88rem;line-height:1.3;cursor:pointer}
+.ss-load:hover{border-color:var(--color-coral-ink)}
+.ss-load[hidden]{display:none}
+.ss-page button:focus-visible,.ss-scroll:focus-visible{outline:3px solid var(--color-coral-ink);outline-offset:3px}
+
+/* Tables */
+.ss-wide{margin-top:2.75rem}
+.ss-wide>h2{font-size:1.55rem;margin-bottom:.5rem}
+.ss-wide>p{max-width:46rem;line-height:1.75;margin-bottom:1rem}
+.ss-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e1dad2;font-size:.92rem;line-height:1.5;font-variant-numeric:tabular-nums;margin:1rem 0}
+.ss-table th,.ss-table td{padding:.65rem .8rem;border-bottom:1px solid #ece5dc;text-align:start;vertical-align:middle}
+.ss-table thead th{font-size:.8rem;color:#655750;background:#faf6ef;vertical-align:bottom}
+.ss-table tbody th{font-weight:800}
+.ss-table a{text-decoration:underline;text-underline-offset:3px}
+.ss-table small{display:block;font-weight:500;font-size:.82rem;color:#655750}
+.ss-table .ss-num{text-align:end;white-space:nowrap}
+.ss-table .ss-shape{width:32%;min-width:9rem}
+.ss-table mark{background:#ffe3a8;color:inherit;border-radius:.25rem;padding:0 .3rem;font-weight:800}
+.ss-filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}
+.ss-filter .ss-load{margin:0}
+.ss-filter [aria-pressed=true]{background:var(--color-night-deep);color:var(--color-night-text);border-color:var(--color-night-deep)}
+
+/* The app */
+.ss-app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.5rem;align-items:center;background:#f6e7d5;border-radius:1.5rem;padding:clamp(1.4rem,3vw,2.4rem);margin-top:2.5rem}
+.ss-app h2{font-size:1.6rem;line-height:1.35;margin-bottom:.7rem}
+.ss-app p{line-height:1.7;max-width:60ch}
+.ss-app p+p{margin-top:.7rem}
+.ss-app-links{margin:1.2rem 0 0;font-size:.88rem;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+.ss-app-links a{text-decoration:underline;text-underline-offset:3px}
+.ss-app-text>.flex{margin-top:1.2rem}
+
+@media(max-width:1050px){.ss-stats{grid-template-columns:repeat(4,auto)}}
+@media(max-width:900px){
+  .ss-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ss-year{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .ss-app{grid-template-columns:1fr}
+  .ss-app .phone-frame{margin-inline:auto}
+  /* Each row becomes a card, with the column's name in front of its value. */
+  .ss-cards,.ss-cards tbody,.ss-cards tr,.ss-cards td,.ss-cards th{display:block;width:auto}
+  .ss-cards{border:0;background:none}
+  .ss-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ss-cards tr{background:#fff;border:1px solid #e1dad2;border-radius:1rem;padding:.8rem 1rem;margin-bottom:.75rem}
+  .ss-cards tr[hidden]{display:none}
+  .ss-cards th,.ss-cards td{border:0;padding:.2rem 0}
+  .ss-cards td[data-label]{display:flex;justify-content:space-between;gap:1rem;text-align:end}
+  .ss-cards td[data-label]:before{content:attr(data-label);color:#655750;font-size:.85rem;text-align:start}
+  .ss-cards .ss-shape{width:auto;padding:.4rem 0}
+  .ss-mini{max-width:none}
+}
+@media(max-width:560px){
+  .ss-year{grid-template-columns:1fr}
+  .ss-month td{height:2.3rem;font-size:.88rem}
+  .ss-month td b{font-size:.66rem}
+  .ss-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ss-fields{gap:.6rem .7rem}
+  .ss-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .ss-tool .ss-actions button{padding:.4rem .5rem;font-size:.82rem;line-height:1.2}
+  .ss-tool .ss-fields label{font-size:.84rem}
+  .ss-tool .ss-fields input,.ss-tool .ss-fields select{font-size:1rem;padding:.5rem}
+}
+
+/* Landscape: the year on one page, then the crew chart on a second when the pattern has crews. */
+@page{size:landscape;margin:9mm}
+@media print{
+  html,body{background:#fff!important}
+  body:has(.ss-sheet)>:not(main),.ss-page .tool-wrap>:not(.ss-tool),.ss-tool>:not(.ss-sheet,.ss-crews),.ss-actions,.ss-link{display:none!important}
+  .ss-page,.ss-page .tool-wrap,.ss-tool{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:#fff!important;max-width:none!important}
+  .ss-sheet{margin:0;padding:0;border:0;color:#000;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ss-head{display:block}
+  .ss-head h2{font-size:15pt;line-height:1.1}
+  .ss-head p{font-size:8.5pt}
+  .ss-stats{grid-template-columns:repeat(7,auto);padding:1.2mm 3mm;margin-top:1.5mm;border-radius:2mm}
+  .ss-stats dt{font-size:7pt;line-height:1.2}
+  .ss-stats dd{font-size:9pt;line-height:1.2}
+  .ss-legend{margin:1.5mm 0;font-size:8pt;gap:0 5mm}
+  .ss-legend i{width:4mm;height:4mm;font-size:6.5pt;border-radius:.8mm}
+  .ss-year{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5mm 6mm}
+  .ss-month{border-spacing:.4mm}
+  .ss-month caption{font-size:9.5pt;line-height:1.1;padding:0}
+  .ss-month th{font-size:6.5pt;line-height:1.1;padding:0}
+  .ss-month td{height:6.5mm;font-size:8.5pt;line-height:1;border-radius:.8mm;padding:0}
+  .ss-month td b{display:inline;font-size:6.5pt;margin-inline-start:.6mm}
+  .ss-holidays{margin-top:1.5mm;font-size:7.5pt;line-height:1.3}
+  .ss-holidays p{display:inline}
+  .ss-holidays ul{display:inline}
+  .ss-holidays li{display:inline-block;margin-inline-start:3mm}
+  .ss-made{display:block;margin-top:1mm;font-size:7pt;color:#444}
+  .ss-crews{break-before:page;margin:0;padding:0;border:0;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ss-crews h2{font-size:15pt;line-height:1.1;margin:0 0 1.5mm}
+  .ss-scroll{overflow:visible;padding:0}
+  .ss-crew{table-layout:fixed;border-spacing:.4mm;font-size:8pt}
+  .ss-crew caption{display:table-caption;text-align:start;font-size:8.5pt;line-height:1.4;padding-bottom:3mm}
+  .ss-crew thead tr:first-child th:first-child{width:16mm}
+  .ss-crew th:first-child[scope=row],.ss-crew thead tr:first-child th:first-child{position:static;padding-inline-end:1mm}
+  .ss-crew th{overflow:hidden}
+  .ss-crew th span{font-size:6pt}
+  .ss-crew td{min-width:0;height:11mm;border-radius:.8mm;padding:0}
+}

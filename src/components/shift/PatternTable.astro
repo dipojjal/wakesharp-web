@@ -1,0 +1,67 @@
+---
+/**
+ * Patterns side by side, every figure computed for SCHEDULE_YEAR from a cycle
+ * that starts on the year's first Monday. "hub" lists the pattern pages with
+ * filters; "group" shows each pattern's whole year and loads it into the maker.
+ */
+import { SCHEDULE_YEAR, type ShiftGroup } from '../../data/shift-patterns';
+import { defaultSetup, num, pathFor, renderStrip, renderYearStrip, roundText, yearStats } from '../../lib/tools/shift-schedule';
+import { patternBySlug } from '../../data/shift-patterns';
+
+export interface Row { slug: string; version?: number }
+interface Props { mode: 'hub' | 'group'; rows: Row[]; caption: string }
+const { mode, rows, caption } = Astro.props;
+
+const FILTERS: [ShiftGroup | 'all', string][] = [['all', 'All'], ['12', '12 hours'], ['8', '8 hours'], ['10', '9 to 10 hours'], ['24', '24 hours and fire service']];
+const list = rows.map(({ slug, version = 0 }) => {
+  const pattern = patternBySlug(slug)!;
+  const variant = pattern.variants[version];
+  const setup = defaultSetup(slug, version);
+  const lengths = typeof pattern.hours === 'number' ? [pattern.hours] : [...new Set(Object.values(pattern.hours))].sort((a, b) => a - b);
+  return { pattern, variant, version, setup, stats: yearStats(setup), shift: `${lengths.join(' and ')} h`, crews: variant.crews?.length };
+});
+/** Whole-day shifts have no night runs to compare, so a fire service table shows the average week there. */
+const allDay = list.every(({ pattern }) => pattern.group === '24');
+---
+{mode === 'hub' && <div class="ss-filter" role="group" aria-label="Show patterns by shift length" data-filter hidden>
+  {FILTERS.map(([id, label]) => <button type="button" class="ss-load" data-show={id} aria-pressed={id === 'all' ? 'true' : 'false'}>{label}</button>)}
+</div>}
+<table class="ss-table ss-cards" data-pattern-table>
+  <caption class="sr-only">{caption}</caption>
+  {mode === 'hub' ? <>
+    <thead><tr><th scope="col">Pattern</th><th scope="col">One round</th><th scope="col" class="ss-num">Shift</th><th scope="col" class="ss-num">Average week</th><th scope="col" class="ss-num">Weekends off in {SCHEDULE_YEAR}</th><th scope="col" class="ss-num">Crews</th></tr></thead>
+    <tbody>{list.map(({ pattern, variant, stats, shift, crews }) => <tr data-group={pattern.group}>
+      <th scope="row"><a href={pathFor({ pattern: pattern.slug })}>{pattern.name}</a><small>{variant.label}</small></th>
+      <td class="ss-shape"><Fragment set:html={renderStrip(variant.cycle, pattern.words)} /></td>
+      <td class="ss-num" data-label="Shift">{shift}</td>
+      <td class="ss-num" data-label="Average week">{num(stats.average)} h</td>
+      <td class="ss-num" data-label={`Weekends off in ${SCHEDULE_YEAR}`}>{stats.weekendsOff} of {stats.weekends}</td>
+      <td class="ss-num" data-label="Crews">{crews ?? 'Varies'}</td>
+    </tr>)}</tbody>
+  </> : <>
+    <thead><tr><th scope="col">Pattern</th><th scope="col">All of {SCHEDULE_YEAR}, a column for each week</th><th scope="col" class="ss-num">Longest run</th><th scope="col" class="ss-num">{allDay ? 'Average week' : 'Nights in a row'}</th><th scope="col" class="ss-num">Heaviest week</th><th scope="col" class="ss-num">Weekends off</th><th scope="col"><span class="sr-only">Load</span></th></tr></thead>
+    <tbody>{list.map(({ pattern, variant, version, setup, stats }) => <tr>
+      <th scope="row">{pattern.hasPage ? <a href={pathFor({ pattern: pattern.slug })}>{pattern.name}</a> : pattern.name}<small>{roundText(variant.cycle, pattern.words)}</small></th>
+      <td class="ss-shape"><Fragment set:html={renderYearStrip(setup)} /></td>
+      <td class="ss-num" data-label="Longest run">{stats.longestOn} on, {stats.longestOff} off</td>
+      <td class="ss-num" data-label={allDay ? 'Average week' : 'Nights in a row'}>{allDay ? `${num(stats.average)} h` : stats.nightsInRow || 'None'}</td>
+      <td class="ss-num" data-label="Heaviest week">{num(stats.heaviest)} h</td>
+      <td class="ss-num" data-label="Weekends off">{stats.weekendsOff} of {stats.weekends}</td>
+      <td><button type="button" class="ss-load" data-needs-tool hidden data-load-pattern={pattern.slug} data-load-version={version} aria-label={`Open ${pattern.name}, ${variant.label}, in the maker`}>Open</button></td>
+    </tr>)}</tbody>
+  </>}
+</table>
+
+<script>
+  for (const filter of document.querySelectorAll<HTMLElement>('[data-filter]')) {
+    const rows = document.querySelectorAll<HTMLElement>('[data-pattern-table] tr[data-group]');
+    filter.hidden = false;
+    filter.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-show]');
+      if (!button) return;
+      for (const b of filter.querySelectorAll('[data-show]')) b.setAttribute('aria-pressed', String(b === button));
+      for (const row of rows) row.hidden = button.dataset.show !== 'all' && row.dataset.group !== button.dataset.show;
+    });
+  }
+</script>
+<style>.ss-filter[hidden]{display:none}</style>

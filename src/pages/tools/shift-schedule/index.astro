@@ -1,0 +1,26 @@
+---
+import ShiftSchedulePage from '../../../layouts/ShiftSchedulePage.astro';
+import PatternTable from '../../../components/shift/PatternTable.astro';
+import { HUB, HUB_GROUPS } from '../../../data/shift-pages';
+import { SCHEDULE_YEAR } from '../../../data/shift-patterns';
+import { defaultSetup } from '../../../lib/tools/shift-schedule';
+---
+<ShiftSchedulePage page="hub" title={HUB.title} h1={HUB.h1} description={HUB.description} lede={HUB.lede} setup={defaultSetup('4-on-4-off')} app={HUB.app} related={[]}>
+  <div class="ss-wide" slot="tables">
+    <h2>{HUB.rows.length} shift patterns compared</h2>
+    <p>One round of each pattern, day by day: amber for days, coral for evenings, navy for nights, pink for 24 hours. Weekends off are counted for {SCHEDULE_YEAR} with the round starting on the first Monday.</p>
+    <PatternTable mode="hub" rows={HUB.rows} caption={`Shift patterns with their average week and weekends off in ${SCHEDULE_YEAR}`} />
+  </div>
+  <h2>Not sure what yours is called?</h2>
+  <p>Start from the length of a shift. Each of these pages puts the patterns side by side over a whole year.</p>
+  <ul>{HUB_GROUPS.map(({ path, name, text }) => <li><a href={path}>{name}</a>: {text}</li>)}</ul>
+  <h2>Type your own pattern</h2>
+  <Fragment set:html={HUB.own} />
+  <h2>How the calendar counts</h2>
+  <ul>
+    <li><b>Hours</b> go to the day a shift starts, so a night from 7 pm on Friday is Friday’s.</li>
+    <li><b>Average week</b> is one full round of the pattern, spread over seven-day weeks.</li>
+    <li><b>Weekends off</b> are the Saturdays and Sundays with no shift starting on either day.</li>
+    <li><b>The phone file</b> repeats your shifts to the end of the year shown. Importing a second one adds to the first, so delete the old calendar before you bring in a new version.</li>
+  </ul>
+</ShiftSchedulePage>

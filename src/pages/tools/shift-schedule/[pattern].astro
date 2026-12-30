@@ -1,0 +1,31 @@
+---
+import ShiftSchedulePage from '../../../layouts/ShiftSchedulePage.astro';
+import PatternTable from '../../../components/shift/PatternTable.astro';
+import { GROUP_PAGES, HUB, SHIFT_PAGES } from '../../../data/shift-pages';
+import { defaultSetup } from '../../../lib/tools/shift-schedule';
+
+export const getStaticPaths = () => [...Object.keys(SHIFT_PAGES), ...Object.keys(GROUP_PAGES)].map((pattern) => ({ params: { pattern } }));
+
+const { pattern } = Astro.params;
+const group = GROUP_PAGES[pattern];
+const page = group ?? SHIFT_PAGES[pattern];
+const first = group?.tables[0].rows[0];
+---
+<ShiftSchedulePage
+  page={pattern}
+  title={page.title}
+  h1={page.h1}
+  description={page.description}
+  lede={page.lede}
+  setup={first ? defaultSetup(first.slug, first.version) : defaultSetup(pattern)}
+  app={group ? HUB.app : SHIFT_PAGES[pattern].app}
+  faq={page.faq}
+  related={page.related}
+>
+  {group && <Fragment slot="tables">{group.tables.map((table) => <div class="ss-wide">
+    <h2>{table.h2}</h2>
+    <p>{table.text}</p>
+    <PatternTable mode="group" rows={table.rows} caption={table.h2} />
+  </div>)}</Fragment>}
+  {page.sections.map((section) => <><h2>{section.h2}</h2><Fragment set:html={section.html} /></>)}
+</ShiftSchedulePage>

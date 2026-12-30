@@ -1,0 +1,22 @@
+---
+/**
+ * The app beside a tool that WakeSharp continues on the phone: what to do next,
+ * one download button and a real screen. The words come from the page.
+ */
+import { pageIdFor } from '../lib/download';
+import { capture, type CaptureKey } from '../lib/store-assets';
+import { toolCopy } from '../i18n/tools';
+import PhoneFrame from './PhoneFrame.astro';
+import StoreButtons from './StoreButtons.astro';
+interface Props { path: string; heading: string; lines: string[]; screen: CaptureKey; screenAlt: string; feature: { href: string; label: string } }
+const { path, heading, lines, screen, screenAlt, feature } = Astro.props;
+---
+<aside class="ss-app">
+  <div class="ss-app-text">
+    <h2>{heading}</h2>
+    {lines.map((line) => <p>{line}</p>)}
+    <StoreButtons pageId={pageIdFor(path)} placement="tool-result" localeCode="en" />
+    <p class="ss-app-links"><a href={feature.href}>{feature.label}</a><a href="/#pricing">{toolCopy('en').freeNote}</a></p>
+  </div>
+  <PhoneFrame src={capture('en', screen)} alt={screenAlt} width={230} />
+</aside>

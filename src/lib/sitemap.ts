@@ -119,6 +119,8 @@ export function sitemapLastmod(page: string, distDir: string): Date | undefined 
   if (path === '/support' && prefix === '') return new Date('2026-11-13T17:00:00Z');
   // 2026-11-07: the bold store screenshots, the 2.29 in-app screens and the $29.99 yearly price.
   if (path === '/support' || path === '/compare/wakesharp-vs-alarmy') return new Date('2026-11-07T17:00:00Z');
+  // 2026-12-30: the shift schedule maker and its pattern pages.
+  if (path === '/tools/shift-schedule' || path.startsWith('/tools/shift-schedule/')) return new Date('2026-12-30T17:00:00Z');
   if (path === '/about') return new Date('2026-10-23T16:00:00Z');
   if (path === '/privacy') return new Date(PRIVACY.lastUpdated);
   if (path === '/terms') return new Date(SITE.lastUpdated);

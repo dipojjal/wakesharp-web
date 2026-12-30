@@ -1,0 +1,344 @@
+---
+/**
+ * The shift schedule maker. The build prints the first calendar with the same
+ * functions the browser redraws it with (src/lib/tools/shift-schedule.ts), so
+ * the page is complete before any script runs.
+ *
+ * Buttons anywhere on the page can load a pattern into it: data-load-pattern
+ * and data-load-version, or data-load-own with a pattern typed as text.
+ */
+import { SCHEDULE_YEARS, SHIFT_PATTERNS, type ShiftCode } from '../../data/shift-patterns';
+import { HOLIDAY_REGIONS } from '../../data/holidays';
+import { CUSTOM, PATTERN_HINT, positionLabels, renderCrews, renderHolidays, renderLegend, renderStats, renderYear, rotaOf, sheetNote, sheetTitle, TOOL_PATH, type Setup } from '../../lib/tools/shift-schedule';
+
+interface Props {
+  setup: Setup;
+  /** What the page is about: a pattern's slug, "hub", or a group page's slug. It decides which saved setup may come back. */
+  page: string;
+}
+const { setup, page } = Astro.props;
+const rota = rotaOf(setup);
+const GROUPS = [['12', '12-hour shifts'], ['8', '8-hour shifts'], ['10', '9 and 10-hour shifts'], ['24', '24 hours and fire service']] as const;
+const TIMES: [ShiftCode, string][] = [['D', 'Day shift starts'], ['S', 'Evening shift starts'], ['N', 'Night shift starts'], ['F', '24-hour shift starts']];
+const pattern = SHIFT_PATTERNS.find((p) => p.slug === setup.pattern)!;
+---
+<section class="tool-panel ss-tool" data-tool="shift-schedule" data-page={page} data-setup={JSON.stringify(setup)} aria-label="Shift schedule maker">
+  <noscript><p class="tool-notice">This calendar is ready to read and print. Changing it needs JavaScript.</p></noscript>
+  <form data-ss-form>
+    <fieldset disabled data-controls>
+      <legend class="sr-only">Your shift pattern</legend>
+      <div class="ss-fields">
+        <label for="ss-pattern">Pattern
+          <select id="ss-pattern" name="pattern" autocomplete="off">
+            {GROUPS.map(([group, label]) => <optgroup label={label}>{SHIFT_PATTERNS.filter((p) => p.group === group).map((p) => <option value={p.slug} selected={p.slug === setup.pattern}>{p.name}</option>)}</optgroup>)}
+            <optgroup label="Something else"><option value={CUSTOM}>My own pattern</option></optgroup>
+          </select>
+        </label>
+        <label for="ss-version" data-version-field>Version
+          <select id="ss-version" name="version" autocomplete="off">{pattern.variants.map((v, i) => <option value={i} selected={i === setup.version}>{v.label}</option>)}</select>
+        </label>
+        <label for="ss-own" data-own-field hidden>Your pattern
+          <input id="ss-own" name="own" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" aria-describedby="ss-own-note" />
+        </label>
+        <label for="ss-date">A day you know
+          <input id="ss-date" name="date" type="date" value={setup.date} min="2020-01-01" max="2035-12-31" required autocomplete="off" />
+        </label>
+        <label for="ss-position">On that day I work
+          <select id="ss-position" name="position" autocomplete="off">{positionLabels(rota.cycle, rota.words).map((label, i) => <option value={i} selected={i === setup.position}>{label}</option>)}</select>
+        </label>
+      </div>
+      <p id="ss-own-note" class="ss-own-note" data-own-note hidden>{PATTERN_HINT}</p>
+      <details class="ss-more">
+        <summary>Times, year and holidays</summary>
+        <div class="ss-fields">
+          {TIMES.map(([code, label]) => <label for={`ss-start-${code}`} data-time={code} hidden={!rota.codes.includes(code)}>{label}<input id={`ss-start-${code}`} name={`start-${code}`} type="time" value={rota.codes.includes(code) ? rota.startOf(code) : ''} autocomplete="off" /></label>)}
+          <label for="ss-hours" data-hours-field hidden={rota.fixedHours}>Hours in a shift
+            <input id="ss-hours" name="hours" type="text" inputmode="decimal" value={rota.fixedHours ? '' : String(rota.hoursOf(rota.codes[0]))} autocomplete="off" />
+          </label>
+          <label for="ss-year">Year
+            <select id="ss-year" name="year" autocomplete="off">{SCHEDULE_YEARS.map((y) => <option value={y} selected={y === setup.year}>{y}</option>)}</select>
+          </label>
+          <label for="ss-region">Public holidays
+            <select id="ss-region" name="region" autocomplete="off">{HOLIDAY_REGIONS.map((r) => <option value={r.id} selected={r.id === setup.region}>{r.label}</option>)}</select>
+          </label>
+        </div>
+      </details>
+    </fieldset>
+  </form>
+  <p class="tool-error" role="alert" data-error></p>
+
+  <div class="ss-sheet" data-sheet>
+    <div class="ss-head">
+      <div><h2 data-title>{sheetTitle(setup)}</h2><p data-note>{sheetNote(setup)}</p></div>
+      <div class="ss-actions" data-actions hidden>
+        <button type="button" data-action="print">Print or save as PDF</button>
+        <button type="button" data-action="link">Copy link</button>
+        <button type="button" data-action="ics">Add to phone calendar (.ics)</button>
+        <button type="button" data-action="csv">Spreadsheet (.csv)</button>
+      </div>
+    </div>
+    <p class="ss-link" data-link-field hidden><label for="ss-link">Copy this link<input id="ss-link" type="text" readonly /></label></p>
+    <dl class="ss-stats" data-stats set:html={renderStats(setup)} />
+    <ul class="ss-legend" data-legend set:html={renderLegend(setup)} />
+    <div class="ss-year" data-year set:html={renderYear(setup)} />
+    <div class="ss-holidays" data-holidays set:html={renderHolidays(setup)} />
+    <p class="ss-made">Made at wakesharp.app{TOOL_PATH}</p>
+  </div>
+  <p class="sr-only" role="status" data-status></p>
+  <p class="ss-fine">A shift counts on the day it starts. A weekend off has no shift starting on Saturday or Sunday. Your dates stay in this browser; the link you copy carries them so it can rebuild the calendar. <a data-more hidden href={TOOL_PATH}></a></p>
+
+  <div class="ss-crews" data-crews-block hidden={!rota.crews.length}>
+    <h2>All crews, one full round</h2>
+    <div class="ss-scroll" role="region" aria-label="Crew chart" tabindex="0" data-crews set:html={renderCrews(setup)} />
+  </div>
+</section>
+
+<script>
+  import { patternBySlug, SCHEDULE_YEAR, type ShiftCode } from '../../data/shift-patterns';
+  import type { HolidayRegion } from '../../data/holidays';
+  import { trackWebsite } from '../../scripts/website-analytics';
+  import {
+    CUSTOM, decodeSetup, describe, encodeSetup, fileName, parseHours, parsePattern, pathFor, PATTERN_HINT, positionLabels,
+    renderCrews, renderHolidays, renderLegend, renderStats, renderYear, rotaOf, sheetNote, sheetTitle, toCsv, toDay, toIcs, yearStats, type Setup,
+  } from '../../lib/tools/shift-schedule';
+
+  const KEY = 'ws_shift_schedule';
+  const EXAMPLE = '2 days 2 nights 4 off';
+
+  for (const tool of document.querySelectorAll<HTMLElement>('[data-tool="shift-schedule"]')) {
+    const $ = <T extends HTMLElement>(selector: string) => tool.querySelector<T>(selector)!;
+    const form = $<HTMLFormElement>('[data-ss-form]');
+    const field = <T extends HTMLElement = HTMLInputElement>(name: string) => form.elements.namedItem(name) as unknown as T;
+    const pattern = field<HTMLSelectElement>('pattern');
+    const version = field<HTMLSelectElement>('version');
+    const position = field<HTMLSelectElement>('position');
+    const own = field('own');
+    const error = $('[data-error]');
+    const status = $('[data-status]');
+    const page = tool.dataset.page!;
+
+    let setup: Setup = JSON.parse(tool.dataset.setup!);
+    /** The visitor has said where they stand, so a change of pattern keeps it where it can. */
+    let placed = false;
+    let ownText = EXAMPLE;
+    /** The shift length a typed name brought with it (4/10 is 10 hours); it goes when the name does. */
+    let namedHours: number | undefined;
+    let started = false, completed = false;
+
+    const start = () => { if (!started) { started = true; trackWebsite('website_tool_started', { tool: 'shift-schedule' }); } };
+    const complete = () => { start(); if (!completed) { completed = true; trackWebsite('website_tool_completed', { tool: 'shift-schedule' }); } };
+    const labelsOf = (s: Setup) => { const r = rotaOf(s); return positionLabels(r.cycle, r.words); };
+    const options = (select: HTMLSelectElement, labels: string[], chosen: number) => select.replaceChildren(...labels.map((label, i) => new Option(label, String(i), false, i === chosen)));
+
+    function draw() {
+      const rota = rotaOf(setup);
+      const custom = setup.pattern === CUSTOM;
+      pattern.value = setup.pattern;
+      options(version, custom ? ['My own pattern'] : patternBySlug(setup.pattern)!.variants.map((v) => v.label), setup.version);
+      $('[data-version-field]').hidden = custom;
+      $('[data-own-field]').hidden = !custom;
+      const note = $('[data-own-note]');
+      note.hidden = !custom;
+      if (custom) { if (document.activeElement !== own) own.value = ownText; note.textContent = `Read as ${describe(rota.cycle)}. ${PATTERN_HINT}`; }
+      field('date').value = setup.date;
+      options(position, labelsOf(setup), setup.position);
+      for (const label of form.querySelectorAll<HTMLElement>('[data-time]')) {
+        const code = label.dataset.time as ShiftCode;
+        label.hidden = !rota.codes.includes(code);
+        if (!label.hidden) label.querySelector('input')!.value = rota.startOf(code);
+      }
+      $('[data-hours-field]').hidden = rota.fixedHours;
+      if (!rota.fixedHours && document.activeElement !== field('hours')) {
+        const each = new Set(rota.codes.map((c) => rota.hoursOf(c)));
+        field('hours').value = each.size === 1 ? String([...each][0]) : '';
+      }
+      field<HTMLSelectElement>('year').value = String(setup.year);
+      field<HTMLSelectElement>('region').value = setup.region;
+
+      $('[data-title]').textContent = sheetTitle(setup);
+      $('[data-note]').textContent = sheetNote(setup);
+      $('[data-stats]').innerHTML = renderStats(setup);
+      $('[data-legend]').innerHTML = renderLegend(setup);
+      $('[data-year]').innerHTML = renderYear(setup);
+      $('[data-holidays]').innerHTML = renderHolidays(setup);
+      $('[data-crews]').innerHTML = renderCrews(setup);
+      $('[data-crews-block]').hidden = !rota.crews.length;
+      $('[data-link-field]').hidden = true;
+      const more = $<HTMLAnchorElement>('[data-more]');
+      more.hidden = custom || setup.pattern === page || !patternBySlug(setup.pattern)!.hasPage;
+      more.href = pathFor(setup);
+      more.textContent = `Read about the ${rota.name} schedule`;
+    }
+
+    /** Every change by the visitor ends here: redraw, say what changed, remember it. */
+    function apply(next: Setup) {
+      setup = next;
+      error.textContent = '';
+      start();
+      draw();
+      const s = yearStats(setup);
+      status.textContent = `${sheetTitle(setup)}: ${s.shifts} shifts, ${s.weekendsOff} of ${s.weekends} weekends off.`;
+      try { localStorage.setItem(KEY, JSON.stringify({ page, setup: encodeSetup(setup), own: ownText })); } catch { /* The calendar works without storage. */ }
+    }
+
+    function moveTo(slug: string, v = 0, custom = '', hours?: number) {
+      const before = placed ? labelsOf(setup)[setup.position] : '';
+      const from = setup.pattern === CUSTOM ? undefined : patternBySlug(setup.pattern);
+      const to = slug === CUSTOM ? undefined : patternBySlug(slug);
+      // The visitor's own times fit another pattern only when its shifts are the same length.
+      const keep = slug === setup.pattern || (from && to && from.group === to.group && !from.fixedHours && !to.fixedHours);
+      const next: Setup = { ...setup, pattern: slug, version: v, custom, position: 0, ...(keep ? {} : { starts: {}, hours: null }) };
+      if (hours) next.hours = hours;
+      else if (namedHours && next.hours === namedHours) next.hours = null;
+      namedHours = hours;
+      if (before) {
+        // The same words if the new pattern has them, else the first day with the same shift.
+        const same = labelsOf(next).indexOf(before);
+        next.position = same >= 0 ? same : Math.max(0, rotaOf(next).cycle.indexOf(rotaOf(setup).cycle[setup.position]));
+      }
+      apply(next);
+    }
+    function readOwn(): boolean {
+      const parsed = parsePattern(own.value);
+      if ('error' in parsed) { error.textContent = parsed.error; own.setAttribute('aria-invalid', 'true'); return false; }
+      own.removeAttribute('aria-invalid');
+      const last = parsePattern(ownText);
+      ownText = own.value;
+      // "4 on 4 off 10h" after "4 on 4 off" is the same cycle with another shift length.
+      const resized = parsed.hours !== ('error' in last ? undefined : last.hours);
+      if (setup.pattern !== CUSTOM || parsed.cycle !== setup.custom || resized) moveTo(CUSTOM, 0, parsed.cycle, parsed.hours);
+      else error.textContent = '';
+      return true;
+    }
+    function loadOwn(text: string, hours?: number) {
+      own.value = text;
+      if (readOwn() && hours) { namedHours = hours; apply({ ...setup, hours }); }
+    }
+
+    form.addEventListener('submit', (event) => { event.preventDefault(); if (setup.pattern === CUSTOM) readOwn(); });
+    own.addEventListener('input', () => {
+      // While typing, redraw only once it reads as a pattern; the message waits until the field is left.
+      if (!('error' in parsePattern(own.value))) readOwn();
+    });
+    form.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement | HTMLSelectElement;
+      switch (input.name) {
+        case 'pattern':
+          if (input.value === CUSTOM) { loadOwn(ownText); own.focus(); own.select(); } else moveTo(input.value);
+          break;
+        case 'version': moveTo(setup.pattern, Number(input.value), setup.custom); break;
+        case 'own': readOwn(); break;
+        case 'date':
+          try {
+            if (!input.validity.valid) throw new RangeError();
+            toDay(input.value);
+            placed = true;
+            apply({ ...setup, date: input.value });
+          } catch { error.textContent = 'Pick a date between 2020 and 2035 when you know what you work.'; }
+          break;
+        case 'position': placed = true; apply({ ...setup, position: Number(input.value) }); break;
+        case 'year': apply({ ...setup, year: Number(input.value) }); break;
+        case 'region': apply({ ...setup, region: input.value as HolidayRegion }); break;
+        case 'hours': {
+          const hours = parseHours(input.value);
+          if (hours === null) error.textContent = 'Type the length of one shift in hours, for example 12 or 11.5.';
+          else apply({ ...setup, hours });
+          break;
+        }
+        default: {
+          const code = input.name.replace('start-', '') as ShiftCode;
+          if (!input.value) { draw(); break; }
+          const starts = { ...setup.starts, [code]: input.value };
+          // Two 12-hour shifts hand over to each other, so nights follow days until they are set.
+          const rota = rotaOf(setup);
+          if (code === 'D' && !setup.starts.N && rota.codes.join('') === 'DN' && rota.hoursOf('D') === 12) {
+            const [h, m] = input.value.split(':');
+            starts.N = `${String((Number(h) + 12) % 24).padStart(2, '0')}:${m}`;
+          }
+          apply({ ...setup, starts });
+        }
+      }
+    });
+
+    function save(text: string, type: string, extension: string) {
+      const url = URL.createObjectURL(new Blob([text], { type }));
+      const link = Object.assign(document.createElement('a'), { href: url, download: fileName(setup, extension) });
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      status.textContent = `${fileName(setup, extension)} is ready.`;
+      complete();
+    }
+    $('[data-actions]').addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-action]');
+      if (!button) return;
+      switch (button.dataset.action) {
+        case 'print': complete(); window.print(); break;
+        case 'ics': save(toIcs(setup, new Date()), 'text/calendar;charset=utf-8', 'ics'); break;
+        case 'csv': save(toCsv(setup), 'text/csv;charset=utf-8', 'csv'); break;
+        case 'link': {
+          const url = `${location.origin}${pathFor(setup)}#${encodeSetup(setup)}`;
+          try {
+            await navigator.clipboard.writeText(url);
+            const label = button.textContent;
+            button.textContent = 'Copied';
+            button.disabled = true;
+            status.textContent = 'Link copied. It opens this calendar.';
+            setTimeout(() => { button.textContent = label; button.disabled = false; }, 2000);
+          } catch {
+            $('[data-link-field]').hidden = false;
+            const input = $<HTMLInputElement>('#ss-link');
+            input.value = url;
+            input.focus();
+            input.select();
+          }
+          complete();
+        }
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-load-pattern],[data-load-own]');
+      if (!button) return;
+      if (button.dataset.loadOwn) loadOwn(button.dataset.loadOwn, Number(button.dataset.loadHours) || undefined);
+      else moveTo(button.dataset.loadPattern!, Number(button.dataset.loadVersion ?? 0));
+      tool.scrollIntoView({ block: 'start' });
+      pattern.focus({ preventScroll: true });
+    });
+
+    /** Shows a setup from a link or from the last visit, without counting it as a change. */
+    function restore(saved: Setup, text?: string) {
+      setup = saved;
+      placed = true;
+      if (setup.pattern === CUSTOM) ownText = text ?? describe(setup.custom);
+      if (setup.pattern === CUSTOM && 'error' in parsePattern(ownText)) ownText = setup.custom;
+      const typed = setup.pattern === CUSTOM ? parsePattern(ownText) : undefined;
+      namedHours = typed && !('error' in typed) && typed.hours === setup.hours ? typed.hours : undefined;
+      own.value = ownText;
+      error.textContent = '';
+      draw();
+    }
+    function fromHash(): boolean {
+      const linked = decodeSetup(location.hash);
+      if (linked) restore(linked);
+      return Boolean(linked);
+    }
+    function fromLastVisit() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+        const last = saved && decodeSetup(saved.setup);
+        if (!last || last.year < SCHEDULE_YEAR) return;
+        // A pattern page always opens on its own pattern; a group page only takes back what was made there.
+        if (page === 'hub' || page === last.pattern || (page === saved.page && !patternBySlug(page))) restore(last, saved.own);
+      } catch { /* Nothing saved, or not ours. */ }
+    }
+    if (!fromHash()) fromLastVisit();
+    window.addEventListener('hashchange', () => { if (fromHash()) tool.scrollIntoView({ block: 'start' }); });
+    window.addEventListener('pageshow', (event) => { if (event.persisted) draw(); });
+
+    $<HTMLFieldSetElement>('[data-controls]').disabled = false;
+    $('[data-actions]').hidden = false;
+    for (const button of document.querySelectorAll<HTMLElement>('[data-needs-tool]')) button.hidden = false;
+  }
+</script>
