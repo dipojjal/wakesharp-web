@@ -5,10 +5,11 @@ import PressBadge from '../components/PressBadge.astro';
 import { SITE } from '../config/site';
 import { PRESS, pressSources } from '../config/press';
 import { RELEASE } from '../lib/product';
+import { refreshCopy } from '../lib/refresh';
 import { storeAssets } from '../lib/store-assets';
 import { getImage } from 'astro:assets';
 const screenshots = await Promise.all(storeAssets('en','iphone').map(async s => ({ ...s, download: await getImage({src:s.image,width:1000,format:'webp',quality:88}) })));
-const captions = ['Home and next alarm','Loud alarm tones','Scan an Object','Wake-up missions','Shared alarm','Sharpness Score','Shift rotations','Morning progress'];
+const { captions } = refreshCopy('en');
 const sources = pressSources();
 const published = new Date(`${PRESS.published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -35,7 +36,7 @@ const published = new Date(`${PRESS.published}T12:00:00Z`).toLocaleDateString('e
     </>
   )}
   <h2>iPhone screenshots</h2>
-  <p>These are the eight screenshots on the App Store listing, captured on the 2.14 build and submitted on September 28, 2026; the {RELEASE.publicIOS} listing still shows them, so the phone screens are earlier than the current app. Keep the artwork intact. The images are WebP copies in store order.</p>
+  <p>These are the {screenshots.length} iPhone screenshots made for the App Store listing. Keep the artwork intact. The images are WebP copies in store order.</p>
   <ol>{screenshots.map((s,i)=><li><a href={s.download.src}>{captions[i]}</a></li>)}</ol>
   <p><a href="/icon-512.png">WakeSharp app icon</a></p>
   <h2>Sources and contact</h2>
