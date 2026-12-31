@@ -1,0 +1,166 @@
+---
+/**
+ * "Will your alarm ring tonight?": pick a phone, tap every mode that is on, and
+ * read one answer with the setting to change. BlogPostLayout.astro shows it on
+ * the silent and Do Not Disturb article only.
+ *
+ * The build prints the first answer with the functions the browser redraws it
+ * with (src/data/alarm-modes.ts), so the page answers before any script runs.
+ */
+import { PHONES, renderChips, renderReasons, renderVerdict, type Phone } from '../data/alarm-modes';
+
+const phone: Phone = 'iphone';
+const chosen = ['dnd'];
+---
+{/* Inline, so that this page alone carries it: in the layout's shared CSS it would grow every
+    article past Astro's inlining limit and add a stylesheet request to each.
+    On a phone the answer stays in view while the chips below it are tapped, and this article's
+    four-column table, squeezed to a word a line, becomes one card per row. */}
+<style is:inline>
+  .am-picker{margin-top:1.5rem;padding:clamp(1rem,3vw,1.6rem);background:var(--color-morning-surface);border:1px solid #e1dad2;border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+  .am-picker [hidden]{display:none}
+  .am-picker h2{font-size:1.4rem;line-height:1.3}
+  .am-picker fieldset{min-width:0}
+  .am-picker a{color:var(--color-coral-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+  .am-phones{display:flex;gap:.25rem;margin-top:.8rem;padding:.25rem;background:#f3ebdf;border-radius:999px}
+  .am-phones label{flex:1 1 auto;position:relative;cursor:pointer}
+  .am-phones span{display:grid;place-items:center;min-height:44px;padding:.3rem .7rem;border-radius:999px;font-size:.95rem;font-weight:700;text-align:center}
+  .am-phones input:checked+span{background:var(--color-night-deep);color:var(--color-night-text)}
+  .am-picker label>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .am-picker label>input:focus-visible+span{outline:3px solid var(--color-coral-ink);outline-offset:3px}
+  .am-picker fieldset:disabled :is(label,input){cursor:default}
+
+  .am-verdict{display:flex;align-items:center;gap:.8rem;margin-top:.8rem;padding:.9rem 1rem;border-radius:1rem}
+  .am-verdict .am-icon{width:2.4rem;height:2.4rem}
+  .am-headline{font-size:1.5rem;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+  .am-about{margin-top:.2rem;font-size:.92rem;line-height:1.45}
+  .am-icon{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .am-icon circle{stroke:none}
+  .am-rings .am-icon circle{fill:#1f6b3d}
+  .am-depends .am-icon circle{fill:#8a4a00}
+  .am-silent .am-icon circle{fill:#9e2a20}
+  .am-verdict.am-rings{background:#e4f3e8;color:#174a2b}
+  .am-verdict.am-depends{background:#ffeecf;color:#5c3200}
+  .am-verdict.am-silent{background:#fbe5e1;color:#731c14}
+
+  .am-ask{margin-top:1.1rem;font-weight:700}
+  .am-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.55rem}
+  .am-chip{position:relative;cursor:pointer}
+  .am-chip span{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.35rem .9rem;border:1px solid #958b82;border-radius:999px;font-size:.92rem;font-weight:600;line-height:1.25}
+  .am-chip span::before{content:'';flex:none;width:1rem;height:1rem;border:1.5px solid currentColor;border-radius:.3rem}
+  .am-chip input:checked+span{background:var(--color-night-deep);border-color:var(--color-night-deep);color:var(--color-night-text)}
+  .am-chip input:checked+span::before{border-color:var(--color-amber);background:var(--color-amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23121229' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.6 8.4 3 3 5.8-6.4'/%3E%3C/svg%3E") center/contain}
+
+  .am-reasons{margin-top:1.1rem;padding:0;list-style:none}
+  .am-reason{padding-block:.8rem;border-top:1px solid #e5ddd3;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+  .am-reason p+p{margin-top:.25rem}
+  .am-mode{display:flex;align-items:center;gap:.5rem}
+  .am-mode span{margin-inline-start:auto;flex:none;font-weight:700}
+  .am-rings .am-mode span{color:#1f6b3d}
+  .am-depends .am-mode span{color:#8a4a00}
+  .am-silent .am-mode span{color:#9e2a20}
+  .am-note{margin-top:.8rem;font-size:.92rem;line-height:1.5}
+  .am-copy{min-height:44px;margin-top:.4rem;padding:.6rem 1.2rem;border:1px solid #958b82;border-radius:999px;font-weight:700;cursor:pointer}
+  .am-copy:hover{border-color:var(--color-coral-ink);background:var(--color-morning-cream)}
+  .am-manual{display:block;margin-top:.8rem;font-size:.9rem;font-weight:700}
+  .am-manual textarea{display:block;width:100%;margin-top:.35rem;padding:.7rem;border:1px solid #958b82;border-radius:.6rem;font:inherit;font-weight:400}
+
+  @media(max-width:640px){
+    .am-answer{position:sticky;top:64px;z-index:1;padding-block:.5rem;background:var(--color-morning-surface)}
+    .am-answer .am-verdict{margin-top:.2rem}
+    .am-picker~.prose table,.am-picker~.prose tbody,.am-picker~.prose tr,.am-picker~.prose td{display:block}
+    .am-picker~.prose thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .am-picker~.prose tr{margin-bottom:.75rem;padding:.8rem 1rem;background:var(--color-morning-surface);border:1px solid #e1dad2;border-radius:1rem}
+    .am-picker~.prose td{border:0;padding:.2rem 0}
+    .am-picker~.prose td:first-child{padding-bottom:.35rem;font-weight:800}
+    .am-picker~.prose td:not(:first-child){position:relative;padding-inline-start:4.6rem}
+    .am-picker~.prose td:not(:first-child)::before{position:absolute;inset-inline-start:0;color:#655750}
+    .am-picker~.prose td:nth-child(2)::before{content:'iPhone'}
+    .am-picker~.prose td:nth-child(3)::before{content:'Pixel'}
+    .am-picker~.prose td:nth-child(4)::before{content:'Galaxy'}
+  }
+</style>
+
+<section class="am-picker" data-tool="alarm-modes" aria-labelledby="am-title">
+  <h2 id="am-title">Will your alarm ring tonight?</h2>
+  <form autocomplete="off" data-am-form>
+    <fieldset disabled data-controls>
+      <legend class="sr-only">Your phone and what is switched on</legend>
+      <div class="am-phones" role="radiogroup" aria-label="Your phone">
+        {PHONES.map((p) => <label><input type="radio" name="phone" value={p.id} checked={p.id === phone} /><span>{p.name}</span></label>)}
+      </div>
+      <div class="am-answer" data-verdict set:html={renderVerdict(phone, chosen)} />
+      <div role="group" aria-labelledby="am-modes">
+        <p id="am-modes" class="am-ask">Tap everything that is on</p>
+        <div class="am-chips" data-chips set:html={renderChips(phone, chosen)} />
+      </div>
+    </fieldset>
+  </form>
+  <noscript><p class="am-note">Choosing other modes needs JavaScript. The table below has every answer.</p></noscript>
+  <ul class="am-reasons" data-reasons set:html={renderReasons(phone, chosen)} />
+  <button type="button" class="am-copy" data-copy hidden>Copy the settings to change</button>
+  <label class="am-manual" data-manual hidden>Copy this text<textarea rows="8" readonly></textarea></label>
+  <p class="sr-only" role="status" data-status></p>
+</section>
+
+<script>
+  import { renderChips, renderReasons, renderVerdict, settingsText, verdict, type Phone } from '../data/alarm-modes';
+  import { trackWebsite } from '../scripts/website-analytics';
+
+  for (const tool of document.querySelectorAll<HTMLElement>('[data-tool="alarm-modes"]')) {
+    const $ = <T extends HTMLElement>(selector: string) => tool.querySelector<T>(selector)!;
+    const form = $<HTMLFormElement>('[data-am-form]');
+    const chips = $('[data-chips]');
+    const copy = $<HTMLButtonElement>('[data-copy]');
+    const manual = $('[data-manual]');
+    const status = $('[data-status]');
+    const copyLabel = copy.textContent;
+
+    let phone = $<HTMLInputElement>('[name="phone"]:checked').value as Phone;
+    /** Kept when the phone changes, so a mode both phones have stays on. */
+    const chosen = new Set([...chips.querySelectorAll<HTMLInputElement>('input:checked')].map((input) => input.value));
+    let used = false;
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name === 'phone') {
+        phone = input.value as Phone;
+        chips.innerHTML = renderChips(phone, [...chosen]);
+      } else if (input.checked) chosen.add(input.value);
+      else chosen.delete(input.value);
+
+      const ids = [...chosen];
+      $('[data-verdict]').innerHTML = renderVerdict(phone, ids);
+      $('[data-reasons]').innerHTML = renderReasons(phone, ids);
+      copy.hidden = !settingsText(phone, ids);
+      copy.textContent = copyLabel;
+      manual.hidden = true;
+      status.textContent = verdict(phone, ids).headline;
+      if (!used) {
+        used = true;
+        trackWebsite('website_tool_started', { tool: 'alarm-modes' });
+        trackWebsite('website_tool_completed', { tool: 'alarm-modes' });
+      }
+    });
+
+    copy.addEventListener('click', async () => {
+      const text = settingsText(phone, [...chosen]);
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = 'Copied';
+        status.textContent = 'Copied';
+        setTimeout(() => { copy.textContent = copyLabel; }, 2000);
+      } catch {
+        manual.hidden = false;
+        const field = manual.querySelector('textarea')!;
+        field.value = text;
+        field.focus();
+        field.select();
+      }
+    });
+
+    $<HTMLFieldSetElement>('[data-controls]').disabled = false;
+  }
+</script>

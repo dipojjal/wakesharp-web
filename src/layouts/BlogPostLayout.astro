@@ -19,6 +19,7 @@ import { pageTitle } from '../lib/seo';
 import BlogCTA from '../components/BlogCTA.astro';
 import { toolCopy, TOOL_SLUGS } from '../i18n/tools';
 import RelatedPosts from '../components/RelatedPosts.astro';
+import AlarmModePicker from '../components/AlarmModePicker.astro';
 import BlogPostJsonLd from '../components/BlogPostJsonLd.astro';
 import { getCatalog } from '../i18n/catalog';
 import { formatDate } from '../i18n/dates';
@@ -111,6 +112,9 @@ const [reviewedPre = '', reviewedPost = ''] = t.reviewedBy.split('{name}');
           </p>
         )
       }
+
+      {/* Above the hero: its answer has to be on the first screen. */}
+      {post.id === 'will-alarm-ring-on-silent-dnd' && <AlarmModePicker />}
 
       <Picture
         src={heroImage}
