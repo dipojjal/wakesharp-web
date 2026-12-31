@@ -1,0 +1,277 @@
+---
+/**
+ * "Plan your new sleep schedule": when you get up now, when you need to and by
+ * what date, and a bedtime and alarm for every day until then.
+ * BlogPostLayout.astro shows it on the sleep schedule article only.
+ *
+ * The build prints the first plan with the functions the browser redraws it
+ * with (src/lib/tools/sleep-plan.ts). A static page cannot know today's date,
+ * so it says "Day 1" to "Day 7" and the script adds the dates.
+ */
+import { buildPlan, example, leadText, renderRows, renderVerdict, sheetTitle, SLEEP_HOURS } from '../lib/tools/sleep-plan';
+
+const input = example(0);
+const plan = buildPlan(input);
+---
+{/* Inline, so that this page alone carries it: in the layout's shared CSS it would grow every
+    article past Astro's inlining limit and add a stylesheet request to each.
+    The print rules wait for the planner's own Print button, so Ctrl+P still prints the article. */}
+<style is:inline>
+  .sp-planner{margin-top:1.5rem;padding:clamp(1rem,3vw,1.6rem);background:var(--color-morning-surface);border:1px solid #e1dad2;border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+  .sp-planner [hidden]{display:none}
+  .sp-planner h2{font-size:1.4rem;line-height:1.3}
+  .sp-planner fieldset{min-width:0}
+  .sp-lead{margin-top:.3rem;font-size:.95rem;line-height:1.5}
+  .sp-planner :is(input,select,button,a):focus-visible{outline:3px solid var(--color-coral-ink);outline-offset:3px}
+
+  .sp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:end;margin-top:.9rem}
+  .sp-fields label{font-size:.85rem;font-weight:700;line-height:1.3}
+  .sp-fields :is(input,select){display:block;width:100%;min-width:0;min-height:44px;margin-top:.3rem;padding:.5rem .6rem;border:1px solid #958b82;border-radius:.6rem;background:#fff;color:inherit;font:inherit;font-size:1rem;font-weight:600}
+  .sp-fields [aria-invalid=true]{border-color:#9e2a20;box-shadow:0 0 0 1px #9e2a20}
+  .sp-error{margin-top:.6rem;color:#9e2a20;font-size:.92rem;font-weight:700}
+  .sp-error:empty{display:none}
+
+  .sp-verdict{display:flex;align-items:center;gap:.8rem;margin-top:.9rem;padding:.8rem 1rem;border-radius:1rem}
+  .sp-icon{flex:none;width:2.2rem;height:2.2rem;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .sp-icon circle{stroke:none}
+  .sp-ok{background:#e4f3e8;color:#174a2b}
+  .sp-ok circle{fill:#1f6b3d}
+  .sp-late{background:#ffeecf;color:#5c3200}
+  .sp-late circle{fill:#8a4a00}
+  .sp-headline{font-size:1.3rem;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+  .sp-about{margin-top:.2rem;font-size:.92rem;line-height:1.45}
+  .sp-about a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+  .sp-table{width:100%;margin-top:.7rem;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+  .sp-table :is(th,td){padding:.3rem .4rem;text-align:start;vertical-align:middle}
+  @media(min-width:350px){.sp-table :is(td,tbody th span){white-space:nowrap}}
+  .sp-table thead th{padding-block:.35rem;font-size:.8rem;font-weight:700;line-height:1.25;color:#655750}
+  .sp-table tbody tr{border-top:1px solid #e5ddd3}
+  .sp-table tbody th{font-weight:400}
+  .sp-table tbody th :is(b,span){display:block;line-height:1.3}
+  .sp-table tbody th span{font-size:.85rem;color:#655750}
+  .sp-table :is(th,td):last-child{width:3.6rem;padding-inline:0;text-align:center}
+  .sp-alarm{font-weight:800}
+  .sp-held .sp-alarm{color:#1f6b3d}
+  .sp-missed .sp-alarm{color:#655750;font-weight:600;text-decoration:line-through}
+  .sp-goal{background:#faf6ef}
+  .sp-today{background:#fff0d5}
+  .sp-table label{display:grid;place-items:center;min-height:44px;cursor:pointer}
+  .sp-table input{width:1.25rem;height:1.25rem;accent-color:var(--color-night-deep);cursor:pointer}
+  .sp-planner fieldset:disabled :is(label,input){cursor:default}
+
+  .sp-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+  .sp-planner button{min-height:44px;padding:.6rem 1.2rem;border:1px solid #958b82;border-radius:999px;font-weight:700;cursor:pointer}
+  .sp-planner button:hover{border-color:var(--color-coral-ink);background:var(--color-morning-cream)}
+  .sp-planner .sp-primary,.sp-planner .sp-primary:hover{background:var(--color-night-deep);border-color:var(--color-night-deep);color:var(--color-night-text)}
+  .sp-planner .sp-all{width:100%;margin-top:.5rem}
+  .sp-note{margin-top:.7rem;font-size:.92rem;line-height:1.5}
+  .sp-note:empty{display:none}
+  .sp-paper,.sp-box{display:none}
+
+  @media(max-width:389px){.sp-table{font-size:.9rem}.sp-table :is(th,td){padding-inline:.2rem}.sp-table tbody th span{font-size:.8rem}}
+  @media(min-width:640px){.sp-fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media screen{.sp-table:not(.sp-whole) .sp-more{display:none}}
+  @media print{
+    [data-print-plan] body :not(.sp-planner,.sp-planner *,:has(.sp-planner)),[data-print-plan] :is(.sp-screen,.sp-table label,.sp-about a){display:none!important}
+    [data-print-plan] :is(body,main,article,article>div,.sp-planner){margin:0!important;padding:0!important;max-width:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important}
+    [data-print-plan] p.sp-paper{display:block;font-size:10pt}
+    [data-print-plan] p.sp-title{font-size:18pt;font-weight:800}
+    [data-print-plan] span.sp-paper{display:inline}
+    [data-print-plan] .sp-verdict{margin-top:3mm;padding:3mm 4mm;border:1px solid #999;background:#fff;color:#000}
+    [data-print-plan] .sp-table{font-size:11pt;margin:4mm 0}
+    [data-print-plan] .sp-table tr{break-inside:avoid;background:none}
+    [data-print-plan] .sp-table tbody tr{border-color:#999}
+    [data-print-plan] .sp-table :is(th,td,span){color:#000}
+    [data-print-plan] .sp-table :is(td,tbody th){padding-block:1.2mm}
+    [data-print-plan] .sp-table tbody th :is(b,span){display:inline-block}
+    [data-print-plan] .sp-table tbody b{min-width:36mm}
+    [data-print-plan] .sp-box{display:inline-block;width:5mm;height:5mm;border:1.5px solid #000;border-radius:1mm;vertical-align:middle}
+    [data-print-plan] .sp-missed .sp-box{width:auto;height:auto;border:0;font-style:normal}
+    [data-print-plan] .sp-missed .sp-box::before{content:'Missed'}
+  }
+</style>
+
+<section class="sp-planner" data-tool="sleep-planner" aria-labelledby="sp-title">
+  <h2 id="sp-title" class="sp-screen">Plan your new sleep schedule</h2>
+  <p class="sp-lead sp-screen" data-lead>{leadText(plan)}</p>
+  <p class="sp-paper sp-title" data-sheet-title>{sheetTitle(plan)}</p>
+  <form autocomplete="off" novalidate data-sp-form>
+    <fieldset disabled data-controls>
+      <legend class="sr-only">Your times and your plan</legend>
+      <div class="sp-fields sp-screen">
+        <label>I get up at<input type="time" name="now" value={input.now} required /></label>
+        <label>I need to get up at<input type="time" name="need" value={input.need} required /></label>
+        <label>By<input type="date" name="by" required /></label>
+        <label>Sleep a night<select name="sleep">{SLEEP_HOURS.map((h) => <option value={h} selected={h === input.sleep}>{h} hours</option>)}</select></label>
+      </div>
+      <p class="sp-error sp-screen" role="alert" data-error></p>
+      <div data-verdict set:html={renderVerdict(plan, false)} />
+      <table class="sp-table" data-table>
+        <thead><tr><th scope="col">Morning</th><th scope="col">Bed the night before</th><th scope="col">Alarm</th><th scope="col"><span class="sp-screen">Missed</span><span class="sp-paper">Done</span></th></tr></thead>
+        <tbody data-rows set:html={renderRows(plan, false, input.start)} />
+      </table>
+      <button type="button" class="sp-all sp-screen" data-action="all" hidden></button>
+    </fieldset>
+  </form>
+  <noscript><p class="sp-note">Choosing your own times needs JavaScript. The steps below work for any time.</p></noscript>
+  <div class="sp-actions sp-screen" data-actions hidden>
+    <button type="button" class="sp-primary" data-action="ics">Add to calendar (.ics)</button>
+    <button type="button" data-action="print">Print</button>
+    <button type="button" data-action="again" hidden>Start again from today</button>
+  </div>
+  <p class="sp-note sp-screen" role="status" data-note></p>
+  <p class="sp-note sp-screen" data-saved hidden>Saved on this device.</p>
+  <p class="sr-only sp-screen" role="status" data-status></p>
+  <p class="sp-paper">wakesharp.app/blog/back-to-school-sleep-schedule-reset</p>
+</section>
+
+<script>
+  import { toDay, toIso } from '../lib/tools/calendar';
+  import {
+    buildPlan, example, firstMorning, FURTHEST, hiddenRows, inputError, leadText, localDay, renderRows, renderVerdict, sheetTitle, toIcs, validInput, verdict, type PlanInput,
+  } from '../lib/tools/sleep-plan';
+  import { trackWebsite } from '../scripts/website-analytics';
+
+  const KEY = 'ws_sleep_plan';
+
+  for (const tool of document.querySelectorAll<HTMLElement>('[data-tool="sleep-planner"]')) {
+    const $ = <T extends HTMLElement>(selector: string) => tool.querySelector<T>(selector)!;
+    const form = $<HTMLFormElement>('[data-sp-form]');
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const rows = $('[data-rows]');
+    const table = $('[data-table]');
+    const error = $('[data-error]');
+    const note = $('[data-note]');
+    const saved = $('[data-saved]');
+
+    let input: PlanInput = example(firstMorning(new Date()));
+    /** The plan as it was last put in a calendar file, to know when that copy is out of date. */
+    let added = '';
+    let used = false;
+
+    const use = () => {
+      if (used) return;
+      used = true;
+      trackWebsite('website_tool_started', { tool: 'sleep-planner' });
+      trackWebsite('website_tool_completed', { tool: 'sleep-planner' });
+    };
+    const mark = (name: string, wrong: boolean) => (wrong ? field(name).setAttribute('aria-invalid', 'true') : field(name).removeAttribute('aria-invalid'));
+    /** The same times from the next morning on. A date that has gone by moves to the seventh morning. */
+    const restarted = (from: PlanInput): PlanInput => {
+      const start = firstMorning(new Date());
+      return { ...from, start, missed: [], by: from.by < start && from.by === input.by ? start + 6 : from.by };
+    };
+
+    function draw() {
+      const today = localDay(new Date());
+      const plan = buildPlan(input);
+      field('now').value = input.now;
+      field('need').value = input.need;
+      field('sleep').value = String(input.sleep);
+      const by = field('by');
+      by.min = toIso(input.start);
+      by.max = toIso(input.start + FURTHEST);
+      by.value = toIso(input.by);
+      for (const name of ['now', 'need', 'by']) mark(name, false);
+      error.textContent = '';
+      $('[data-lead]').textContent = leadText(plan);
+      $('[data-sheet-title]').textContent = sheetTitle(plan);
+      $('[data-verdict]').innerHTML = renderVerdict(plan, true, today);
+      rows.innerHTML = renderRows(plan, true, today);
+      const all = $('[data-action="all"]');
+      all.textContent = `Show all ${plan.rows.length} mornings`;
+      all.hidden = table.classList.contains('sp-whole') || !hiddenRows(plan, today).size;
+      $('[data-action="again"]').hidden = input.start >= firstMorning(new Date());
+    }
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ ...input, added }));
+        saved.hidden = false;
+      } catch { /* The planner works without storage. */ }
+    }
+    /** Every change by the visitor ends here. */
+    function apply(next: PlanInput) {
+      const length = buildPlan(next).rows.length;
+      input = { ...next, missed: next.missed.filter((i) => i < length) };
+      note.textContent = '';
+      use();
+      draw();
+      save();
+      $('[data-status]').textContent = verdict(buildPlan(input), true, localDay(new Date())).headline;
+    }
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('change', (event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.name === 'missed') {
+        const i = Number(target.value);
+        apply({ ...input, missed: target.checked ? [...input.missed, i] : input.missed.filter((m) => m !== i) });
+        (rows.querySelector<HTMLInputElement>(`[value="${i}"]`) ?? rows.querySelector<HTMLInputElement>('tr:last-child input'))?.focus({ preventScroll: true });
+        return;
+      }
+      let by = NaN;
+      try { by = toDay(field('by').value); } catch { /* Empty or half typed: reported below. */ }
+      let next: PlanInput = { ...input, now: field('now').value, need: field('need').value, sleep: Number(field('sleep').value), by };
+      if (next.now !== input.now || next.need !== input.need) next = restarted(next);
+      if (validInput(next)) return apply(next);
+      // The last good plan stays on the page.
+      mark('now', !next.now);
+      mark('need', !next.need);
+      mark('by', !validInput({ ...next, now: input.now, need: input.need }));
+      error.textContent = inputError(next.start);
+    });
+
+    tool.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-action]');
+      switch (button?.dataset.action) {
+        case 'all':
+          table.classList.add('sp-whole');
+          draw();
+          rows.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+          break;
+        case 'again': apply(restarted(input)); break;
+        case 'print': {
+          use();
+          const root = document.documentElement;
+          root.dataset.printPlan = '';
+          window.addEventListener('afterprint', () => delete root.dataset.printPlan, { once: true });
+          window.print();
+          break;
+        }
+        case 'ics': {
+          use();
+          const now = new Date();
+          const url = URL.createObjectURL(new Blob([toIcs(buildPlan(input), now, localDay(now))], { type: 'text/calendar;charset=utf-8' }));
+          const link = Object.assign(document.createElement('a'), { href: url, download: 'sleep-schedule.ics' });
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10_000);
+          const copy = JSON.stringify(input);
+          note.textContent = `Set the alarm on your phone too. A calendar alert is not an alarm.${added && added !== copy ? ' Delete the earlier plan from your calendar first.' : ''}`;
+          added = copy;
+          save();
+        }
+      }
+    });
+
+    /** The plan from the last visit, with its first morning and the ones missed. A finished one keeps its times and starts fresh. */
+    try {
+      const last = JSON.parse(localStorage.getItem(KEY) ?? 'null') as (PlanInput & { added?: unknown }) | null;
+      if (last && validInput(last) && Number.isInteger(last.start) && last.start <= input.start && Array.isArray(last.missed) && last.missed.every(Number.isInteger)) {
+        const { now, need, sleep, by, start, missed } = last;
+        const kept = { now, need, sleep, by, start, missed };
+        const over = buildPlan(kept).rows.at(-1)!.day < localDay(new Date());
+        input = over ? { ...input, now, need, sleep } : kept;
+        if (!over && typeof last.added === 'string') added = last.added;
+        saved.hidden = false;
+      }
+    } catch { /* Nothing saved, or not ours. */ }
+
+    draw();
+    window.addEventListener('pageshow', (event) => { if (event.persisted) draw(); });
+    $<HTMLFieldSetElement>('[data-controls]').disabled = false;
+    $('[data-actions]').hidden = false;
+  }
+</script>

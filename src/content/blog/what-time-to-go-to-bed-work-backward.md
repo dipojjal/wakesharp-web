@@ -97,7 +97,7 @@ If you fall asleep within minutes and rarely wake in the night, your efficiency 
 
 ## Where your numbers will differ from mine
 
-**Chronotype moves the whole window.** Sleep timing in a population is roughly bell shaped, and as [Roenneberg and colleagues](https://pubmed.ncbi.nlm.nih.gov/17936039/) put it in *Sleep Medicine Reviews*, the extreme early types are waking up around the time the extreme late types are falling asleep. If your body does not produce sleep pressure until midnight, a computed bedtime of 10:10 is a computed lie. The fix is not willpower; it is [shifting the whole window over weeks](/blog/become-morning-person-realistic), or accepting a later commitment where you can.
+**Chronotype moves the whole window.** Sleep timing in a population is roughly bell shaped, and as [Roenneberg and colleagues](https://pubmed.ncbi.nlm.nih.gov/17936039/) put it in *Sleep Medicine Reviews*, the extreme early types are waking up around the time the extreme late types are falling asleep. If your body does not produce sleep pressure until midnight, a computed bedtime of 10:10 is a computed lie. The fix is not willpower; it is [shifting the whole window over weeks](/blog/become-morning-person-realistic), or accepting a later commitment where you can. If the new time has to work by a certain day, [plan the shift by date](/blog/back-to-school-sleep-schedule-reset) and check that there are enough days.
 
 **Sleep need is not eight for everyone.** Seven or more is the anchor. Find your own by tracking how you feel on a stretch of unconstrained mornings, not by trusting the round number in a headline.
 

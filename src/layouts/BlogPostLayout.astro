@@ -20,6 +20,7 @@ import BlogCTA from '../components/BlogCTA.astro';
 import { toolCopy, TOOL_SLUGS } from '../i18n/tools';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import AlarmModePicker from '../components/AlarmModePicker.astro';
+import SleepSchedulePlanner from '../components/SleepSchedulePlanner.astro';
 import BlogPostJsonLd from '../components/BlogPostJsonLd.astro';
 import { getCatalog } from '../i18n/catalog';
 import { formatDate } from '../i18n/dates';
@@ -113,8 +114,9 @@ const [reviewedPre = '', reviewedPost = ''] = t.reviewedBy.split('{name}');
         )
       }
 
-      {/* Above the hero: its answer has to be on the first screen. */}
+      {/* Above the hero: their answers have to be on the first screen. */}
       {post.id === 'will-alarm-ring-on-silent-dnd' && <AlarmModePicker />}
+      {post.id === 'back-to-school-sleep-schedule-reset' && <SleepSchedulePlanner />}
 
       <Picture
         src={heroImage}

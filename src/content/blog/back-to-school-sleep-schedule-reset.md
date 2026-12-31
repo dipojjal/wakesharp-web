@@ -1,11 +1,8 @@
 ---
-title: "How to Fix Your Sleep Schedule in One Week (the Back-to-School Reset)"
-seoTitle: "How to Fix Your Sleep Schedule in One Week"
-description: "How to fix your sleep schedule in one week: move your wake time 15 minutes a day, anchor it with morning light, and stop the weekend from undoing it."
+title: "How to Fix Your Sleep Schedule in One Week"
+description: "How to fix your sleep schedule in 15-minute steps: enter your wake-up time, the one you need and a date, and get a bedtime and alarm for every day."
 pubDate: 2026-08-29T08:00:00-04:00
-updatedDate: 2026-11-13T12:00:00-05:00
-reviewedBy: founder
-reviewedDate: 2026-09-24T12:00:00-04:00
+updatedDate: 2026-12-31T10:00:00-05:00
 heroImage: ../../assets/blog/back-to-school-sleep-schedule-reset/hero.jpg
 heroImageAlt: "Flat illustration of a bedroom at dawn: a school backpack and a small alarm clock in warm morning light, with the night sky receding on the left and a row of rising bars on the right suggesting a wake time shifting earlier day by day."
 category: morning-routines
@@ -13,104 +10,145 @@ tags: [sleep-schedule, circadian-rhythm, morning-light, back-to-school, teen-sle
 draft: false
 ---
 
-The alarm goes off at 6:15 on the first Monday. Someone who has been reliably falling asleep at 1:30 a.m. and surfacing around eleven is now expected to be dressed, fed, and holding a coherent thought before seven. The alarm gets swatted. The second alarm gets swatted. By the time anyone is actually vertical, breakfast is a granola bar in the car and the first two periods are a write-off. Then it happens again on Tuesday.
+**The short answer:** to fix your sleep schedule, get up 15 minutes earlier each day, weekends included, and go to bed 15 minutes earlier to match. Get outdoor light soon after waking and dim the lights in the evening. Seven days moves your alarm by 1 hour 45 minutes.
 
-If you are the parent in this scene, the temptation is to read it as attitude. If you are the student, the temptation is to read it as a personal failing. Both readings are wrong, and both lead to strategies that do not work. What is actually happening is that a body clock got moved a couple of hours later over ten weeks of summer, and it is being asked to move back in a single night.
+With no date to meet, hold each step for several days instead. It is slower and easier to keep: see [how to become a morning person](/blog/become-morning-person-realistic).
 
-Clocks do not work that way. But they do move, reliably and predictably, if you push on the right lever in the right direction. Here is what that takes, and roughly what a week can honestly buy you. The school year is the most common deadline, but the same reset works for anyone whose clock has drifted: after a vacation, a run of late nights, or a new early start at work.
+## How long does it take to fix a sleep schedule?
 
-**The short answer:** to fix a sleep schedule, fix the wake-up time first. Move it 15 minutes earlier each day, get outdoor light within about half an hour of waking, dim the lights in the evening, and cap weekend lie-ins at an hour. Bedtime follows on its own. Most people can shift one to two hours in a week.
+Count the time between when you get up now and when you need to:
 
-## The gap is a timing problem, not a character problem
+| Your gap | Days at 15 minutes a day |
+| --- | --- |
+| 30 minutes | 2 |
+| 1 hour | 4 |
+| 1.5 hours | 6 |
+| 2 hours | 8 |
+| 3 hours | 12 |
+| 4 hours | 16 |
 
-Two things drifted over the summer, and they drifted together.
+The pace is the one in [Cleveland Clinic's example](https://my.clevelandclinic.org/health/diseases/14295-delayed-sleep-phase-syndrome-dsps) for people whose sleep runs late: bedtime at midnight one night, 11:45 p.m. the next, 11:30 p.m. the night after. Your body clock can lag behind the alarm, so the first mornings at the new time may still feel early.
 
-The first is the circadian clock itself: the internal timer that decides [when melatonin rises](/blog/melatonin-less-is-more), when core temperature bottoms out, and when your brain is willing to be unconscious. In adolescence, that timer runs genuinely late. This is not a story teenagers invented to justify staying up. Mary Carskadon's group documented the shift toward later sleep timing across puberty as a developmental change in the timing system, [not just a change in social opportunity](https://pubmed.ncbi.nlm.nih.gov/17383934/). Later work from the same lineage found that the circadian system in early-to-mid puberty is [more sensitive to evening light](https://academic.oup.com/jcem/article/100/11/4067/2836092), which pushes the clock later still. The 2018 review by [Crowley, Wolfson, Tarokh and Carskadon](https://pubmed.ncbi.nlm.nih.gov/29908393/) calls the combination of slower sleep-pressure buildup, a delayed clock, and early school bells a "perfect storm," which is a polite way of saying the schedule and the biology are pointed in opposite directions.
+## How to fix your sleep schedule, day by day
 
-The second thing that drifted is habit, and habit is much easier to move than biology. The two are entangled, but only one of them responds to a firmer tone of voice.
+Choose your sleep hours first. [Adults need 7 to 9 hours a night](https://medlineplus.gov/healthysleep.html). The planner starts at 8 and adds 15 minutes for falling asleep. The alarm is the fixed end of the night. The bedtime is a target: be in bed with the lights off by then, and let sleep come when it comes.
 
-This is also why the American Academy of Pediatrics recommended in 2014 that middle and high schools [start no earlier than 8:30 a.m.](https://publications.aap.org/pediatrics/article/134/3/642/74175/School-Start-Times-for-Adolescents), noting that sleep-wake cycles shift up to two hours later at the start of puberty. Most districts did not take that advice. Which means the reset falls to you, at home, this week.
+**Do not drive sleepy.** Short nights harm your driving [as much as being drunk, or more](https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects), and sleepy drivers may still feel able to drive. If you feel sleepy at the wheel, [pull over and take a break](https://medlineplus.gov/ency/article/000805.htm).
 
-For reference on what you are aiming at: the American Academy of Sleep Medicine's [pediatric consensus statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308/) recommends 9 to 12 hours per night for ages 6 to 12 and 8 to 10 hours for ages 13 to 18. The CDC's own figures show the [large majority of high school students](https://archive.cdc.gov/www_cdc_gov/healthyschools/sleep.htm) do not hit that during the school year.
+**Day 1.** Set the alarm 15 minutes earlier than you get up now. Go outside within half an hour of waking and stay out for 20 to 30 minutes. A walk, breakfast on the step or a coffee on the balcony all count, because the point is daylight reaching your eyes. The first hour may feel thick and slow. That is [sleep inertia](/blog/sleep-inertia-why-you-wake-up-groggy), and it usually fades within 15 to 60 minutes.
 
-## What actually moves a body clock
+**Day 2.** Another 15 minutes. After dinner, turn off the ceiling lights and use lamps. Put screens on a table rather than in front of your face, which cuts the light reaching your eyes.
 
-Light. Overwhelmingly, light, and specifically the timing of it.
+**Day 3.** Another 15 minutes. Add a wind-down cue 45 minutes before bed; the planner's calendar file has one built in. If dinner has drifted late, bring it forward too.
 
-Human circadian rhythm shifts in a direction that depends on when the light hits. Khalsa and colleagues mapped this out precisely in a [phase response curve to single bright light pulses](https://physoc.onlinelibrary.wiley.com/doi/10.1113/jphysiol.2003.040477): light in the hours after your body's temperature minimum (roughly, after your natural wake time) advances the clock earlier, while light in the evening before that minimum delays it later. Same stimulus, opposite effect, decided entirely by the hour.
+**Day 4.** Another 15 minutes, and often the hardest day. You are short on sleep and your body clock has not caught up. Nothing has gone wrong. Keep the alarm and the morning light.
 
-That is the whole lever. Morning light pulls the clock earlier. Evening light pushes it later. Everything else in a back-to-school reset is logistics around that fact.
+**Day 5.** Another 15 minutes. Sleepiness should start to arrive earlier in the evening. If it does not, add daylight in the morning rather than more time lying in bed.
 
-The doses are not trivially small, but they are achievable. In a controlled study of adolescents with late bedtimes, [Misiunaite, Eastman and Crowley](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2020.00099/full) found that two mornings of roughly two and a half hours of bright light produced about a one-hour phase advance, while shorter exposure did not clearly beat the room-light control. Real outdoor morning light is far more intense than anything indoors, even under cloud cover, which is why "eat breakfast by the window" is weaker than "eat breakfast on the porch" and much weaker than "walk the dog."
+**Day 6.** Another 15 minutes. If the new time is for work or school, rehearse the whole morning: same alarm, same breakfast, same departure. Find out now that the bathroom queue takes twelve minutes longer than anyone thought.
 
-One more piece of physics matters for the plan below. You cannot force sleep onset. Telling a delayed teenager to go to bed at 9:30 produces ninety minutes of lying in the dark being annoyed. You *can* control wake time. Pull wake time earlier, get light into the eyes at that new hour, and sleep pressure plus the shifted clock will drag bedtime along behind it. Advance the wake end; let the bedtime end follow.
+**Day 7.** The last 15 minutes of a gap of 1 hour 45 minutes. If your gap was smaller, you are already there, so hold the alarm where it is. If it was bigger, carry on at the same pace.
 
-## How to fix your sleep schedule: the seven-day reset
+## If you miss a morning
 
-Set your target first. Count backward from the bus or the first bell (or your first meeting): leaving time, minus getting-ready time, equals target wake time. Then subtract the age-appropriate sleep need to find the target bedtime; there is a [bedtime chart by wake-up time](/blog/what-time-to-go-to-bed-work-backward) if you want the arithmetic done. Write both numbers down, because vagueness is what kills this.
+Set the next day's alarm for the time you missed, and keep that night's bedtime where it was. Do not take two steps at once to catch up: a 30-minute jump only makes a short night shorter. Tick the morning in the planner and the remaining days move.
 
-Then be honest about the size of the gap. Under two hours is comfortably closeable in a week. Three to four hours is not, and pretending otherwise sets everyone up to feel like they failed. Close what you can this week, keep going into the first two school weeks, and expect the first few school mornings to be genuinely hard rather than magically fine.
+If you miss two in a row, the pace is too fast for you. Hold the same alarm for a few days, until getting up at that time is boring, and then take the next step. Ticking the days you hold keeps the dates right.
 
-**Day 1 (today).** Do nothing to bedtime. Wake up 30 minutes earlier than the summer average, and get outside within about 20 minutes of waking, for 20 to 30 minutes. Breakfast outside, a walk, a bike loop, sitting on the steps with a phone. The activity does not matter; the eyes being open under daylight does. Expect the first hour to feel awful. That thick-headed, cannot-form-a-sentence stretch is [sleep inertia](/blog/sleep-inertia-why-you-wake-up-groggy), it is normal, and it fades within 15 to 60 minutes as long as you do not go back to bed.
+## If your date is too soon or the gap is over two hours
 
-**Day 2.** Wake 15 minutes earlier than Day 1. Same morning light. Tonight, start the evening side: dim the house lights after dinner and move screens off the face and onto a desk or table, which cuts the light reaching the eyes without requiring anyone to surrender a device.
+A gap of more than two hours takes longer than a week. Start sooner or move the date if you can. If the date is fixed:
 
-**Day 3.** Another 15 minutes earlier. Move dinner earlier if it has drifted late. Set a "wind-down alarm" 45 minutes before target bedtime, which is a cue, not a curfew.
+1. Follow the 15-minute steps until the day before.
+2. From the day itself, get up at the time you need, even though it is a bigger jump.
+3. Keep moving bedtime 15 minutes earlier each night until it catches up.
+4. Expect short nights until then. Nap for 20 minutes at most, and find another way to travel on days you are too sleepy to drive.
 
-**Day 4.** Another 15 minutes. This is usually the worst day: enough accumulated sleep debt to feel rotten, not enough clock shift to feel any benefit. Ride it out. Naps, if truly necessary, should be under 30 minutes and before 3 p.m., because a 5 p.m. nap steals the sleep pressure you need at 10 p.m.
+Say you get up at 11:00 AM and need 6:15 AM a week from now. The steps bring you to a 1:00 AM bedtime by then, so the first 6:15 alarm comes after about five hours of sleep, and bedtime needs 12 more nights to reach 10:00 PM. Starting 12 days sooner avoids all of it.
 
-**Day 5.** Another 15 minutes. By now bedtime should be sliding earlier on its own. If it is not, do not add pressure at the bedtime end. Add light at the morning end instead.
+If your sleep has run two or more hours late for months and your days suffer for it, the cause may be delayed sleep phase syndrome, which Cleveland Clinic describes as a delay of at least two hours. It can be treated. Our guide covers [the signs and how clinicians treat it](/blog/delayed-sleep-phase-syndrome).
 
-**Day 6.** Another 15 minutes, ideally landing at or near the target wake time. Do a full dress rehearsal: same wake time, same clothes-and-bag routine, same breakfast, same departure time. Find out now that the bathroom queue takes twelve minutes longer than anyone thought.
+## Caffeine, naps, meals and alcohol
 
-**Day 7.** Hold. Do not push further. Same wake time, same light, and get bags packed the night before so that morning decisions are already made.
+These decide whether you can fall asleep at the earlier bedtime.
 
-Across seven days that is roughly a 90-minute to two-hour advance in wake time, with bedtime trailing behind it. That is a real, achievable shift, and it is about the ceiling for one week without light exposure that most families cannot realistically arrange.
+| What | Limit |
+| --- | --- |
+| Caffeine | The effects can [last up to 8 hours](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits). For a 10:45 PM bedtime, stop by 2:45 PM, or check your own cup with the [caffeine calculator](/tools/caffeine-calculator). |
+| Naps | Adults: [20 minutes at most](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits). If you lie awake at night, [skip them](https://medlineplus.gov/ency/patientinstructions/000757.htm). |
+| Heavy meals | Finish [at least 2 hours before sleep](https://medlineplus.gov/ency/patientinstructions/000757.htm). |
+| Alcohol | [None before bed](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits). |
+| Lying awake | Get up after [20](https://medlineplus.gov/healthysleep.html) to [30 minutes](https://medlineplus.gov/ency/patientinstructions/000757.htm), do something relaxing in another room, and go back when you are sleepy. |
+
+Keep the bedroom quiet, dark and cool. Here is [the best temperature for sleep](/blog/best-temperature-for-sleep).
+
+## Why morning light moves your body clock
+
+Light shifts the clock in a direction that depends on when you see it. Khalsa and colleagues mapped this in a [phase response curve to bright light](https://physoc.onlinelibrary.wiley.com/doi/10.1113/jphysiol.2003.040477). Light in the hours after your body temperature reaches its low point, late in the night, moves the clock earlier. Light before that point, in the evening and early night, moves it later.
+
+So the plan opens the day with daylight and ends it with lamps. Outdoor light is far brighter than anything indoors, even under cloud, which makes breakfast on the porch better than breakfast by the window. If you get up before sunrise, [a light therapy lamp](/blog/sad-lamp-light-therapy-guide) is the stand-in. In the evening, NHLBI suggests keeping the hour before bed quiet, without the bright light of a TV or computer screen.
+
+If you need to move your schedule later instead, swap the two: more light in the evening, less first thing in the morning.
 
 ## Can you fix your sleep schedule in one day?
 
-Not really, and the popular shortcut makes it worse. A body clock moves in steps: even in the controlled study above, two mornings of long bright-light sessions moved teenagers' clocks by about an hour. A three-hour drift cannot be undone overnight.
+No. A body clock moves in steps, and a three-hour drift cannot be undone overnight. Even hours of bright light in a study moved teenagers' clocks by [about an hour in two mornings](#teenagers-and-the-back-to-school-reset).
 
-The shortcut people try is staying up all night and going to bed early the next evening. It mostly backfires. You pile up sleep debt, you crash in the late afternoon or doze off at the wrong hour, and the clock itself has barely moved, which is the same reason an [all-nighter is a poor plan before an exam](/blog/all-nighter-vs-sleep-exam).
+The shortcut people try is staying up all night and going to bed early the next evening. It mostly backfires. You pile up sleep debt, you doze off at the wrong hour, and the clock has barely moved, which is the same reason an [all-nighter is a poor plan before an exam](/blog/all-nighter-vs-sleep-exam).
 
-What one day can do is start the reset properly: get up at your target time tomorrow however you slept, get outside within half an hour, skip naps after 3 p.m., and go to bed when you are sleepy rather than at a time you cannot fall asleep at yet. Then repeat for the rest of the week.
+What one day can do is start the plan: the first alarm tomorrow, daylight after it, and the matching bedtime tomorrow night.
 
-## The weekend is where resets die
+## Keep weekends within an hour
 
-The single most reliable way to undo everything above is sleeping until noon on Saturday.
+Sleeping until noon on Saturday is the quickest way to undo the week. While the alarm is still moving, keep it on Saturday and Sunday too. Once you reach the new time, NHLBI's limit is a difference of about an hour between weeknights and weekends.
 
-Crowley and Carskadon tested this directly and found that a typical late weekend "recovery" sleep schedule [delayed circadian phase](https://pubmed.ncbi.nlm.nih.gov/20795887/) in older adolescents, so Monday starts from further behind than Friday did. Till Roenneberg's team named the general pattern [social jet lag](https://pubmed.ncbi.nlm.nih.gov/17936039/): the standing mismatch between the body clock and the social clock, re-inflicted every weekend. (We covered it in full in [the Monday tax on your weekend sleep-in](/blog/social-jet-lag-monday-tax).)
+Till Roenneberg's team named the mismatch between body clock and social clock [social jet lag](https://pubmed.ncbi.nlm.nih.gov/17936039/). We cover it in [the Monday tax on your weekend sleep-in](/blog/social-jet-lag-monday-tax). If the trouble is the other end of the day, the hours after 11 p.m. that feel like your only free time, read about [revenge bedtime procrastination](/blog/revenge-bedtime-procrastination).
 
-The workable compromise is not "no sleeping in." It is a cap. Allow at most one extra hour on weekend mornings, and get light shortly after waking. An hour of extra sleep on Saturday costs you little. Four hours costs you the week.
+## Teenagers and the back-to-school reset
 
-For older students running their own schedule, the other weekend hazard is the 11 p.m. to 1 a.m. stretch that feels like the only unclaimed time in the day. That is [revenge bedtime procrastination](/blog/revenge-bedtime-procrastination), and it is worth solving by moving personal time earlier rather than by trying to want it less.
+For a back-to-school sleep schedule, set the planner's date to the first day of school and the sleep to 8 to 10 hours, the range the American Academy of Sleep Medicine's [consensus statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308/) gives for ages 13 to 18. Ages 6 to 12 need 9 to 12 hours. A teenager who gets up at 10:00 AM in August and needs 6:30 AM has 14 days of steps, so start two weeks before the first bell.
 
-## Where an alarm app actually fits here
+A late summer schedule is biology as much as habit:
 
-The hard part of this plan is not the plan. It is Day 4, at the new wake time, when swatting the alarm and reclaiming forty minutes is both available and extremely attractive. A schedule that only exists on paper collapses at exactly that moment, and each collapse costs you a day of progress.
+- **The clock runs later in puberty.** Mary Carskadon's group documented the shift as a developmental change, [not only a change in social life](https://pubmed.ncbi.nlm.nih.gov/17383934/).
+- **Evening light hits harder.** In early to mid puberty the body clock is [more sensitive to it](https://academic.oup.com/jcem/article/100/11/4067/2836092), which pushes sleep later still.
+- **School starts early.** A 2018 review calls the mix of a late clock, slow-building sleep pressure and early bells [a "perfect storm"](https://pubmed.ncbi.nlm.nih.gov/29908393/). The American Academy of Pediatrics recommends that middle and high schools [start no earlier than 8:30 a.m.](https://publications.aap.org/pediatrics/article/134/3/642/74175/School-Start-Times-for-Adolescents)
+- **Most are short of sleep.** CDC figures show the [large majority of high school students](https://archive.cdc.gov/www_cdc_gov/healthyschools/sleep.htm) do not get enough on school nights.
 
-That specific failure is what WakeSharp is built around. Earning full credit for the morning requires completing a mission that needs actual cognition: Math Problems, a short arithmetic sprint, or Photo Proof, which has you retake the photo of a spot you chose the night before, so choose one outside the bedroom. Other missions ask for memory, a sequence, scanning a real object across the room, real steps or an answer said out loud. The mission is not there to punish anyone. It is there because a half-asleep brain will happily swat an alarm and call it a morning, and however you quiet the alarm, the morning only counts once the mission is done. That matters most on the days when the plan is working but does not yet feel like it. Streaks, with freeze tokens for the mornings that legitimately go wrong, give the whole seven days something to point at.
+Morning light works for them too, in large doses. In [a study of adolescents with late bedtimes](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2020.00099/full), two mornings of about two and a half hours of bright light moved the clock roughly an hour earlier, while shorter sessions did not clearly beat ordinary room light. Weekend lie-ins undo it: a typical late weekend schedule [delayed the clock](https://pubmed.ncbi.nlm.nih.gov/20795887/) in older adolescents. A teenager who needs four extra hours every Saturday is short of sleep on school nights, and that is the part to fix.
 
-And if the reset is a household project rather than a solo one, a group alarm (on iPhone for now) puts two people on the same alarm from one invite link and shows each of them whether the other is up, which for a lot of teenagers is a more persuasive accountability structure than a parent on the stairs.
+## When to see a doctor
 
-Now the honest part. No alarm app can make anyone wake up, and this one makes no such claim. It cannot manufacture sleep that was never scheduled: if bedtime is 1 a.m. and the bus is at 6:40, a mission will get someone out of bed into a day they are too tired to use, which is not a win. It cannot move your school's start time, and it cannot substitute for morning light, which is doing most of the actual clock-shifting work here. It is a device for making a wake time you already chose stick. The schedule and the daylight are the intervention. The app just stops the schedule from being quietly negotiated away at 6:15 on a Thursday.
+A planner cannot fix a sleep disorder. See a doctor if:
 
-No WakeSharp account is required, camera and calendar processing happen on the phone, the app shows no ads, and it does no sleep tracking of any kind, which is worth knowing before you install anything on a kid's device.
+- You have trouble falling or staying asleep [at least 3 nights a week](https://www.nhlbi.nih.gov/health/insomnia/diagnosis), or lost sleep affects your daily activities. After 3 months it counts as chronic insomnia.
+- You sleep more than 8 hours a night and [still do not feel rested](https://www.nhlbi.nih.gov/health/sleep-deprivation/how-much-sleep).
+- You snore loudly and often, gasp for air, or someone notices that [your breathing stops and starts](https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms).
+
+Keep a sleep diary for 1 to 2 weeks before the visit: when you go to sleep, wake up and nap, and when you have caffeine or alcohol. For a child or teenager, start with their pediatrician.
+
+## Where an alarm app helps
+
+The plan is easy on paper. The hard part is the fourth or fifth morning, when turning the alarm off and taking the 15 minutes back is one tap away.
+
+[WakeSharp](/download) is an alarm app for iPhone and Android whose alarms can end with a mission. [Math Problems](/features/math-alarm-clock) asks for quick arithmetic. Photo Proof has you retake a photo of a spot you chose the night before, so choose one outside the bedroom. Finish seven mornings in a row and you earn the Week Strong badge. On iPhone, a group alarm rings on everyone's phone at the same time and shows who is up, which suits a household that is resetting together.
+
+You set each day's alarm yourself, so take the time from your plan. WakeSharp does not track sleep, and it cannot replace daylight or an earlier bedtime. No app can guarantee that you wake up: for a morning you cannot miss, set a second alarm on another device.
 
 ## FAQ
 
-### How long does it take to fix a sleep schedule?
-
-Plan on one to two weeks for a shift of one to two hours, and longer for anything bigger. The practical constraint is that a body clock shifts by a limited amount per day, and morning light is what determines how much. A week of 15-minute daily advances plus real outdoor morning light typically buys 90 minutes to two hours. If the gap is three or four hours, start earlier if you can, and otherwise plan to finish the reset during the first two weeks of school rather than before it.
-
 ### Should I move bedtime or wake time first?
 
-Wake time. You cannot make anyone fall asleep on command, but you can control when they get up and when light hits their eyes, and those two together pull bedtime earlier on their own. Advancing bedtime first mostly produces frustrated lying awake, which teaches the brain to associate bed with being annoyed. Move the morning; let the evening follow.
+Wake time. You can choose when you get up, but not when you fall asleep. An earlier alarm and morning light make you sleepy earlier, and the earlier bedtime gives that sleepiness somewhere to go. Moving only the bedtime mostly means lying awake.
 
-### Is it okay to let my teenager sleep in on weekends during the school year?
+### What if I can't fall asleep at the new bedtime?
 
-An extra hour, yes. A whole morning, no. Crowley and Carskadon's work shows that late weekend recovery sleep [pushes circadian phase later](https://pubmed.ncbi.nlm.nih.gov/20795887/), which makes Monday harder than Friday was. Capping the weekend lie-in at about an hour and getting daylight soon after waking keeps the clock roughly where you put it. If your teen is so wrecked by Saturday that they need four extra hours, the school-week schedule itself is short on sleep, and that is the thing to fix.
+Leave the bed, do something quiet in low light, and go back when you feel sleepy. Keep the next morning's alarm where it is, because a lie-in pushes sleep later again. If it happens every night, hold the same alarm for a few days before the next step.
+
+### Will pulling an all-nighter reset my sleep?
+
+No. It costs you a night of sleep and barely moves your body clock. See [what one day can and cannot do](#can-you-fix-your-sleep-schedule-in-one-day).
 
 ### What if my kid falls asleep fine but cannot wake up?
 
-Rule out the boring explanations first: total sleep time that is genuinely too short, a bedroom that stays dark long after the alarm, and an alarm that is easy to silence without waking. Then look at how the morning is structured, since getting light and movement in quickly shortens the grogginess window considerably. Persistent, severe difficulty waking despite adequate sleep opportunity, or daytime sleepiness that does not respond to a fixed schedule, is worth raising with a pediatrician rather than solving with a louder alarm.
+Rule out the plain causes first: too few hours of sleep, a bedroom that stays dark after the alarm, and an alarm that is easy to turn off half asleep. Then get light and movement into the first few minutes. If your child has enough time to sleep and still cannot wake, or is sleepy all day on a steady schedule, talk to their pediatrician.

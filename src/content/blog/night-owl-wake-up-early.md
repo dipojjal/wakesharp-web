@@ -60,7 +60,7 @@ The plan assumes your work alarm is fixed and your body has to move. Expect mode
 
 4. **Every evening: dim from dusk.** Overhead lights off, lamps low, screens dimmer. Cutting evening light alone can move the clock earlier (Nesbitt, above).
 
-5. **Days 4 to 14: move bedtime 15 minutes earlier every three or four days.** [Cleveland Clinic](https://my.clevelandclinic.org/health/diseases/14295-delayed-sleep-phase-syndrome-dsps) suggests moving bedtime in small steps; morning light makes each one possible. Our [sleep calculator](/tools/sleep-calculator) works backward from your wake time.
+5. **Days 4 to 14: move bedtime 15 minutes earlier every three or four days.** [Cleveland Clinic](https://my.clevelandclinic.org/health/diseases/14295-delayed-sleep-phase-syndrome-dsps) suggests moving bedtime in small steps; morning light makes each one possible. Our [sleep calculator](/tools/sleep-calculator) works backward from your wake time. When a new job or a trip sets the date, [plan the change day by day](/blog/back-to-school-sleep-schedule-reset): 15 minutes every day, with a bedtime and alarm for each date.
 
 6. **Put meals, exercise and coffee on the same clock.** Breakfast soon after waking, lunch at a fixed time, dinner done by about 7 PM. In a lab study, an hour of moderate exercise at 7 AM or from 1 to 4 PM shifted the clock earlier, while the same workout from 7 to 10 PM shifted it later ([Youngstedt et al., The Journal of Physiology, 2019](https://pubmed.ncbi.nlm.nih.gov/30784068/)). A double espresso's worth of caffeine three hours before bed delayed the body clock by about 40 minutes ([Burke et al., Science Translational Medicine, 2015](https://pubmed.ncbi.nlm.nih.gov/26378246/)), so keep coffee to the morning.
 

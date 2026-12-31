@@ -43,7 +43,7 @@ The most encouraging real-world evidence here comes from a three-week interventi
 
 Note what that took: three weeks, a bundle of behaviours, and a two-hour target. Not one night and a four-hour target.
 
-Practically, set the alarm 15 minutes earlier than your current honest average. Not your aspirational time. Hold it for four or five days, until getting up at that time is boring rather than heroic. Then take the next 15 minutes. Eight steps gets you two hours in roughly six to eight weeks. That sounds slow because it is slow. It is also the version that is still running in November.
+Practically, set the alarm 15 minutes earlier than your current honest average. Not your aspirational time. Hold it for four or five days, until getting up at that time is boring rather than heroic. Then take the next 15 minutes. Eight steps gets you two hours in roughly six to eight weeks. That sounds slow because it is slow. It is also the version that is still running in November. If you have a date to meet, this [day-by-day sleep schedule planner](/blog/back-to-school-sleep-schedule-reset) moves 15 minutes every day and shows whether there is time.
 
 ### 2. Anchor light at both ends
 
