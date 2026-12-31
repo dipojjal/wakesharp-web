@@ -1,0 +1,89 @@
+---
+/**
+ * The shell of an English-only tool page: breadcrumb, heading, the tool, the
+ * app, then the page's own text, questions and related links. The page passes
+ * the words and fills the slots:
+ *   tool      the tool itself
+ *   tables    anything wider than the reading column, under the tool
+ *   (default) the text
+ */
+import BaseLayout from './BaseLayout.astro';
+import ToolProductBlock from '../components/ToolProductBlock.astro';
+import ReleaseNotice from '../components/ReleaseNotice.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { SITE } from '../config/site';
+import { defaultLocale } from '../i18n/config';
+import { alternatesFor } from '../i18n/routes';
+import { toolCopy } from '../i18n/tools';
+import { pageIdFor } from '../lib/download';
+import { pageTitle } from '../lib/seo';
+import type { CaptureKey } from '../lib/store-assets';
+import '../styles/tools.css';
+
+interface Props {
+  path: string;
+  /** The steps after Tools, this page last. */
+  crumbs: [name: string, href: string][];
+  /** Without the brand; " | WakeSharp" is added while the whole still fits. */
+  title: string;
+  h1: string;
+  description: string;
+  lede: string;
+  /** The link preview, 1200x630. */
+  image: string;
+  imageAlt: string;
+  /** A child page of a family, which the footer does not link to. */
+  familyPage?: boolean;
+  product: { heading: string; lines: string[]; screen: CaptureKey; screenAlt: string; feature: { href: string; label: string } };
+  faq?: { q: string; a: string }[];
+  relatedTitle: string;
+  /** The tools index follows these by itself. */
+  related: { href: string; name: string; text?: string }[];
+  /** The heading over the last download button. */
+  closing: string;
+}
+const { path, crumbs, title, h1, description, lede, image, imageAlt, familyPage, product, faq = [], relatedTitle, related, closing } = Astro.props;
+const t = toolCopy('en');
+const trail = [['WakeSharp', '/'], [t.tools, '/tools'], ...crumbs];
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': SITE.url + path, url: SITE.url + path, name: title, description, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url } },
+    { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + (href === '/' ? '' : href) })) },
+  ],
+};
+---
+<BaseLayout
+  title={pageTitle(title, ' | WakeSharp')}
+  description={description}
+  path={path}
+  locale={defaultLocale()}
+  alternates={alternatesFor(path, [defaultLocale()])}
+  fallbackPath="/tools"
+  familyPage={familyPage}
+  image={image}
+  imageAlt={imageAlt}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  <div class="tool-page ss-page" data-tone="morning">
+    <div class="tool-wrap">
+      <nav class="tool-breadcrumb" aria-label="Breadcrumb">{trail.map(([name, href], i) => i < trail.length - 1 ? <><a href={href}>{name}</a><span aria-hidden="true"> / </span></> : <span aria-current="page">{name}</span>)}</nav>
+      <h1>{h1}</h1>
+      <p class="tool-intro">{lede}</p>
+      <slot name="tool" />
+      <slot name="tables" />
+      <ToolProductBlock path={path} {...product} />
+      <ReleaseNotice localeCode="en" />
+      <div class="ss-body">
+        <slot />
+        {faq.length > 0 && <><h2>Questions</h2>{faq.map(({ q, a }) => <details><summary>{q}</summary><p set:html={a} /></details>)}</>}
+      </div>
+      <h2 class="tool-related-title">{relatedTitle}</h2>
+      <div class="tool-grid">
+        {related.map(({ href, name, text }) => <a class="tool-card" href={href}><b>{name}</b>{text && <><br />{text}</>}</a>)}
+        <a class="tool-card" href="/tools"><b>{t.all}</b></a>
+      </div>
+      <div class="tool-bottom"><h2>{closing}</h2><StoreButtons pageId={pageIdFor(path)} placement="tools-bottom" align="center" localeCode="en" /><a href="/#pricing">{t.freeNote}</a></div>
+    </div>
+  </div>
+</BaseLayout>

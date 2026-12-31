@@ -1,9 +1,5 @@
-/* The shift schedule maker and its pages, on top of tools.css. The doubled classes
-   (.tool-page.ss-page) win over tools.css whichever file the build puts first. */
-.tool-page.ss-page{padding-top:1.25rem}
-.tool-page.ss-page .tool-breadcrumb{margin-bottom:1rem}
-.tool-page.ss-page h1{font-size:clamp(1.9rem,4vw,2.9rem);max-width:none}
-.tool-page.ss-page .tool-intro{font-size:1.06rem;line-height:1.6;max-width:78ch;margin:.6rem 0 1.25rem}
+/* The shift schedule maker and its pages, on top of tools.css, which also holds the
+   shared shell of src/layouts/ToolPage.astro (.ss-page, .ss-body and .ss-app). */
 .tool-panel.ss-tool{padding:clamp(.9rem,2vw,1.6rem);scroll-margin-top:5rem}
 .ss-tool [hidden]{display:none!important}
 
@@ -79,22 +75,11 @@
 .ss-lines li{line-height:1.5}
 .ss-lines .ss-strip{display:flex;margin-top:.35rem}
 
-/* The text below the tool: one centred column, the release notice included. Three
-   classes, because the notice's own component sets its width and margin with two. */
-.tool-page.ss-page .release-notice{max-width:46rem;margin:1rem auto 1.25rem}
-.ss-body{max-width:46rem;margin:2.75rem auto 0;line-height:1.8}
-.ss-body h2{font-size:1.45rem;line-height:1.35;margin:2.25rem 0 .6rem}
-.ss-body h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
-.ss-body p+p{margin-top:.9rem}
-.ss-body a{text-decoration:underline;text-underline-offset:3px}
-.ss-body ul:not(.ss-lines){list-style:disc;padding-inline-start:1.3rem;margin:.7rem 0}
-.ss-body details{border-bottom:1px solid #e1dad2;padding:.7rem 0}
-.ss-body summary{cursor:pointer;font-weight:750}
-.ss-body details p{margin-top:.5rem}
+/* Buttons that load a pattern */
 .ss-load{display:inline-flex;align-items:center;border:1px solid #958b82;border-radius:999px;background:#fff;padding:.35rem .9rem;min-height:40px;margin:.25rem .3rem .25rem 0;font-weight:750;font-size:.88rem;line-height:1.3;cursor:pointer}
 .ss-load:hover{border-color:var(--color-coral-ink)}
 .ss-load[hidden]{display:none}
-.ss-page button:focus-visible,.ss-scroll:focus-visible{outline:3px solid var(--color-coral-ink);outline-offset:3px}
+.ss-scroll:focus-visible{outline:3px solid var(--color-coral-ink);outline-offset:3px}
 
 /* Tables */
 .ss-wide{margin-top:2.75rem}
@@ -113,23 +98,12 @@
 .ss-filter .ss-load{margin:0}
 .ss-filter [aria-pressed=true]{background:var(--color-night-deep);color:var(--color-night-text);border-color:var(--color-night-deep)}
 
-/* The app */
-.ss-app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.5rem;align-items:center;background:#f6e7d5;border-radius:1.5rem;padding:clamp(1.4rem,3vw,2.4rem);margin-top:2.5rem}
-.ss-app h2{font-size:1.6rem;line-height:1.35;margin-bottom:.7rem}
-.ss-app p{line-height:1.7;max-width:60ch}
-.ss-app p+p{margin-top:.7rem}
-.ss-app-links{margin:1.2rem 0 0;font-size:.88rem;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
-.ss-app-links a{text-decoration:underline;text-underline-offset:3px}
-.ss-app-text>.flex{margin-top:1.2rem}
-
 @media(max-width:1050px){.ss-stats{grid-template-columns:repeat(4,auto)}}
 @media(max-width:900px){
   .ss-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ss-year{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
-  .ss-app{grid-template-columns:1fr}
-  .ss-app .phone-frame{margin-inline:auto}
   /* Each row becomes a card, with the column's name in front of its value. */
   .ss-cards,.ss-cards tbody,.ss-cards tr,.ss-cards td,.ss-cards th{display:block;width:auto}
   .ss-cards{border:0;background:none}

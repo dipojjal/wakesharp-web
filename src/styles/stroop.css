@@ -1,0 +1,158 @@
+/* The Stroop test and its page, on top of tools.css. The stage is the app's night palette. */
+.tool-panel.st-tool{padding:clamp(.75rem,1.6vw,1.25rem);scroll-margin-top:5rem}
+.st-tool [hidden]{display:none!important}
+/* The controls wait for the script, which takes a moment: no fading in between. */
+.st-tool fieldset:disabled button{opacity:1}
+/* The stage has the whole width until the sheet of saved rounds stands beside it. */
+.st-grid{display:flex;gap:1rem 1.5rem;align-items:flex-start}
+.st-play{flex:2 1 0;min-width:0}
+.tool-panel.st-tool button{margin:0;touch-action:manipulation}
+
+/* The stage */
+.st-stage{display:grid;background:var(--color-night-deep);color:var(--color-night-text);border-radius:1.1rem;padding:clamp(.9rem,2vw,1.5rem);min-height:25.5rem}
+.st-stage :focus-visible{outline-color:var(--color-amber)}
+.st-stage [tabindex="-1"]:focus{outline:none}
+.st-pane{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.st-progress{color:var(--color-night-dim);font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums}
+.st-prompt{font-size:1.12rem;font-weight:750;line-height:1.4;margin-top:.15rem}
+.st-word{flex:1;display:grid;place-items:center;font-size:clamp(3.4rem,8vw,5.6rem);font-weight:900;line-height:1.25;letter-spacing:.01em;user-select:none;-webkit-user-select:none}
+.st-digits{display:flex;gap:.32em}
+.st-digits b{font-weight:900}
+.st-note{min-height:1.5rem;margin-bottom:.6rem;font-size:.98rem;line-height:1.5;font-weight:700;color:var(--color-amber)}
+.st-answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;width:100%}
+.st-tool .st-stage button{background:var(--color-night-elevated);border-color:#6f6f9c;color:var(--color-night-text)}
+.st-tool .st-stage .st-answers button{min-height:60px;border-radius:1rem;font-size:1.15rem;font-weight:800;padding:.4rem;-webkit-user-select:none;user-select:none}
+.st-tool .st-stage .st-answers .st-right{background:var(--color-night-text);border-color:var(--color-night-text);color:var(--color-night-deep)}
+.st-tool .st-stage .st-main{background:var(--color-amber);border-color:var(--color-amber);color:var(--color-night-deep)}
+.st-tool .st-stage button:hover{border-color:var(--color-night-text)}
+.st-actions{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+.st-tool .st-stage .st-resume{margin:auto;min-height:7rem;padding:1rem 2rem;border-radius:1.25rem;font-size:1.25rem}
+
+/* Out loud */
+.st-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.55rem .3rem;width:100%;font-size:1.18rem;font-weight:900;line-height:1.5}
+.st-list:empty{flex:1}
+.st-tool .st-stage .st-list+button{min-width:11rem;margin-top:1rem}
+.st-check{width:100%;margin-top:.8rem;font-size:.95rem;text-align:start}
+.st-check summary{cursor:pointer;font-weight:750;text-align:center;min-height:2rem}
+.st-check ol{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.2rem .5rem;margin-top:.5rem;list-style:none;padding:0;text-align:center}
+
+/* The result */
+.st-headline{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:850;line-height:1.25;text-wrap:balance}
+.st-figures{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2rem;margin:.7rem 0 .4rem}
+.st-figures dt{font-size:.82rem;color:var(--color-night-dim)}
+.st-figures dd{font-size:1.2rem;font-weight:800}
+.st-chart{width:100%;margin-top:.7rem}
+.st-chart svg{display:block;max-width:100%;height:auto;font-family:inherit}
+.st-place{font-size:.9rem;color:var(--color-night-dim);margin-top:.3rem}
+.st-place a{color:var(--color-night-text);text-decoration:underline;text-underline-offset:3px}
+.st-lines{list-style:none;padding:0;margin-top:.6rem;line-height:1.55;max-width:38rem}
+.st-safety{margin-top:.9rem;font-size:.85rem;line-height:1.5;color:var(--color-night-dim)}
+
+/* Bars: on the stage, in the comparison and in the 1935 chart */
+.st-bars{display:grid;gap:.4rem;width:100%;text-align:start}
+.st-bars>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);align-items:center;gap:.7rem}
+.st-bars dt{font-size:.88rem;line-height:1.3}
+.st-bars dd{display:flex;align-items:center;gap:.5rem;padding-inline-end:4.6rem;min-width:0}
+.st-bars i{display:block;flex:none;height:20px;min-width:3px;border-radius:0 4px 4px 0}
+.st-bars b{flex:none;white-space:nowrap;font-size:.95rem}
+
+/* Version and length */
+.st-options{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;margin-top:.7rem;font-size:.88rem}
+.st-options>div{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.st-options span{font-weight:700;margin-inline-end:.2rem}
+:is(.st-options,.st-when) button:hover{border-color:var(--color-coral-ink)}
+.st-tool :is(.st-options,.st-when) [aria-pressed=true]{background:var(--color-night-deep);border-color:var(--color-night-deep);color:var(--color-night-text)}
+.st-tool :is(.st-options,.st-when) button{padding:.35rem .85rem;font-size:.88rem;background:#fff}
+.st-tool .st-text.st-text{display:inline;min-height:32px;padding:.2rem 0;border:0;border-radius:.3rem;background:none;color:inherit;font-weight:750;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Your rounds */
+.st-sheet{flex:1 1 0;min-width:0;background:#faf6ef;border-radius:1.1rem;padding:1rem 1.1rem}
+.st-tool h2{font-size:1.15rem;line-height:1.35}
+.st-tool h3{font-size:.92rem;margin-top:1rem}
+.st-now{margin-top:.3rem}
+.st-now>div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid #e5ddd3;font-size:.92rem}
+.st-now dd{font-weight:800;text-align:end}
+.st-when{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.st-when p{width:100%;font-weight:750;font-size:.92rem}
+.st-step{margin-top:.6rem;font-size:.9rem;line-height:1.5}
+.st-step:empty{display:none}
+.st-saved{list-style:none;padding:0;margin:.2rem 0 .4rem;max-height:19rem;overflow-y:auto}
+.st-saved li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid #e5ddd3}
+.st-saved p{grid-column:1/-1;font-size:.9rem;line-height:1.4}
+.st-saved p span{display:block;font-size:.8rem;color:#655750}
+.st-tool .st-saved select{width:auto;min-height:40px;margin:0;padding:.3rem .5rem;font-size:.88rem;font-weight:600}
+
+/* Just woken beside wide awake, and the card */
+.st-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.5rem 2rem;align-items:start;margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid #e1dad2}
+.st-lead{font-weight:750;line-height:1.5;margin-top:.3rem}
+.st-compare .st-bars{margin-top:.3rem}
+.st-fine{font-size:.88rem;line-height:1.55;color:#655750;margin-top:.7rem}
+.st-fine a{color:var(--color-morning-text);text-decoration:underline;text-underline-offset:3px}
+.st-card{max-width:36rem;width:100%;margin-inline:auto}
+.st-card canvas{display:block;width:100%;height:auto;border-radius:.9rem;margin-top:.5rem}
+.st-card .st-main{background:var(--color-night-deep);color:var(--color-night-text);border-color:var(--color-night-deep)}
+
+/* The text below */
+.st-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.1rem 0;list-style:none!important;padding:0!important}
+.st-samples li{background:var(--color-night-deep);color:var(--color-night-text);border-radius:1rem;padding:1rem .5rem;text-align:center;font-size:.92rem;line-height:1.4}
+.st-samples b{display:grid;place-items:center;height:3.4rem;font-size:clamp(1.4rem,4.6vw,2.1rem);font-weight:900}
+.st-samples i{display:block;width:2.6rem;height:2.6rem;border-radius:.3rem}
+.st-samples small{display:block;color:var(--color-night-dim);font-size:.86rem}
+.st-steps{list-style:decimal;padding-inline-start:1.4rem;margin:.7rem 0}
+.st-steps li+li{margin-top:.45rem}
+.st-1935{margin:1.1rem 0}
+.st-1935 figcaption{font-size:.9rem;font-weight:750;margin-bottom:.5rem}
+.st-table{width:100%;border-collapse:collapse;margin:1rem 0;background:#fff;border:1px solid #e1dad2;font-size:.92rem;line-height:1.5}
+.st-table :is(th,td){padding:.6rem .75rem;border-bottom:1px solid #ece5dc;text-align:start;vertical-align:top}
+.st-table thead th{font-size:.82rem;color:#655750;background:#faf6ef}
+.st-table tbody th{font-weight:800}
+
+@media(max-width:850px){.st-grid{display:grid;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .st-stage{min-height:21rem}
+  .st-answers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-word{font-size:clamp(3.2rem,17vw,4.6rem)}
+  .st-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem .3rem;font-size:min(1rem,4.1vw)}
+  .st-check ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .st-figures{display:grid;grid-template-columns:repeat(3,auto);gap:.4rem .9rem}
+  .st-figures dt{font-size:.76rem}
+  .st-figures dd{font-size:1.1rem}
+  .st-bars>div{grid-template-columns:5.6rem minmax(0,1fr)}
+  .st-table,.st-table :is(tbody,tr,th,td){display:block}
+  .st-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .st-table tr{padding:.6rem .9rem;border-bottom:1px solid #ece5dc}
+  .st-table tbody :is(th,td){border:0;padding:.15rem 0}
+  .st-table td[data-label]:before{content:attr(data-label) ': ';font-weight:750}
+}
+
+/* The cards: a preview on the page, and four sheets that exist only while they print */
+.sc-paper{container-type:inline-size;background:#fff;border:1px solid #e1dad2;border-radius:.8rem;box-shadow:0 8px 24px #35271912;padding:clamp(.6rem,2.5vw,1.4rem);margin-top:1rem}
+.sc-paper .sc-grid{font-size:2.65cqw}
+.sc-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));text-align:center;font-weight:800;line-height:2.5}
+.sc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.sc-bar button{min-height:46px;padding:.6rem 1.2rem;border:1px solid #958b82;border-radius:999px;background:#fff;font-weight:750;line-height:1.3;cursor:pointer}
+.sc-bar button:hover{border-color:var(--color-coral-ink)}
+.sc-bar .sc-print{background:var(--color-night-deep);border-color:var(--color-night-deep);color:var(--color-night-text)}
+.sc-bar [hidden]{display:none}
+.sc-sheets{display:none}
+@page stroop-card{margin:12mm}
+@media print{
+  /* Only for the cards' own button. The browser's print command still prints the page. */
+  html[data-print-cards],html[data-print-cards] body{background:#fff!important}
+  html[data-print-cards] body>:not(.sc-sheets){display:none!important}
+  html[data-print-cards] .sc-sheets{display:block;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sc-sheet{page:stroop-card;break-after:page;break-inside:avoid}
+  .sc-sheet:last-child{break-after:auto}
+  .sc-sheet h2{font-size:15pt;line-height:1.2}
+  .sc-sheet header p{font-size:10.5pt;line-height:1.4;margin-bottom:5mm}
+  .sc-sheet .sc-grid{font-size:13.5pt;line-height:22mm}
+  .sc-sheet .sc-grid i{display:inline-block;width:7mm;height:7mm;vertical-align:middle}
+  .sc-sheet footer{display:flex;justify-content:space-between;margin-top:4mm;font-size:9pt}
+  .sc-sheet h3{font-size:10.5pt;margin:3.5mm 0 1mm}
+  .sc-name{font-size:11pt;margin-bottom:3mm}
+  .sc-name span{display:inline-block;width:60mm;border-bottom:1px solid #000;margin-inline:1mm 6mm}
+  .sc-score,.sc-key{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sc-score :is(th,td){border:1px solid #777;padding:2mm;font-size:9.5pt;line-height:1.25;text-align:start}
+  .sc-score tbody tr{height:9mm}
+  .sc-key :is(th,td){border:1px solid #ccc;padding:.7mm 0;font-size:8.5pt;line-height:1.3;text-align:center}
+}

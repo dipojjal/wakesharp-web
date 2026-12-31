@@ -1,0 +1,41 @@
+---
+/**
+ * The paper test: a preview of the clashing card and a button that prints three
+ * cards with their key. The sheets are written when the button is pressed, from
+ * the set on screen, and leave the page again after printing.
+ */
+import { buildCards, renderClashing } from '../../lib/tools/stroop-cards';
+import '../../styles/stroop.css';
+---
+<div data-stroop-cards>
+  <div class="sc-paper" role="img" aria-label="Card 3 of the set: 100 color words in 10 rows of 10, each printed in another color" data-paper set:html={renderClashing(buildCards(1))} />
+  <div class="sc-bar">
+    <button type="button" class="sc-print" data-print hidden>Print the cards</button>
+    <button type="button" data-new hidden>New set</button>
+    <p role="status">Set <span data-set>1</span>: three cards and an answer key</p>
+  </div>
+</div>
+
+<script>
+  import { buildCards, renderClashing, renderSheets } from '../../lib/tools/stroop-cards';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-stroop-cards]')) {
+    const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    let cards = buildCards(1);
+    $('[data-new]').addEventListener('click', () => {
+      cards = buildCards(cards.set + 1);
+      $('[data-paper]').innerHTML = renderClashing(cards);
+      $('[data-set]').textContent = String(cards.set);
+    });
+    $('[data-print]').addEventListener('click', () => {
+      document.querySelector('.sc-sheets')?.remove();
+      const sheets = Object.assign(document.createElement('div'), { className: 'sc-sheets', innerHTML: renderSheets(cards) });
+      document.body.append(sheets);
+      const html = document.documentElement;
+      html.dataset.printCards = '';
+      window.addEventListener('afterprint', () => { delete html.dataset.printCards; sheets.remove(); }, { once: true });
+      window.print();
+    });
+    for (const button of root.querySelectorAll<HTMLElement>('button')) button.hidden = false;
+  }
+</script>

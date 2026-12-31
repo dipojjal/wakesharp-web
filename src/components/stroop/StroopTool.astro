@@ -1,0 +1,508 @@
+---
+/**
+ * The Stroop test and the rounds saved on the device. The build prints the
+ * first word, so the page opens on the test itself; the first right tap starts
+ * the clock. The sheet beside the stage appears with the first finished round.
+ *
+ * A link anywhere on the page can open a version: data-stroop-version.
+ */
+import { SCREEN_INKS } from '../../data/stroop';
+import { FIRST_WORD, LENGTHS, stimulusHtml, VERSION_NAMES } from '../../lib/tools/stroop';
+import { WHEN_NAMES } from '../../lib/tools/wake-rounds';
+import '../../styles/stroop.css';
+---
+<section id="stroop-tool" class="tool-panel st-tool" data-tool="stroop-test" aria-label="Stroop test">
+  <noscript><p class="tool-notice">Playing needs JavaScript. The instructions and the card further down can be read without it.</p></noscript>
+  <fieldset disabled data-controls>
+    <legend class="sr-only">Play and save your rounds</legend>
+    <div class="st-grid">
+      <div class="st-play">
+        <div class="st-stage" data-stage>
+          <div class="st-pane" data-pane="word">
+            <p class="st-progress" data-progress>Practice, not timed. Word 1 of {LENGTHS[0]} is next.</p>
+            <p class="st-prompt" data-prompt>Tap the color of the ink</p>
+            <p class="st-word" data-word set:html={stimulusHtml(FIRST_WORD, 'colors')} />
+            <p class="st-note" role="status" data-note></p>
+            <div class="st-answers" data-answers>
+              {SCREEN_INKS.map((ink, i) => <button type="button" data-answer={i}>{ink.name}</button>)}
+            </div>
+          </div>
+
+          <div class="st-pane" data-pane="paused" hidden>
+            <button type="button" class="st-resume" data-action="resume">Paused. Tap to go on</button>
+          </div>
+
+          <div class="st-pane" data-pane="lists" hidden>
+            <p class="st-progress" data-list-progress></p>
+            <p class="st-prompt" tabindex="-1" data-list-prompt>Say the color of every ink out loud, row by row.</p>
+            <p class="st-note" role="status" data-list-note></p>
+            <div class="st-list" data-list-words></div>
+            <button type="button" class="st-main" data-action="list">Start</button>
+          </div>
+
+          <div class="st-pane" data-pane="result" hidden>
+            <p class="st-headline" tabindex="-1" data-headline></p>
+            <dl class="st-figures" data-figures></dl>
+            <div class="st-chart" data-chart></div>
+            <p class="st-place" data-place hidden><slot name="place" /></p>
+            <ul class="st-lines" data-lines></ul>
+            <details class="st-check" data-check hidden><summary>Correct colors of list 2, in order</summary><ol data-check-list></ol></details>
+            <div class="st-actions">
+              <button type="button" class="st-main" data-action="again">Play again</button>
+              <button type="button" data-action="csv">Download answers (.csv)</button>
+            </div>
+            <p class="st-safety">A game, not a medical test. Don’t use it to decide whether you are fit to drive.</p>
+          </div>
+        </div>
+
+        <div class="st-options">
+          <div role="group" aria-label="Version" data-option="version"><span>Version</span>{Object.entries(VERSION_NAMES).map(([id, name]) => <button type="button" data-version={id} aria-pressed={id === 'colors' ? 'true' : 'false'}>{name}</button>)}</div>
+          <div role="group" aria-label="Length" data-option="count"><span>Length</span>{LENGTHS.map((n, i) => <button type="button" data-count={n} aria-pressed={i === 0 ? 'true' : 'false'}>{n} words</button>)}</div>
+          <p data-option="alike">Colors look alike to you? <button type="button" class="st-text" data-version="numbers">Play Numbers</button></p>
+        </div>
+      </div>
+
+      <div class="st-sheet" data-sheet hidden>
+        <h2>Your rounds</h2>
+        <dl class="st-now">
+          <div><dt>Stroop effect</dt><dd data-now></dd></div>
+        </dl>
+        <div class="st-when" role="group" aria-labelledby="st-when">
+          <p id="st-when">When did you play?</p>
+          {Object.entries(WHEN_NAMES).map(([id, name]) => <button type="button" data-when={id} aria-pressed="false">{name}</button>)}
+        </div>
+        <p class="st-step" data-step></p>
+        <h3 data-saved-title>Saved on this device</h3>
+        <ul class="st-saved" data-rounds></ul>
+        <button type="button" class="st-text" data-action="clear">Delete all</button>
+      </div>
+    </div>
+
+    <div class="st-more" data-more hidden>
+      <div data-compare hidden>
+        <h2>Just woken vs wide awake</h2>
+        <p class="st-lead" data-compare-lead></p>
+        <div class="st-compare" data-compare-rows></div>
+        <p class="st-fine" data-compare-rounds></p>
+        <p class="st-fine"><slot name="practice" /></p>
+      </div>
+      <div class="st-card">
+        <h2>Your card</h2>
+        <canvas width="1200" height="630" role="img" data-canvas></canvas>
+        <div class="st-actions">
+          <button type="button" class="st-main" data-action="share" hidden>Share card</button>
+          <button type="button" data-action="png">Save card (PNG)</button>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  <p class="sr-only" role="status" data-status></p>
+</section>
+
+<script>
+  import { SCREEN_INKS } from '../../data/stroop';
+  import { MONTHS, two } from '../../lib/tools/calendar';
+  import {
+    buildLists, buildTrials, correction, FIRST_WORD, KIND_COLORS, LIST_LENGTH, listText, ms, practiceWord, renderAnswers, renderBars, renderDots, renderFigures,
+    replacement, resultText, score, scoreLists, seconds, signed, stimulusHtml, tooQuick, toCsv, VERSION_NAMES, type Stimulus, type Trial, type Version,
+  } from '../../lib/tools/stroop';
+  import {
+    compare, compareText, comparedVersion, MOST_ROUNDS, nextStep, readRounds, summarize, summarizeLists, WHEN_NAMES, type Round, type StroopSummary, type When,
+  } from '../../lib/tools/wake-rounds';
+  import { trackWebsite } from '../../scripts/website-analytics';
+  import { cardLabel, drawCard } from './result-card';
+
+  const KEY = 'ws_stroop_rounds';
+  const GAP = 300;
+  const FLASH = 400;
+  const random = Math.random;
+  /** ready and over wait for the visitor; gap runs on a timer; asking has something on the stage to answer. */
+  type Phase = 'ready' | 'gap' | 'asking' | 'paused' | 'over';
+
+  for (const tool of document.querySelectorAll<HTMLElement>('[data-tool="stroop-test"]')) {
+    const $ = <T extends HTMLElement>(selector: string) => tool.querySelector<T>(selector)!;
+    const all = (selector: string) => tool.querySelectorAll<HTMLElement>(selector);
+    const stage = $('[data-stage]');
+    const word = $('[data-word]');
+    const note = $('[data-note]');
+    const canvas = $<HTMLCanvasElement>('[data-canvas]');
+
+    let phase: Phase = 'ready';
+    let version: Version = 'colors';
+    let count = 40;
+    let started = false, completed = false;
+
+    /** Newest first. The sheet asks about the newest one. */
+    let rounds: Round[] = [];
+
+    const tapped = () => version as Exclude<Version, 'aloud'>;
+    const start = () => { if (!started) { started = true; trackWebsite('website_tool_started', { tool: 'stroop-test' }); } };
+    const complete = () => { if (!completed) { completed = true; trackWebsite('website_tool_completed', { tool: 'stroop-test' }); } };
+    const press = (selector: string, on: (el: HTMLElement) => boolean) => { for (const el of all(selector)) el.setAttribute('aria-pressed', String(on(el))); };
+    const say = (text: string) => { $('[data-status]').textContent = text; };
+
+    /* One timer and one frame at a time; a change of version drops both. */
+    let timer = 0, frame = 0;
+    const cancel = () => { clearTimeout(timer); cancelAnimationFrame(frame); };
+    const later = (run: () => void, wait: number) => { cancel(); timer = window.setTimeout(run, wait); };
+    /** Runs `paint` in the frame that shows it and hands on that frame's time. */
+    const onFrame = (paint: (at: number) => void) => { cancel(); frame = requestAnimationFrame(paint); };
+
+    function pane(name: string, focus?: string) {
+      const held = stage.contains(document.activeElement);
+      for (const el of all('[data-pane]')) el.hidden = el.dataset.pane !== name;
+      if (focus && held) $(focus).focus({ preventScroll: true });
+    }
+    const focusStage = () => stage.querySelector<HTMLElement>('[data-pane]:not([hidden]) button')?.focus({ preventScroll: true });
+    function controls() {
+      press('[data-option="version"] [data-version]', (el) => el.dataset.version === version);
+      press('[data-count]', (el) => Number(el.dataset.count) === count);
+      for (const el of all('[data-count]')) el.textContent = `${el.dataset.count} ${version === 'numbers' ? 'turns' : 'words'}`;
+      $('[data-option="count"]').hidden = version === 'aloud';
+      $('[data-option="alike"]').hidden = version === 'numbers';
+    }
+
+    /* ---- Tapped words ---- */
+
+    let first: Stimulus = FIRST_WORD;
+    let words: Stimulus[] = [];
+    let answers: Trial[] = [];
+    let shownAt = 0;
+    /** The finished round on the stage. */
+    let result: { trials: Trial[]; draw: () => void } | undefined;
+    const unit = () => (version === 'numbers' ? 'Turn' : 'Word');
+
+    const showWord = (s: Stimulus | null) => { word.innerHTML = s ? stimulusHtml(s, version) : '&nbsp;'; };
+    const mark = (right: number | null) => { for (const el of all('[data-answer]')) el.classList.toggle('st-right', Number(el.dataset.answer) === right); };
+
+    function ready(s: Stimulus = practiceWord(random)) {
+      cancel();
+      phase = 'ready';
+      result = undefined;
+      controls();
+      if (version === 'aloud') return list(0);
+      first = s;
+      for (const el of all('[data-answer]')) el.textContent = version === 'numbers' ? String(Number(el.dataset.answer) + 1) : SCREEN_INKS[Number(el.dataset.answer)].name;
+      $('[data-prompt]').textContent = version === 'numbers' ? 'Tap how many digits there are' : 'Tap the color of the ink';
+      $('[data-progress]').textContent = `Practice, not timed. ${unit()} 1 of ${count} is next.`;
+      note.textContent = '';
+      mark(null);
+      showWord(first);
+      pane('word', '[data-answer]');
+    }
+    function begin() {
+      start();
+      words = buildTrials(count, random, first);
+      answers = [];
+      note.textContent = '';
+      next(GAP);
+    }
+    /** An empty stage for `wait`, then the next word. */
+    function next(wait: number) {
+      phase = 'gap';
+      later(() => {
+        if (document.hidden) return pause();
+        mark(null);
+        $('[data-progress]').textContent = `${unit()} ${answers.length + 1} of ${count}`;
+        onFrame((at) => { showWord(words[answers.length]); shownAt = at; phase = 'asking'; });
+      }, wait);
+      showWord(null);
+    }
+    function answer(choice: number, at: number) {
+      if (phase === 'ready') {
+        if (choice === first.ink) begin();
+        else note.textContent = correction(first, version);
+        return;
+      }
+      // A tap already on its way when the word appeared answers nothing.
+      if (phase !== 'asking' || at < shownAt) return;
+      const s = words[answers.length];
+      answers.push({ ...s, answer: choice, ms: at - shownAt });
+      const right = choice === s.ink;
+      if (!right) mark(s.ink);
+      if (answers.length < count) return next(right ? GAP : FLASH);
+      phase = 'gap';
+      showWord(null);
+      later(finish, right ? GAP : FLASH);
+    }
+    function finish() {
+      const trials = answers;
+      const kind = tapped();
+      const s = score(trials);
+      keep(summarize(s), count);
+      const { headline, lines } = resultText(s, kind);
+      $('[data-figures]').innerHTML = renderFigures(s, kind);
+      showResult(headline, lines, trials, () => { $('[data-chart]').innerHTML = renderDots(trials, s, kind, Math.max(280, $('[data-chart]').clientWidth)); });
+    }
+    function showResult(headline: string, lines: string[], trials: Trial[], draw: () => void) {
+      const aloud = version === 'aloud';
+      phase = 'over';
+      result = { trials, draw };
+      mark(null);
+      $('[data-headline]').textContent = headline;
+      $('[data-lines]').replaceChildren(...lines.map((line) => Object.assign(document.createElement('li'), { textContent: line })));
+      $('[data-figures]').hidden = aloud;
+      $('[data-place]').hidden = version !== 'colors' || rounds[0].stroop.effect === null;
+      $('[data-check]').hidden = !aloud;
+      $('[data-action="csv"]').hidden = aloud;
+      pane('result', '[data-headline]');
+      draw();
+      say(`${headline}. ${lines.join(' ')}`);
+      complete();
+    }
+
+    /* ---- Out loud ---- */
+
+    let lists: Stimulus[][] = [];
+    let listNumber = 0;
+    let listTimes: number[] = [];
+
+    function list(number: number, message = '') {
+      cancel();
+      phase = 'ready';
+      if (!number) listTimes = [];
+      listNumber = number;
+      lists = [...lists.slice(0, number), ...buildLists(random).slice(number)];
+      $('[data-list-progress]').textContent = `List ${number + 1} of 2`;
+      $('[data-list-note]').textContent = message;
+      $('[data-list-words]').replaceChildren();
+      $('[data-action="list"]').textContent = 'Start';
+      pane('lists', '[data-action="list"]');
+    }
+    function listButton(at: number) {
+      if (phase === 'ready') {
+        start();
+        phase = 'gap';
+        $('[data-list-note]').textContent = '';
+        onFrame((shown) => {
+          $('[data-list-words]').innerHTML = lists[listNumber].map((s) => stimulusHtml(s, 'aloud')).join('');
+          $('[data-action="list"]').textContent = 'Finish';
+          shownAt = shown;
+          phase = 'asking';
+        });
+        return;
+      }
+      if (phase !== 'asking') return;
+      const time = at - shownAt;
+      if (tooQuick(time)) return list(listNumber, 'That was too quick for 40 words. Start this list again.');
+      listTimes[listNumber] = time;
+      if (!listNumber) return list(1, `List 1 took you ${seconds(time)}.`);
+      const s = scoreLists(listTimes[0], listTimes[1]);
+      keep(summarizeLists(s), LIST_LENGTH);
+      const { headline, lines } = listText(s);
+      $('[data-check-list]').innerHTML = renderAnswers(lists[1]);
+      $('[data-check]').removeAttribute('open');
+      showResult(headline, lines, [], () => {
+        $('[data-chart]').innerHTML = renderBars([
+          { label: 'Matching list', value: s.matchMs, text: seconds(s.matchMs), color: KIND_COLORS.match },
+          { label: 'Clashing list', value: s.clashMs, text: seconds(s.clashMs), color: KIND_COLORS.clash },
+        ]);
+      });
+    }
+
+    /* ---- Leaving and coming back ---- */
+
+    function pause() {
+      // A list that was out of sight cannot be timed, so it starts over.
+      if (version === 'aloud') {
+        if (phase !== 'ready' && phase !== 'over') list(listNumber, `You left the page, so list ${listNumber + 1} starts over.`);
+        return;
+      }
+      if (phase === 'ready' || phase === 'over' || phase === 'paused') return;
+      cancel();
+      // The last answer is in: only the result was still to come.
+      if (answers.length === count) return finish();
+      if (phase === 'asking') words[answers.length] = replacement(words, answers.length, random);
+      showWord(null);
+      phase = 'paused';
+      pane('paused', '[data-action="resume"]');
+    }
+    function resume() {
+      if (phase !== 'paused') return;
+      pane('word', '[data-answer]');
+      next(GAP);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+
+    function setVersion(next: Version) {
+      version = next;
+      ready();
+      sheet();
+    }
+
+    /* ---- The score sheet ---- */
+
+    const effectText = (r: Round): string => {
+      if (r.stroop.effect === null) return 'Too few right';
+      return r.version === 'aloud' ? `${signed(r.stroop.effect, ms(r.stroop.effect))} a word` : signed(r.stroop.effect, ms(r.stroop.effect));
+    };
+    const stamp = (at: number): string => { const d = new Date(at); return `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}, ${two(d.getHours())}:${two(d.getMinutes())}`; };
+
+    function store(): boolean {
+      try {
+        if (rounds.length) localStorage.setItem(KEY, JSON.stringify(rounds)); else localStorage.removeItem(KEY);
+        return true;
+      } catch { return false; }
+    }
+    /** A finished round goes on top of the saved ones. */
+    function keep(stroop: StroopSummary, words: number) {
+      const at = Date.now();
+      rounds = [{ id: `${at.toString(36)}-${Math.floor(random() * 1e6).toString(36)}`, at, when: '' as const, version, count: words, stroop }, ...rounds].slice(0, MOST_ROUNDS);
+      changed();
+    }
+    function changed() {
+      const saved = store();
+      $('[data-saved-title]').textContent = saved ? 'Saved on this device' : 'Until you close this page';
+      sheet();
+    }
+    function item(r: Round): HTMLElement {
+      const li = document.createElement('li');
+      const text = document.createElement('p');
+      const when = stamp(r.at);
+      text.append(Object.assign(document.createElement('span'), { textContent: when }), Object.assign(document.createElement('b'), { textContent: `${VERSION_NAMES[r.version]} ${effectText(r)}` }));
+      const select = Object.assign(document.createElement('select'), { ariaLabel: `When you played the round of ${when}` });
+      select.dataset.tag = r.id;
+      for (const [value, name] of [['', 'No tag'], ...Object.entries(WHEN_NAMES)]) select.add(new Option(name, value, false, r.when === value));
+      const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'st-text', textContent: 'Delete', ariaLabel: `Delete the round of ${when}` });
+      remove.dataset.remove = r.id;
+      li.append(text, select, remove);
+      return li;
+    }
+    let armed = false;
+    let cardFile: File | undefined;
+    let drawing = 0;
+    function sheet() {
+      const [latest] = rounds;
+      const panel = $('[data-sheet]');
+      if (panel.hidden !== !latest) {
+        panel.hidden = !latest;
+        // The stage just changed its width, and the dots are drawn to it.
+        if (phase === 'over') result?.draw();
+      }
+      $('[data-more]').hidden = !latest;
+      cardFile = undefined;
+      const turn = ++drawing;
+      if (!latest) return;
+      $('[data-now]').textContent = effectText(latest);
+      press('[data-when]', (el) => el.dataset.when === latest.when);
+      $('[data-rounds]').replaceChildren(...rounds.map(item));
+      armed = false;
+      $('[data-action="clear"]').textContent = 'Delete all';
+
+      const which = comparedVersion(rounds, version);
+      const both = compare(rounds, which);
+      $('[data-step]').textContent = both ? '' : nextStep(rounds, version);
+      $('[data-compare]').hidden = !both;
+      if (both) {
+        $('[data-compare-lead]').textContent = compareText(both);
+        $('[data-compare-rows]').innerHTML = both.rows.map((row) => `<h3>${row.label}</h3>${renderBars([
+          { label: WHEN_NAMES.woke, value: row.woke, text: row.wokeText, color: '#5f5fa8' },
+          { label: WHEN_NAMES.awake, value: row.awake, text: row.awakeText, color: '#c97a10' },
+        ])}`).join('');
+        const n = both.rounds;
+        $('[data-compare-rounds]').textContent = `${VERSION_NAMES[which]}: ${n.woke} just woken and ${n.awake} wide awake ${n.woke + n.awake > 2 ? 'rounds, averaged' : 'round'}.`;
+      }
+      canvas.setAttribute('aria-label', cardLabel(latest, both));
+      void drawCard(canvas, latest, both).then(() => canvas.toBlob((blob) => {
+        if (!blob || turn !== drawing) return;
+        cardFile = new File([blob], 'stroop-test-card.png', { type: 'image/png' });
+        $('[data-action="share"]').hidden = !navigator.canShare?.({ files: [cardFile] });
+      }, 'image/png'));
+    }
+    function download(blob: Blob, name: string) {
+      const url = URL.createObjectURL(blob);
+      const link = Object.assign(document.createElement('a'), { href: url, download: name });
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      say(`${name} is ready.`);
+    }
+
+    /* ---- What the visitor does ---- */
+
+    // While a round runs, the press itself is the answer: waiting for the finger to lift would add
+    // its time. The click that follows is dropped. Keyboards and assistive technology only send clicks.
+    let pressed = false;
+    $('[data-answers]').addEventListener('pointerdown', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-answer]');
+      pressed = false;
+      if (!button || event.button || phase === 'ready') return;
+      pressed = true;
+      answer(Number(button.dataset.answer), event.timeStamp);
+    });
+
+    tool.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button');
+      if (!button) return;
+      const { answer: choice, version: v, count: n, when, remove, action } = button.dataset;
+      if (choice !== undefined) {
+        const dropped = pressed && event.detail !== 0;
+        pressed = false;
+        if (!dropped) answer(Number(choice), event.timeStamp);
+      } else if (v) setVersion(v as Version);
+      else if (n) { count = Number(n); ready(); }
+      else if (when) {
+        rounds[0].when = rounds[0].when === when ? '' : when as When;
+        changed();
+      } else if (remove) {
+        const at = rounds.findIndex((r) => r.id === remove);
+        if (at < 0) return;
+        rounds.splice(at, 1);
+        changed();
+        if (rounds.length) all('[data-remove]')[Math.min(at, rounds.length - 1)].focus({ preventScroll: true });
+        else focusStage();
+      } else switch (action) {
+        case 'resume': resume(); break;
+        case 'again': ready(); break;
+        case 'list': listButton(event.timeStamp); break;
+        case 'csv': if (result) download(new Blob([toCsv(result.trials, tapped())], { type: 'text/csv;charset=utf-8' }), 'stroop-answers.csv'); break;
+        case 'png': if (cardFile) download(cardFile, cardFile.name); break;
+        case 'share': if (cardFile) navigator.share({ files: [cardFile] }).catch(() => { /* Closed without sharing. */ }); break;
+        case 'clear':
+          if (!armed) { armed = true; button.textContent = `Tap again to delete ${rounds.length === 1 ? 'it' : `all ${rounds.length}`}`; break; }
+          rounds = [];
+          changed();
+          focusStage();
+      }
+    });
+    tool.addEventListener('change', (event) => {
+      const select = event.target as HTMLSelectElement;
+      const r = rounds.find((x) => x.id === select.dataset.tag);
+      if (!r) return;
+      r.when = select.value as When;
+      changed();
+      tool.querySelector<HTMLElement>(`[data-tag="${r.id}"]`)?.focus({ preventScroll: true });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if ((event.target as Element).closest?.('input,select,textarea,[contenteditable]')) return;
+      // Only while there is something to answer, and the visitor can see it.
+      const { top, bottom } = stage.getBoundingClientRect();
+      if (bottom < 80 || top > innerHeight - 80) return;
+      const digit = /^\d$/.test(event.key) ? event.key : /^(?:Digit|Numpad)(\d)$/.exec(event.code)?.[1];
+      if (version === 'aloud' || (phase !== 'ready' && phase !== 'asking')) return;
+      const choice = version === 'colors' ? 'rbgy'.indexOf(event.key.toLowerCase()) : Number(digit ?? 0) - 1;
+      if (choice >= 0 && choice < 4) { event.preventDefault(); answer(choice, event.timeStamp); }
+    });
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest<HTMLElement>('[data-stroop-version]');
+      if (!link) return;
+      event.preventDefault();
+      setVersion(link.dataset.stroopVersion as Version);
+      tool.scrollIntoView({ block: 'start' });
+      focusStage();
+    });
+    let width = innerWidth;
+    window.addEventListener('resize', () => {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      if (phase === 'over') result?.draw();
+    });
+
+    try { rounds = readRounds(localStorage.getItem(KEY)); } catch { /* The game works without storage. */ }
+    if (rounds.length) sheet();
+    $<HTMLFieldSetElement>('[data-controls]').disabled = false;
+  }
+</script>

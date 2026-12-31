@@ -71,7 +71,7 @@ For scale on the effects themselves: Dawson and Reid put sustained wakefulness a
 2. **Protect the wake time before you optimise anything else.** How deep the hole goes depends heavily on what stage you were dragged out of and how much sleep debt you carried in. A stable schedule is a cheaper intervention than anything you can buy.
 3. **Stop re-entering sleep after the first alarm.** Every snooze cycle gives you a few minutes of fragmented, low-value sleep and then a fresh awakening to be impaired from. The full accounting is in [what the snooze button costs](/blog/snooze-button-psychology-cost).
 4. **Do something with a response requirement in the first five minutes.** Not a screen you scroll. A task that fails visibly if you get it wrong: a stretch of arithmetic, making the bed properly, a cold rinse. See [the first 30 minutes after waking](/blog/first-30-minutes-brain-after-waking) for what is happening chemically while you do it.
-5. **Measure instead of asking yourself.** Given how badly self-report tracked performance in the Van Dongen data, "I feel fine" is the one input you should weight least. A rough number you actually collect beats a confident feeling.
+5. **Measure instead of asking yourself.** Given how badly self-report tracked performance in the Van Dongen data, "I feel fine" is the one input you should weight least. A rough number you actually collect beats a confident feeling. A quick one to collect is the [Stroop test](/tools/stroop-test): it times your answers in the browser and can set a just-woken round beside a wide-awake one.
 
 ## Where WakeSharp fits, and where it honestly does not
 

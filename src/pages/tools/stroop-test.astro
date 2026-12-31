@@ -1,0 +1,109 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro';
+import StroopCards from '../../components/stroop/StroopCards.astro';
+import StroopTool from '../../components/stroop/StroopTool.astro';
+import { BROWSER_EFFECTS, SCREEN_INKS, SOURCES, STROOP_1935, STROOP_PAGE, VERSIONS } from '../../data/stroop';
+import { renderBars } from '../../lib/tools/stroop';
+
+const { path, name, title, h1, description, lede } = STROOP_PAGE;
+const [red, , green, yellow] = SCREEN_INKS;
+const faq = [
+  {
+    q: 'What does the Stroop test measure?',
+    a: `The ability to hold back something automatic, reading the word, while you do something less practiced, naming the ink. It is also used to look at attention, processing speed, mental flexibility and working memory (<a href="${SOURCES.scarpina}">Scarpina and Tagini, 2017</a>).`,
+  },
+  {
+    q: 'What is a good Stroop score?',
+    a: `There is no pass mark. A smaller effect with fewer errors means the words disturbed you less. One person’s effect also moves between sessions: with 240 matching and 240 clashing words each time, its retest reliability was 0.60 and 0.66 in two groups of students, where 1 would mean everybody kept their place (<a href="${SOURCES.hedge}">Hedge et al., 2018</a>). So compare yourself with your own rounds.`,
+  },
+  {
+    q: 'Are people with ADHD good at the Stroop test?',
+    a: `They are slower on average, but the words do not trip them up more. Across 25 studies of children and adults, people with ADHD took 1.14 times as long as others of their age, on plain colors and clashing words alike, and their Stroop effect was not larger (<a href="${SOURCES.schwartz}">Schwartz and Verhaeghen, 2008</a>). A score here says nothing about whether you have ADHD. That is a question for a clinician.`,
+  },
+  {
+    q: 'Can I take it if I am color blind?',
+    a: 'Play Numbers instead. The color version depends on telling the inks apart, so color blindness distorts the score. In Numbers you say how many digits there are, not which digit it is, and no color matters.',
+  },
+  {
+    q: 'What is the emotional Stroop test?',
+    a: `The same task with other words. You still name the ink, but the words are neutral, such as “pencil”, or threatening, such as “attack”, to see whether the feeling in a word slows the answer (<a href="${SOURCES.cisler}">Cisler et al., 2011</a>).`,
+  },
+];
+---
+<ToolPage
+  path={path}
+  crumbs={[[name, path]]}
+  title={title}
+  h1={h1}
+  description={description}
+  lede={lede}
+  image={`${path}.png`}
+  imageAlt="The words RED, GREEN, BLUE and YELLOW, each drawn in the color of another"
+  product={{
+    heading: 'A Stroop round can end your alarm',
+    lines: [
+      'Color Clash is a mission in WakeSharp, the alarm clock for heavy sleepers. You tap the ink color, not the word, before the alarm counts as done.',
+      'Snooze it and it rings again within a minute, until the mission is done.',
+    ],
+    screen: 'missions',
+    screenAlt: 'WakeSharp’s mission picker with Math Problems selected, and Color Clash, Memory Match, Type It Out and Sequence Recall to choose from',
+    feature: { href: '/features/puzzle-alarm-clock', label: 'How puzzle missions work' },
+  }}
+  faq={faq}
+  relatedTitle="More for your mornings"
+  related={[
+    { href: '/tools/sleep-calculator', name: 'Sleep calculator', text: 'Work back from the time you have to be up.' },
+    { href: '/tools/caffeine-calculator', name: 'Caffeine calculator', text: 'How much of your last coffee is left at bedtime.' },
+    { href: '/blog/working-memory-morning-brain', name: 'Working memory in the morning', text: 'Why you forget what you came into the room for.' },
+  ]}
+  closing="Give your alarm a round to finish"
+>
+  <StroopTool slot="tool">
+    <Fragment slot="place">Two browser studies measured <a href={SOURCES.barnhoorn}>{BROWSER_EFFECTS[0]} and {BROWSER_EFFECTS[1]} ms on average</a>.</Fragment>
+    <Fragment slot="practice">Practice alone makes people faster: in <a href={SOURCES.stroop}>Stroop’s third experiment</a> it cut the time to name the inks by a third. Play a round or two before you compare.</Fragment>
+  </StroopTool>
+
+  <h2>What is the Stroop test?</h2>
+  <p>The Stroop test shows color words printed in ink of another color and asks you to name the ink, not the word. Reading is so practiced that the word gets there first, and the extra time you need to hold it back is the Stroop effect.</p>
+  <ul class="st-samples ss-lines">
+    <li><b style={`color:${red.hex}`}>RED</b>Matching: “red”<small>Word and ink agree</small></li>
+    <li><b style={`color:${green.hex}`}>YELLOW</b>Clashing: “green”<small>The word gets in the way</small></li>
+    <li><b><i style={`background:${yellow.hex}`}></i></b>Plain: “yellow”<small>Nothing to read</small></li>
+  </ul>
+
+  <h2 id="stroop-instructions">Stroop test instructions and printable cards</h2>
+  <p>To test somebody else on paper, print the cards below and take a stopwatch. On a screen, open <a href="#stroop-tool" data-stroop-version="aloud">Out loud</a>, which times a matching and a clashing list.</p>
+  <ol class="st-steps">
+    <li>Sit in good light and check that the other person can tell red, blue, green, brown and purple apart.</li>
+    <li>Hand over card 1 face down. On “go” they turn it over and read the 100 words out loud, row by row, as fast as they can. They correct any mistake they notice.</li>
+    <li>Follow along on the answer key. Mark the item they reach at 45 seconds and every mistake they leave, and note the time at the last word. If that comes before 45 seconds, they start again at the top until 45.</li>
+    <li>Do the same with card 2. Now they name the color of each square.</li>
+    <li>Do the same with card 3. They name the ink of each word and ignore what it says.</li>
+    <li>With several people, give half of them card 3 before card 2, so that practice does not favor one card. Stroop did this too.</li>
+  </ol>
+  <StroopCards />
+
+  <h2>How the Stroop test is scored</h2>
+  <p><b>The effect.</b> Clashing time minus matching time. At 800 ms for matching words and 950 for clashing ones, the effect is 150 ms.</p>
+  <p><b>Golden’s score.</b> The most used method for the cards. Count the items named in 45 seconds on the word card (W), the color card (C) and the clashing card (CW), then work out CW − (W × C) ÷ (W + C). With 120 words, 60 colors and 45 clashing words that is 45 − 40 = 5. The lower the score, the more the words got in the way.</p>
+  <p><b>Stroop’s correction for errors.</b> Add twice the average time per word for each error left uncorrected. A card of 100 words read in 110 seconds with 3 errors becomes 110 + 3 × 2.2 = 116.6 seconds.</p>
+  <p>Errors count as much as speed. Somebody who simply reads the words can finish the clashing card fast and be wrong all the way.</p>
+  <table class="st-table">
+    <thead><tr><th scope="col">Version</th><th scope="col">What it shows</th><th scope="col">Score</th></tr></thead>
+    <tbody>{VERSIONS.map((v) => <tr><th scope="row">{v.name}</th><td data-label="Shows">{v.shows}</td><td data-label="Score">{v.score}</td></tr>)}</tbody>
+  </table>
+  <p>There are computer versions as well, one of them with 40 items of each kind in red, blue, green and yellow. The formulas and versions are from <a href={SOURCES.scarpina}>Scarpina and Tagini’s review</a>.</p>
+
+  <h2 id="stroop-1935">The 1935 experiment</h2>
+  <p>J. Ridley Stroop timed 100 students as they named the colors of 100 squares, and again as they named the ink of 100 clashing words. The words took 74 percent longer.</p>
+  <figure class="st-1935">
+    <figcaption>Average time to name 100 colors</figcaption>
+    <Fragment set:html={renderBars(STROOP_1935.map((bar) => ({ label: bar.label, value: bar.seconds, text: `${bar.seconds} s`, color: '#5f5fa8' })))} />
+  </figure>
+  <p>The other way round, almost nothing happened. When 70 students read the words and ignored the ink, clashing colors cost them 2.3 seconds per 100 words, too little to be a reliable difference.</p>
+  <p>He used red, blue, green, brown and purple, as the printed cards here do. Black was out because the plain word card was black, and yellow because yellow words were hard to print as strongly as the others. <a href={SOURCES.stroop}>Read the 1935 paper</a>.</p>
+
+  <h2>Right after waking</h2>
+  <p>Six people who lived in a sleep lab took the test on waking and every two hours after. They were slower on every kind of word at first and got quicker over the first two hours. Quick sums suffered on waking too. Their Stroop effect did not change with the hours they had been awake. It followed the body clock and was largest at about 9 AM for somebody who normally wakes at 7 (<a href={SOURCES.burke}>Burke et al., 2015</a>).</p>
+  <p>So when you compare a just-woken round with a wide-awake one, look at your speed, not at your effect, and check that a faster round did not come with more errors. More on that first hour: <a href="/blog/sleep-inertia-why-you-wake-up-groggy">why you wake up groggy</a> and <a href="/blog/morning-reaction-time-cognition">reaction time in the morning</a>.</p>
+</ToolPage>

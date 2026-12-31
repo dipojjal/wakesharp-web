@@ -3,6 +3,7 @@ import { getPublishedPosts } from '../lib/blog';
 import { featurePath, getFeaturePages } from '../lib/features';
 import { TOOL_SLUGS, toolCopy } from '../i18n/tools';
 import { GROUP_PAGES, HUB, SHIFT_PAGES } from '../data/shift-pages';
+import { STROOP_PAGE } from '../data/stroop';
 import { TOOL_PATH } from '../lib/tools/shift-schedule';
 
 /**
@@ -35,6 +36,7 @@ export async function GET(): Promise<Response> {
     '## Tools',
     '',
     ...TOOL_SLUGS.map((slug, i) => line(tools.pages[i].title, `/tools/${slug}`, tools.pages[i].description)),
+    line(STROOP_PAGE.name, STROOP_PAGE.path, STROOP_PAGE.description),
     '',
     '## Shift schedules',
     '',

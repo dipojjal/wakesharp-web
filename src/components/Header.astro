@@ -12,6 +12,8 @@ const { pageId, locale, switchTo, fallbackPath, blogHref, ctaLabel } = Astro.pro
 const t = getCatalog(locale.code).shell;
 const tools = toolCopy(locale.code);
 const href = (p: string) => localePath(locale,p);
+// Tools outside the 12-language registry (src/i18n/tools.ts). They exist in English only.
+const englishTools = locale.code === 'en' ? [['/tools/shift-schedule','Shift Schedule Maker'],['/tools/stroop-test','Stroop Test']] : [];
 const links = [[t.nav.features,href('/features')],[t.nav.pricing,href('/#pricing')],[t.nav.blog,blogHref],[t.nav.contact,href('/contact')]];
 ---
 <header class="site-header">
@@ -19,11 +21,11 @@ const links = [[t.nav.features,href('/features')],[t.nav.pricing,href('/#pricing
   <a href={href('/')} class="brand"><Image src={icon} alt="" width={28} height={28} densities={[1,2,3]} format="webp" loading="eager"/><span aria-hidden="true">WakeSharp</span><span class="sr-only">{t.brandHome}</span></a>
   <nav class="desktop-nav" aria-label={t.nav.aria}>
     {links.slice(0,2).map(([label,url]) => <a href={url}>{label}</a>)}
-    <details class="tools-menu"><summary>{tools.tools}</summary><div class="tools-dropdown"><a href={href('/tools')}>{tools.all}</a>{TOOL_SLUGS.map((slug,i) => <a href={href('/tools/'+slug)}>{tools.pages[i].title}</a>)}{locale.code === 'en' && <a href="/tools/shift-schedule">Shift Schedule Maker</a>}</div></details>
+    <details class="tools-menu"><summary>{tools.tools}</summary><div class="tools-dropdown"><a href={href('/tools')}>{tools.all}</a>{TOOL_SLUGS.map((slug,i) => <a href={href('/tools/'+slug)}>{tools.pages[i].title}</a>)}{englishTools.map(([path,name]) => <a href={path}>{name}</a>)}</div></details>
     {links.slice(2).map(([label,url]) => <a href={url}>{label}</a>)}
   </nav>
   <div class="header-actions"><LanguageMenu locale={locale} switchTo={switchTo} fallbackPath={fallbackPath}/><DownloadButton pageId={pageId} placement="header" label={ctaLabel ?? t.nav.cta} compact localeCode={locale.code}/></div>
-  <details class="mobile-nav"><summary aria-label={tools.menu}>☰</summary><nav aria-label={t.nav.aria}>{links.map(([label,url])=><a href={url}>{label}</a>)}<a href={href('/#faq')}>{t.nav.faq}</a><a href={href('/tools')}><strong>{tools.tools}</strong></a>{TOOL_SLUGS.map((slug,i)=><a href={href('/tools/'+slug)}>{tools.pages[i].title}</a>)}{locale.code === 'en' && <a href="/tools/shift-schedule">Shift Schedule Maker</a>}</nav></details>
+  <details class="mobile-nav"><summary aria-label={tools.menu}>☰</summary><nav aria-label={t.nav.aria}>{links.map(([label,url])=><a href={url}>{label}</a>)}<a href={href('/#faq')}>{t.nav.faq}</a><a href={href('/tools')}><strong>{tools.tools}</strong></a>{TOOL_SLUGS.map((slug,i)=><a href={href('/tools/'+slug)}>{tools.pages[i].title}</a>)}{englishTools.map(([path,name]) => <a href={path}>{name}</a>)}</nav></details>
  </div>
 </header>
 <style>

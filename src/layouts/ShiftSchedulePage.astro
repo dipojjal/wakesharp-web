@@ -1,23 +1,13 @@
 ---
 /**
- * Every page under /tools/shift-schedule: heading, the maker, the app, then the
- * page's own text. English only, so no other language is advertised.
+ * Every page under /tools/shift-schedule: the shared tool shell with the maker
+ * in it. English only, so no other language is advertised.
  */
-import BaseLayout from './BaseLayout.astro';
+import ToolPage from './ToolPage.astro';
 import ShiftScheduleTool from '../components/shift/ShiftScheduleTool.astro';
-import ToolProductBlock from '../components/ToolProductBlock.astro';
-import ReleaseNotice from '../components/ReleaseNotice.astro';
-import StoreButtons from '../components/StoreButtons.astro';
-import { SITE } from '../config/site';
 import { SCHEDULE_YEAR } from '../data/shift-patterns';
 import { SHIFT_PAGES } from '../data/shift-pages';
-import { defaultLocale } from '../i18n/config';
-import { alternatesFor } from '../i18n/routes';
-import { toolCopy } from '../i18n/tools';
-import { pageIdFor } from '../lib/download';
-import { pageTitle } from '../lib/seo';
 import { TOOL_PATH, type Setup } from '../lib/tools/shift-schedule';
-import '../styles/tools.css';
 import '../styles/shift-schedule.css';
 
 interface Props {
@@ -33,64 +23,39 @@ interface Props {
   faq?: { q: string; a: string }[];
   related: string[];
 }
-const { page, title, h1, description, lede, setup, app, faq = [], related } = Astro.props;
+const { page, title, h1, description, lede, setup, app, faq, related } = Astro.props;
 const hub = page === 'hub';
 const path = hub ? TOOL_PATH : `${TOOL_PATH}/${page}`;
-const t = toolCopy('en');
-const crumbs = [['WakeSharp', '/'], [t.tools, '/tools'], ['Shift Schedule Maker', TOOL_PATH], ...(hub ? [] : [[h1, path]])];
-const graph = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'WebPage', '@id': SITE.url + path, url: SITE.url + path, name: title, description, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url } },
-    { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + (href === '/' ? '' : href) })) },
-  ],
-};
-const reading = [
-  ['/tools/sleep-calculator', 'Sleep calculator', 'Work back from the time you have to be up.'],
-  ['/blog/how-long-should-a-nap-be', 'How long should a nap be?', 'Includes napping before a night shift.'],
-  ['/blog/back-to-school-sleep-schedule-reset', 'How to reset a sleep schedule', 'Moving your bedtime a little at a time.'],
-];
 ---
-<BaseLayout
-  title={pageTitle(title, ' | WakeSharp')}
-  description={description}
+<ToolPage
   path={path}
-  locale={defaultLocale()}
-  alternates={alternatesFor(path, [defaultLocale()])}
-  fallbackPath="/tools"
-  familyPage={!hub}
+  crumbs={[['Shift Schedule Maker', TOOL_PATH], ...(hub ? [] : [[h1, path] as [string, string]])]}
+  title={title}
+  h1={h1}
+  description={description}
+  lede={lede}
   image={`${TOOL_PATH}/${hub ? 'maker' : page}.png`}
   imageAlt={`${h1}: the shifts of ${SCHEDULE_YEAR} drawn as colored squares, a column for each week`}
+  familyPage={!hub}
+  product={{
+    heading: 'Now set the alarms for it',
+    lines: ['Shift work rarely fits a Monday-to-Friday alarm. In WakeSharp you build a shift alarm: each working phase gets its own wake-up time, days off stay silent, and you can skip a single date when you swap.', app],
+    screen: 'rotation',
+    screenAlt: 'WakeSharp’s shift alarm screen: ready-made patterns such as 4 on / 4 off, a start date, and an alarm time for each phase',
+    feature: { href: '/features/shift-work-alarm-clock', label: 'How shift alarms work' },
+  }}
+  faq={faq}
+  relatedTitle={hub ? 'Sleep around your shifts' : 'More schedules and sleep tools'}
+  related={[
+    ...related.map((slug) => ({ href: `${TOOL_PATH}/${slug}`, name: SHIFT_PAGES[slug].h1 })),
+    { href: '/tools/sleep-calculator', name: 'Sleep calculator', text: 'Work back from the time you have to be up.' },
+    { href: '/blog/how-long-should-a-nap-be', name: 'How long should a nap be?', text: 'Includes napping before a night shift.' },
+    { href: '/blog/back-to-school-sleep-schedule-reset', name: 'How to reset a sleep schedule', text: 'Moving your bedtime a little at a time.' },
+    ...(hub ? [] : [{ href: TOOL_PATH, name: `All ${Object.keys(SHIFT_PAGES).length} shift patterns`, text: 'Compare hours and weekends off.' }]),
+  ]}
+  closing="Wake up on time for every shift"
 >
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
-  <div class="tool-page ss-page" data-tone="morning">
-    <div class="tool-wrap">
-      <nav class="tool-breadcrumb" aria-label="Breadcrumb">{crumbs.map(([name, href], i) => i < crumbs.length - 1 ? <><a href={href}>{name}</a><span aria-hidden="true"> / </span></> : <span aria-current="page">{name}</span>)}</nav>
-      <h1>{h1}</h1>
-      <p class="tool-intro">{lede}</p>
-      <ShiftScheduleTool setup={setup} page={page} />
-      <slot name="tables" />
-      <ToolProductBlock
-        path={path}
-        heading="Now set the alarms for it"
-        lines={['Shift work rarely fits a Monday-to-Friday alarm. In WakeSharp you build a shift alarm: each working phase gets its own wake-up time, days off stay silent, and you can skip a single date when you swap.', app]}
-        screen="rotation"
-        screenAlt="WakeSharp’s shift alarm screen: ready-made patterns such as 4 on / 4 off, a start date, and an alarm time for each phase"
-        feature={{ href: '/features/shift-work-alarm-clock', label: 'How shift alarms work' }}
-      />
-      <ReleaseNotice localeCode="en" />
-      <div class="ss-body">
-        <slot />
-        {faq.length > 0 && <><h2>Questions</h2>{faq.map(({ q, a }) => <details><summary>{q}</summary><p set:html={a} /></details>)}</>}
-      </div>
-      <h2 class="tool-related-title">{hub ? 'Sleep around your shifts' : 'More schedules and sleep tools'}</h2>
-      <div class="tool-grid">
-        {related.map((slug) => <a class="tool-card" href={`${TOOL_PATH}/${slug}`}><b>{SHIFT_PAGES[slug].h1}</b></a>)}
-        {reading.map(([href, name, text]) => <a class="tool-card" href={href}><b>{name}</b><br />{text}</a>)}
-        {!hub && <a class="tool-card" href={TOOL_PATH}><b>All {Object.keys(SHIFT_PAGES).length} shift patterns</b><br />Compare hours and weekends off.</a>}
-        <a class="tool-card" href="/tools"><b>{t.all}</b></a>
-      </div>
-      <div class="tool-bottom"><h2>Wake up on time for every shift</h2><StoreButtons pageId={pageIdFor(path)} placement="tools-bottom" align="center" localeCode="en" /><a href="/#pricing">{t.freeNote}</a></div>
-    </div>
-  </div>
-</BaseLayout>
+  <ShiftScheduleTool slot="tool" setup={setup} page={page} />
+  <slot name="tables" slot="tables" />
+  <slot />
+</ToolPage>
