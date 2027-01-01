@@ -1,0 +1,30 @@
+---
+/** Where the sun is at four Fajr angles, drawn at the true angles, each with the end of suhoor it gives in one city. */
+import { METHODS, RAMADAN, type MethodId } from '../../data/suhoor-cities';
+import { calculated, clockAt, cityBySlug, longDate } from '../../lib/tools/suhoor';
+
+const city = cityBySlug('chicago')!;
+const X = 24, Y = 36, LENGTH = 200;
+const rays = (['france', 'isna', 'mwl', 'singapore'] as MethodId[]).map((id, i) => {
+  const { fajr } = METHODS[id];
+  const a = (fajr * Math.PI) / 180;
+  return { fajr, x: X + LENGTH * Math.cos(a), y: Y + LENGTH * Math.sin(a), label: 62 + i * 23, time: clockAt(city, calculated(city, id, RAMADAN.first).suhoor) };
+});
+const caption = `When suhoor ends in ${city.name} on ${longDate(RAMADAN.first, true)} with the sun ${rays.map((r) => `${r.fajr}°`).join(', ').replace(/, (?=[^,]+$)/, ' or ')} below the horizon`;
+---
+<figure>
+  <svg class="su-angles" viewBox="0 0 360 150" role="img" aria-label={`${caption}: ${rays.map((r) => `${r.fajr}° ${r.time}`).join(', ')}`}>
+    <rect width="360" height="150" rx="14" fill="#121229" />
+    <line x1="14" y1={Y} x2="346" y2={Y} stroke="#f58c6b" stroke-width="2" />
+    <text x="346" y={Y - 9} text-anchor="end" fill="#f5f2fa" font-size="12.5">Horizon</text>
+    {rays.map((r) => <>
+      <line x1={X} y1={Y} x2={r.x} y2={r.y} stroke="#adadcc" stroke-width="1" />
+      <path d={`M${r.x + 5} ${r.y}L${X + LENGTH + 22} ${r.label - 4.5}`} stroke="#5b5b86" stroke-width="1" />
+      <circle cx={r.x} cy={r.y} r="4" fill="#fabf59" />
+      <text x={X + LENGTH + 27} y={r.label} fill="#f5f2fa" font-size="13"><tspan fill="#fabf59" font-weight="800">{r.fajr}°</tspan>  {r.time}</text>
+    </>)}
+    <circle cx={X} cy={Y} r="4" fill="#f5f2fa" />
+    <text x="14" y={Y - 9} fill="#f5f2fa" font-size="12.5">You</text>
+  </svg>
+  <figcaption class="su-note">{caption}.</figcaption>
+</figure>

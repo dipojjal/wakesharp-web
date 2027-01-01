@@ -1,0 +1,37 @@
+---
+import SuhoorPage from '../../../layouts/SuhoorPage.astro';
+import CityTable from '../../../components/suhoor/CityTable.astro';
+import SunAngles from '../../../components/suhoor/SunAngles.astro';
+import { SUHOOR_CITIES, SUHOOR_PAGE } from '../../../data/suhoor-cities';
+import { SOURCES } from '../../../data/suhoor-city-pages';
+import { CITY_PLACES, todayIn } from '../../../lib/tools/suhoor';
+
+const now = Date.now();
+const faq = [
+  { q: 'What is the last time to eat sehri?', a: 'The minute shown as the end of suhoor for your city. It moves a little almost every day, so check it the evening before.' },
+  { q: 'Is Fajr when sehri ends?', a: 'Yes. Stop when the time for Fajr begins. The prayer in the mosque is usually later than that, so do not go by the iqamah.' },
+  { q: 'What does iftar mean?', a: 'It is the meal that opens the fast at Maghrib, just after sunset.' },
+  { q: 'Can I use this for fasts outside Ramadan?', a: 'Yes. Tap <b>Next 30 days</b> above the timetable for make-up fasts, Mondays and Thursdays or any other day. Printing, the calendar file and the message then carry those dates.' },
+];
+---
+<SuhoorPage title={SUHOOR_PAGE.title} h1={SUHOOR_PAGE.h1} description={SUHOOR_PAGE.description} lede={SUHOOR_PAGE.lede} today={todayIn(CITY_PLACES[0], now)} faq={faq}>
+  <div class="su-wide" slot="tables">
+    <h2>Sehri time in {SUHOOR_CITIES.length} cities</h2>
+    <p>Each city uses its country’s own method where there is one and 18° elsewhere. Open one for its dates, other methods and nearby towns.</p>
+    <CityTable now={now} />
+  </div>
+  <h2>When does sehri end?</h2>
+  <p>Sehri, or suhoor, ends when Fajr begins. That is true dawn, the first light along the horizon, and it comes well before sunrise. The Quran makes it the limit for eating and drinking in <a href={SOURCES.quran}>2:187</a>.</p>
+  <p>Many timetables also print imsak, about 10 minutes before Fajr. It is a margin to finish in, not another dawn. For Toronto on 8 February, <a href={SOURCES.islamicfinder}>IslamicFinder</a> lists imsak at 5:55 am and Fajr at 6:05 am.</p>
+  <p>If you have diabetes, are pregnant or take medicine, ask your doctor before you fast.</p>
+  <h2>Why your mosque’s time is different</h2>
+  <p>Fajr is set by how far the sun is below the horizon, and authorities use different numbers. The further below, the earlier suhoor ends. The Islamic Society of North America uses 15°, the Muslim World League 18° and Singapore 20°.</p>
+  <SunAngles />
+  <p>Some mosques go by dawn as people observe it. East London Mosque’s <a href={SOURCES.eastLondonTimes}>printed timetable</a> ends suhoor at 5:47 am on 8 February, where 18° gives 5:34 am. Open <b>Method and your mosque</b> in the tool, type four times from your own sheet, and the whole month follows it.</p>
+  <h2>Why Fiqa Jafria opens the fast later</h2>
+  <p>Most Shia scholars hold that Maghrib begins once the redness in the eastern sky has passed overhead, not at sunset. It is <a href={SOURCES.praytimes}>often calculated</a> as the sun 4° below the horizon.</p>
+  <p>Common Fiqa Jafria timetables use 10 minutes instead: suhoor ends 10 minutes before Fajr and iftar starts 10 minutes after sunset. The tool’s third choice does the same. For the 4° version, pick Leva Institute, Qom as the method.</p>
+  <h2>When Ramadan 2027 starts</h2>
+  <p>The first fast is Monday 8 February in the 2027 tables of <a href={SOURCES.diyanet}>Diyanet</a> in Turkey, <a href={SOURCES.jakim}>JAKIM</a> in Malaysia and <a href={SOURCES.eastLondonTimes}>East London Mosque</a>. Diyanet and East London Mosque have 29 fasts and Eid on 9 March. JAKIM has 30 and Eid on 10 March.</p>
+  <p>Countries that wait for the moon to be seen may start a day later. Choose 9 February as the first fast and every date moves with it.</p>
+</SuhoorPage>

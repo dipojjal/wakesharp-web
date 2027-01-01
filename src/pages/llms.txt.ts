@@ -4,6 +4,7 @@ import { featurePath, getFeaturePages } from '../lib/features';
 import { TOOL_SLUGS, toolCopy } from '../i18n/tools';
 import { GROUP_PAGES, HUB, SHIFT_PAGES } from '../data/shift-pages';
 import { STROOP_PAGE } from '../data/stroop';
+import { RAMADAN, SUHOOR_CITIES, SUHOOR_PAGE, SUHOOR_PATH } from '../data/suhoor-cities';
 import { TOOL_PATH } from '../lib/tools/shift-schedule';
 
 /**
@@ -42,6 +43,11 @@ export async function GET(): Promise<Response> {
     '',
     line(HUB.h1, TOOL_PATH, HUB.description),
     ...Object.entries({ ...GROUP_PAGES, ...SHIFT_PAGES }).map(([slug, page]) => line(page.h1, `${TOOL_PATH}/${slug}`, page.description)),
+    '',
+    '## Suhoor times',
+    '',
+    line(SUHOOR_PAGE.h1, SUHOOR_PATH, SUHOOR_PAGE.description),
+    ...SUHOOR_CITIES.map(({ slug, name }) => line(`Suhoor time in ${name}`, `${SUHOOR_PATH}/${slug}`, `When suhoor ends and iftar starts in ${name} today, and the Ramadan ${RAMADAN.year} timetable.`)),
     '',
     '## Features',
     '',

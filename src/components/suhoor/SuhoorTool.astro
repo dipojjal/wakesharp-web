@@ -1,0 +1,469 @@
+---
+/**
+ * The suhoor tool: the end of suhoor, the wake-up time and 30 days of both. The
+ * build prints the first state with the same functions the browser redraws it
+ * with (src/lib/tools/suhoor.ts), so a page without script still has every time.
+ * It is dated and never says "today"; the script does, for the date in the city.
+ *
+ * Elements anywhere on the page belong to it: data-su-dates and data-su-methods
+ * are redrawn with it, data-su-nearby when the date has moved on, and buttons
+ * load a place (data-load-place), a method (data-load-method) or the printed
+ * times of a mosque (data-load-sheet).
+ */
+import { METHODS, RAMADAN, SUHOOR_PATH, type MethodId } from '../../data/suhoor-cities';
+import { ADVICE, BAND, basis, heroText, linkPath, methodLabel, MINUTES, placeLabel, renderBand, renderTable, shortDate, viewOf, viewTitle, type Margin, type Setup } from '../../lib/tools/suhoor';
+
+interface Props {
+  setup: Setup;
+  /** The build's date in the city. */
+  today: number;
+  /** The hub opens on the visitor's own city where it can tell; a city page on its city. */
+  hub?: boolean;
+}
+const { setup, today, hub = false } = Astro.props;
+const hero = heroText(setup, today);
+const view = viewOf(setup, today);
+const CHOICES: [Margin, string, string, string][] = [
+  ['none', '', 'At Fajr', 'atFajr'],
+  ['imsak', 'imsakLabel', hero.imsakLabel, 'atImsak'],
+  ['jafria', '', 'Fiqa Jafria', 'atJafria'],
+];
+const FIELDS = ['Suhoor ends', 'Iftar', 'Suhoor ends', 'Iftar'];
+---
+<section class="tool-panel su-tool" data-tool="sehri-time" data-page={hub ? '' : setup.place.key} data-start={setup.place.key} data-today={today} aria-label="Suhoor times">
+  <noscript><p class="tool-notice">These times are ready to read and print. Another city or wake-up time needs JavaScript.</p></noscript>
+  <form data-su-form>
+    <fieldset disabled data-controls>
+      <legend class="sr-only">Your city, your margin and your morning</legend>
+      <div class="su-city">
+        <label for="su-city">City</label>
+        <div class="su-combo">
+          <input id="su-city" type="text" role="combobox" aria-expanded="false" aria-controls="su-list" aria-autocomplete="list" aria-describedby="su-city-note" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="60" value={placeLabel(setup.place)} data-city />
+          <ul id="su-list" role="listbox" aria-label="Places" data-list hidden></ul>
+        </div>
+        <p id="su-city-note" class:list={['su-note', hub && 'su-note-hub']} data-city-note></p>
+      </div>
+
+      <div class="su-night">
+        <div class="su-end">
+          <h2 data-f="title" tabindex="-1">{hero.title}</h2>
+          <p class="su-big" data-f="time">{hero.time}</p>
+          <p class="su-when" data-f="when">{hero.when}</p>
+          <p class="su-status" data-f="status">{hero.status}</p>
+          <p class="su-high" data-f="high">{hero.high}</p>
+        </div>
+        <dl class="su-facts">
+          <div><dt>Iftar</dt><dd data-f="iftar">{hero.iftar}</dd></div>
+          <div><dt>Length of the fast</dt><dd data-f="length">{hero.length}</dd></div>
+          <div class="su-next"><dt data-f="nextDate">{hero.nextDate}</dt><dd>Suhoor ends <b data-f="nextSuhoor">{hero.nextSuhoor}</b>, iftar <b data-f="nextIftar">{hero.nextIftar}</b></dd></div>
+        </dl>
+        <div class="su-wake">
+          <h3>Wake up at</h3>
+          <p class="su-big" data-f="wake">{hero.wake}</p>
+          <p class="su-when" data-f="wakeFor">{hero.wakeFor}</p>
+          <label for="su-minutes"><span>Minutes you need to cook and eat</span><output for="su-minutes" data-f="minutes">{hero.minutes}</output></label>
+          <input id="su-minutes" name="minutes" type="range" min={MINUTES.min} max={MINUTES.max} step={MINUTES.step} value={setup.minutes} autocomplete="off" />
+        </div>
+        <fieldset class="su-choices">
+          <legend>When you stop eating</legend>
+          {CHOICES.map(([margin, field, label, time]) => <label><input type="radio" name="margin" value={margin} checked={margin === setup.margin} autocomplete="off" /><span><span data-f={field || undefined}>{label}</span><b data-f={time}>{hero[time as 'atFajr']}</b></span></label>)}
+        </fieldset>
+      </div>
+
+      <details class="su-more" data-more>
+        <summary>Method and your mosque</summary>
+        <label for="su-method">Calculation method
+          <select id="su-method" name="method" autocomplete="off">{(Object.keys(METHODS) as MethodId[]).map((id) => <option value={id} selected={id === setup.method}>{methodLabel(id)}</option>)}</select>
+        </label>
+        <fieldset class="su-match">
+          <legend>Match your mosque’s sheet</legend>
+          <p id="su-match-note">Type the end of suhoor (its Fajr, not the prayer in the mosque) and iftar for these two days. All 30 days of Ramadan then follow the sheet.</p>
+          <div class="su-times">
+            {FIELDS.map((label, i) => <div>
+              <label for={`su-sheet-${i}`}>{label}, <span data-sheet-date={i < 2 ? 0 : 28}>{shortDate(setup.sheetFirst + (i < 2 ? 0 : 28))}</span><input id={`su-sheet-${i}`} name={`sheet-${i}`} type="time" autocomplete="off" aria-describedby={`su-sheet-error-${i}`} /></label>
+              <p id={`su-sheet-error-${i}`} class="tool-error" data-sheet-error role="alert"></p>
+            </div>)}
+          </div>
+          <p class="su-note" data-sheet-note></p>
+          <button type="button" data-clear-sheet hidden>Clear these times</button>
+        </fieldset>
+      </details>
+    </fieldset>
+  </form>
+
+  <div class="su-sheet">
+    <div class="su-head">
+      <h2 data-title tabindex="-1">{viewTitle(setup, view)}</h2>
+      <div class="su-picks" data-picks hidden>
+        <div role="group" aria-label="Days shown">
+          <button type="button" data-view="ramadan" aria-pressed={view === 'ramadan' ? 'true' : 'false'}>Ramadan {RAMADAN.year}</button>
+          <button type="button" data-view="next" aria-pressed={view === 'next' ? 'true' : 'false'}>Next 30 days</button>
+        </div>
+        <div role="group" aria-labelledby="su-first" data-first-field>
+          <span id="su-first">First fast</span>
+          {[RAMADAN.first, RAMADAN.later].map((day) => <button type="button" data-first={day} aria-pressed={day === setup.first ? 'true' : 'false'}>{shortDate(day)}</button>)}
+        </div>
+      </div>
+    </div>
+    <p class="su-basis" data-basis>{basis(setup, view).join(' ')}</p>
+    <div class="su-actions" data-actions hidden>
+      <button type="button" data-action="print">Print or save as PDF</button>
+      <button type="button" data-action="ics">Add to phone calendar (.ics)</button>
+      <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" data-action="whatsapp">Send on WhatsApp</a>
+      <button type="button" data-action="copy">Copy timetable</button>
+    </div>
+    <p class="su-copy" data-copy-field hidden><label for="su-copy">Your browser did not allow copying. Select this text and copy it.<textarea id="su-copy" rows="6" readonly></textarea></label></p>
+    <div class="su-band">
+      <ul>{[['night', 'Night'], ['eat', 'Cook and eat'], ['fast', 'Fast']].map(([key, label]) => <li><i style={`background:${BAND[key as 'night']}`}></i>{label}</li>)}</ul>
+      <div data-band set:html={renderBand(setup, view, today)} />
+      <div class="su-axis" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+    </div>
+    <div data-table="ramadan" hidden={view !== 'ramadan'} set:html={renderTable(setup, 'ramadan', today)} />
+    <div data-table="next" hidden={view !== 'next'} set:html={renderTable(setup, 'next', today)} />
+    <p class="su-made">{ADVICE} <span data-address>wakesharp.app{linkPath(setup).split('#')[0]}</span></p>
+  </div>
+  <p class="sr-only" role="status" data-status></p>
+  <p class="su-fine">Suhoor is rounded down to the minute and iftar up. Places come from <a href="https://www.geonames.org/">GeoNames</a>, the methods from <a href="https://praytimes.org/calculation">PrayTimes</a> and <a href="https://aladhan.com/calculation-methods">AlAdhan</a>. <a data-page-link hidden href={SUHOOR_PATH}></a></p>
+</section>
+
+<script>
+  import { RAMADAN, SUHOOR_PATH, type MethodId } from '../../data/suhoor-cities';
+  import { trackWebsite } from '../../scripts/website-analytics';
+  import {
+    basis, CITY_PLACES, cityBySlug, decodeState, defaultSetup, encodeState, fieldTime, fileName, findPlaces, heroText, knownZone, linkPath, methodFor, NO_SHEET, placeLabel, readPlaces,
+    renderBand, renderDates, renderMethods, renderNearby, renderTable, restoreSetup, shareText, sheetProblem, shortDate, todayIn, toIcs, viewOf, viewTitle, withSheet,
+    type HeroField, type Margin, type Place, type SavedState, type Setup, type Sheet, type View,
+  } from '../../lib/tools/suhoor';
+
+  const KEY = 'ws_suhoor';
+  const GUESSED = 'Chosen from your device’s time zone. Not your city? Type it.';
+
+  const tool = document.querySelector<HTMLElement>('[data-tool="sehri-time"]');
+  if (tool) {
+    const $ = <T extends HTMLElement>(selector: string) => tool.querySelector<T>(selector)!;
+    const page = tool.dataset.page!;
+    const form = $<HTMLFormElement>('[data-su-form]');
+    const city = $<HTMLInputElement>('[data-city]');
+    const list = $('[data-list]');
+    const cityNote = $('[data-city-note]');
+    const minutes = $<HTMLInputElement>('#su-minutes');
+    const method = $<HTMLSelectElement>('#su-method');
+    const status = $('[data-status]');
+    const sheetInputs = [...tool.querySelectorAll<HTMLInputElement>('[name^="sheet-"]')];
+    const sheetErrors = [...tool.querySelectorAll<HTMLElement>('[data-sheet-error]')];
+
+    let setup: Setup = defaultSetup(cityBySlug(tool.dataset.start!)!);
+    /** What stands in the four fields. setup.sheet has only the times that can be right. */
+    let typed: Sheet = NO_SHEET;
+    let today = Number(tool.dataset.today);
+    let started = false, completed = false;
+
+    const start = () => { if (!started) { started = true; trackWebsite('website_tool_started', { tool: 'sehri-time' }); } };
+    const complete = () => { start(); if (!completed) { completed = true; trackWebsite('website_tool_completed', { tool: 'sehri-time' }); } };
+    const view = () => viewOf(setup, today);
+    const thisMinute = () => Math.floor(Date.now() / 60_000);
+
+    // ── Drawing ───────────────────────────────────────────────────────────
+    function drawHero() {
+      const hero = heroText(setup, today, thisMinute());
+      for (const el of tool!.querySelectorAll<HTMLElement>('[data-f]')) el.textContent = hero[el.dataset.f as HeroField];
+      minutes.setAttribute('aria-valuetext', `${setup.minutes} minutes, wake up at ${hero.wake}`);
+      return hero;
+    }
+    function draw() {
+      today = todayIn(setup.place, Date.now());
+      const shown = view();
+      drawHero();
+      if (document.activeElement !== city) city.value = placeLabel(setup.place);
+      minutes.value = String(setup.minutes);
+      method.value = setup.method;
+      for (const radio of form.querySelectorAll<HTMLInputElement>('[name=margin]')) radio.checked = radio.value === setup.margin;
+
+      for (const el of tool!.querySelectorAll<HTMLElement>('[data-sheet-date]')) el.textContent = shortDate(setup.sheetFirst + Number(el.dataset.sheetDate));
+      typed.forEach((time, i) => {
+        const value = time === null ? '' : fieldTime(time);
+        if (sheetInputs[i].value !== value) sheetInputs[i].value = value;
+        const problem = time === null ? '' : sheetProblem(setup, i, time);
+        if (sheetErrors[i].textContent !== problem) sheetErrors[i].textContent = problem;
+        sheetInputs[i].toggleAttribute('aria-invalid', Boolean(problem));
+      });
+      const half = [0, 1].some((i) => (setup.sheet[i] === null) !== (setup.sheet[i + 2] === null));
+      $('[data-sheet-note]').textContent = !half ? '' : setup.sheet[2] === null && setup.sheet[3] === null ? 'Add the last fast too: the gap changes through the month.' : 'Add the same time for the other day too: the gap changes through the month.';
+      $('[data-clear-sheet]').hidden = typed.every((t) => t === null);
+
+      $('[data-title]').textContent = viewTitle(setup, shown);
+      $('[data-basis]').textContent = basis(setup, shown).join(' ');
+      for (const b of tool!.querySelectorAll<HTMLElement>('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === shown));
+      for (const b of tool!.querySelectorAll<HTMLElement>('[data-first]')) b.setAttribute('aria-pressed', String(Number(b.dataset.first) === setup.first));
+      $('[data-first-field]').hidden = shown !== 'ramadan';
+      $('[data-band]').innerHTML = renderBand(setup, shown, today);
+      for (const el of tool!.querySelectorAll<HTMLElement>('[data-table]')) {
+        el.innerHTML = renderTable(setup, el.dataset.table as View, today, today);
+        el.hidden = el.dataset.table !== shown;
+      }
+      $('[data-address]').textContent = `wakesharp.app${linkPath(setup).split('#')[0]}`;
+      $('[data-copy-field]').hidden = true;
+      const own = $<HTMLAnchorElement>('[data-page-link]');
+      own.hidden = !setup.place.slug || setup.place.slug === page;
+      own.href = `${SUHOOR_PATH}/${setup.place.slug ?? ''}`;
+      own.textContent = `Open the page for ${setup.place.name}`;
+
+      for (const el of document.querySelectorAll('[data-su-name]')) el.textContent = setup.place.name;
+      for (const el of document.querySelectorAll('[data-su-dates]')) el.innerHTML = renderDates(setup);
+      for (const el of document.querySelectorAll('[data-su-methods]')) el.innerHTML = renderMethods(setup, today);
+      for (const button of document.querySelectorAll<HTMLElement>('[data-needs-tool]')) button.hidden = false;
+    }
+
+    // ── Changes ───────────────────────────────────────────────────────────
+    let saving = 0;
+    /** The address and this browser keep the last choice; the reader hears it once the slider rests. */
+    function remember() {
+      clearTimeout(saving);
+      saving = window.setTimeout(() => {
+        const hero = drawHero();
+        status.textContent = `${hero.title} at ${hero.time}. Iftar ${hero.iftar}. Wake up at ${hero.wake}.`;
+        const hash = encodeState(setup, page);
+        try { history.replaceState(history.state, '', hash ? `#${hash}` : location.pathname + location.search); } catch { /* The tool works without the address. */ }
+        // The view is left out: next time it should follow the date again.
+        try { localStorage.setItem(KEY, encodeState({ ...setup, view: null }, '')); } catch { /* Or without storage. */ }
+      }, 250);
+    }
+    /** Every change by the visitor ends here. */
+    function apply(change: Partial<Setup>, times: Sheet = typed) {
+      start();
+      typed = times;
+      const next = { ...setup, ...change };
+      setup = withSheet(next, typed, next.sheetFirst);
+      draw();
+      remember();
+    }
+    function choosePlace(place: Place) {
+      cityNote.textContent = '';
+      // Another country has its own authority; a mosque's sheet belongs to one town.
+      apply({ place, method: place.cc === setup.place.cc ? setup.method : methodFor(place) }, place.key === setup.place.key ? typed : NO_SHEET);
+      city.value = placeLabel(place);
+    }
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    minutes.addEventListener('input', () => apply({ minutes: Number(minutes.value) }));
+    form.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name === 'margin') apply({ margin: input.value as Margin });
+      else if (input.name === 'method') apply({ method: input.value as MethodId });
+      else if (input.name.startsWith('sheet-')) {
+        const [h, m] = input.value.split(':').map(Number);
+        apply({}, typed.map((t, i) => (i === sheetInputs.indexOf(input) ? (input.value ? h * 60 + m : null) : t)) as Sheet);
+      }
+    });
+    $('[data-clear-sheet]').addEventListener('click', () => { apply({}, NO_SHEET); sheetInputs[0].focus(); });
+    $('[data-picks]').addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('button');
+      if (button?.dataset.view) apply({ view: button.dataset.view as View });
+      else if (button?.dataset.first) apply({ first: Number(button.dataset.first) });
+    });
+
+    // ── The city field ────────────────────────────────────────────────────
+    let places: Place[] = [];
+    let loading: Promise<Place[]> | undefined;
+    /** The places without a page, fetched once someone needs them. */
+    const loadPlaces = () => (loading ??= fetch(`${SUHOOR_PATH}/places.json`)
+      .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.json(); })
+      .then((file) => (places = readPlaces(file)))
+      .catch((error) => { loading = undefined; throw error; }));
+    let found: Place[] = [];
+    let active = 0;
+
+    function closeList() {
+      list.hidden = true;
+      city.setAttribute('aria-expanded', 'false');
+      city.removeAttribute('aria-activedescendant');
+    }
+    function mark(index: number) {
+      active = index;
+      [...list.children].forEach((option, i) => option.setAttribute('aria-selected', String(i === active)));
+      city.setAttribute('aria-activedescendant', `su-option-${active}`);
+      list.children[active]?.scrollIntoView({ block: 'nearest' });
+    }
+    function search(missing = '') {
+      found = findPlaces(city.value, [...CITY_PLACES, ...places]);
+      list.replaceChildren(...found.map((place, i) => {
+        const option = Object.assign(document.createElement('li'), { id: `su-option-${i}` });
+        option.setAttribute('role', 'option');
+        const where = document.createElement('small');
+        where.textContent = [place.region, place.country].filter(Boolean).join(', ');
+        option.append(place.name, ' ', where);
+        return option;
+      }));
+      cityNote.textContent = found.length || !city.value.trim() ? '' : missing || (places.length ? 'No place by that name here. Try the nearest larger town.' : 'Looking…');
+      if (!found.length) return closeList();
+      list.hidden = false;
+      city.setAttribute('aria-expanded', 'true');
+      mark(0);
+    }
+    function pick(index: number) {
+      const place = found[index];
+      if (!place) return;
+      closeList();
+      choosePlace(place);
+      // On a phone the keyboard would cover the times.
+      if (matchMedia('(pointer: coarse)').matches) city.blur();
+    }
+    city.addEventListener('focus', () => {
+      city.select();
+      loadPlaces().then(() => { if (!list.hidden || cityNote.textContent === 'Looking…') search(); }, () => {
+        if (!list.hidden || cityNote.textContent === 'Looking…') search('The full list did not load. Only the cities with a page can be found right now.');
+      });
+    });
+    city.addEventListener('input', () => search());
+    city.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') { event.preventDefault(); if (!list.hidden) pick(active); return; }
+      if (event.key === 'Escape') { closeList(); city.value = placeLabel(setup.place); city.select(); return; }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      if (list.hidden) search();
+      else mark((active + (event.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length);
+    });
+    city.addEventListener('blur', () => {
+      closeList();
+      if (city.value !== placeLabel(setup.place)) { city.value = placeLabel(setup.place); cityNote.textContent = ''; }
+    });
+    // Keeps the field's focus, so the list is still there when the tap ends.
+    list.addEventListener('mousedown', (event) => event.preventDefault());
+    list.addEventListener('click', (event) => {
+      const option = (event.target as Element).closest('[role=option]');
+      if (option) pick([...list.children].indexOf(option));
+    });
+
+    // ── To take away ──────────────────────────────────────────────────────
+    const text = () => shareText(setup, view(), today, location.origin);
+    $('[data-actions]').addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-action]');
+      switch (button?.dataset.action) {
+        case 'print': complete(); window.print(); break;
+        case 'ics': {
+          const name = fileName(setup, view());
+          const url = URL.createObjectURL(new Blob([toIcs(setup, view(), today, new Date())], { type: 'text/calendar;charset=utf-8' }));
+          const link = Object.assign(document.createElement('a'), { href: url, download: name });
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10_000);
+          status.textContent = `${name} is ready.`;
+          complete();
+          break;
+        }
+        case 'whatsapp': (button as HTMLAnchorElement).href = `https://wa.me/?text=${encodeURIComponent(text())}`; complete(); break;
+        case 'copy': {
+          try {
+            await navigator.clipboard.writeText(text());
+            const label = button.textContent;
+            button.textContent = 'Copied';
+            (button as HTMLButtonElement).disabled = true;
+            status.textContent = 'Timetable copied.';
+            setTimeout(() => { button.textContent = label; (button as HTMLButtonElement).disabled = false; }, 2000);
+          } catch {
+            $('[data-copy-field]').hidden = false;
+            const area = $<HTMLTextAreaElement>('#su-copy');
+            area.value = text();
+            area.focus();
+            area.select();
+          }
+          complete();
+        }
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-load-place],[data-load-method],[data-load-sheet]');
+      if (!button) return;
+      const { loadPlace, loadMethod, loadSheet } = button.dataset;
+      if (loadPlace) choosePlace(JSON.parse(loadPlace));
+      else if (loadMethod) apply({ method: loadMethod as MethodId });
+      else {
+        // The page's own city, its usual method and the dates the sheet was printed for.
+        const place = cityBySlug(page)!;
+        cityNote.textContent = '';
+        apply({ place, method: methodFor(place), margin: 'none', first: RAMADAN.first, sheetFirst: RAMADAN.first, view: 'ramadan' }, JSON.parse(loadSheet!));
+        $<HTMLDetailsElement>('[data-more]').open = true;
+      }
+      // A mosque's sheet changes the month, the rest changes the times at the top.
+      const shown = $(loadSheet ? '[data-title]' : '[data-f=title]');
+      (loadSheet ? $('.su-sheet') : tool).scrollIntoView({ block: 'start' });
+      shown.focus({ preventScroll: true });
+    });
+
+    // ── Opening ───────────────────────────────────────────────────────────
+    /** Shows a state without counting it as a change. */
+    function show(place: Place, state: SavedState) {
+      setup = restoreSetup(place, state);
+      typed = setup.sheet;
+      if (typed.some((t) => t !== null)) $<HTMLDetailsElement>('[data-more]').open = true;
+      draw();
+    }
+    const findKey = async (key: string) => cityBySlug(key) ?? (await loadPlaces()).find((p) => p.key === key);
+    async function fromKey(state: SavedState): Promise<boolean> {
+      try {
+        const place = await findKey(state.key!);
+        if (place) show(place, state);
+        return Boolean(place);
+      } catch {
+        cityNote.textContent = `The city in your link did not load. These times are for ${setup.place.name}.`;
+        return false;
+      }
+    }
+    async function fromTimeZone() {
+      const zone = knownZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+      if (!zone) return;
+      const place = CITY_PLACES.find((p) => p.zone === zone) ?? (await loadPlaces().catch(() => [])).find((p) => p.zone === zone);
+      if (!place || started) return;
+      show(place, { minutes: setup.minutes, margin: setup.margin });
+      cityNote.textContent = GUESSED;
+    }
+    function saved(): SavedState {
+      try { return decodeState(localStorage.getItem(KEY) ?? ''); } catch { return {}; }
+    }
+    /** The link first, then the last visit. A city page keeps its own city; the minutes and the margin are the visitor's everywhere. */
+    async function open() {
+      const linked = decodeState(location.hash);
+      if (linked.key && (await fromKey(linked))) return;
+      const own = setup.place;
+      if (page && Object.keys(linked).length) return show(own, linked);
+      const last = saved();
+      if (page) return show(own, last.key === page ? last : { minutes: last.minutes, margin: last.margin });
+      show(own, { minutes: last.minutes, margin: last.margin });
+      if (last.key && (await fromKey(last))) return;
+      await fromTimeZone();
+    }
+
+    draw();
+    open();
+    window.addEventListener('hashchange', async () => {
+      const linked = decodeState(location.hash);
+      if (linked.key ? await fromKey(linked) : page && Object.keys(linked).length) {
+        if (!linked.key) show(cityBySlug(page)!, linked);
+        tool.scrollIntoView({ block: 'start' });
+      }
+    });
+
+    // The countdown moves each minute and the whole page when the date changes in the city.
+    const tick = () => {
+      if (todayIn(setup.place, Date.now()) === today) drawHero();
+      else draw();
+    };
+    setInterval(tick, 15_000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+    window.addEventListener('pageshow', (event) => { if (event.persisted) draw(); });
+
+    // The towns of the page's own city, when the build's date has passed.
+    const nearby = document.querySelector<HTMLElement>('[data-su-nearby]');
+    const own = cityBySlug(page);
+    if (nearby && own) {
+      const towns = [...nearby.querySelectorAll<HTMLElement>('[data-load-place]')].map((b) => JSON.parse(b.dataset.loadPlace!) as Place);
+      nearby.innerHTML = renderNearby(own, towns, todayIn(own, Date.now()));
+    }
+
+    $<HTMLFieldSetElement>('[data-controls]').disabled = false;
+    for (const selector of ['[data-picks]', '[data-actions]']) $(selector).hidden = false;
+    for (const button of document.querySelectorAll<HTMLElement>('[data-needs-tool]')) button.hidden = false;
+  }
+</script>

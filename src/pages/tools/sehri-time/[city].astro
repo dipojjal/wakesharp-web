@@ -1,0 +1,56 @@
+---
+import SuhoorPage from '../../../layouts/SuhoorPage.astro';
+import placesFile from '../../../data/suhoor-places.json';
+import { RAMADAN, SUHOOR_CITIES } from '../../../data/suhoor-cities';
+import { CITY_NOTES, NEARBY } from '../../../data/suhoor-city-pages';
+import { cityBySlug, cityPlace, defaultSetup, readPlaces, renderDates, renderMethods, renderNearby, todayIn, type PlacesFile } from '../../../lib/tools/suhoor';
+
+export const getStaticPaths = () => {
+  const places = new Map(readPlaces(placesFile as PlacesFile).map((p) => [p.key, p]));
+  return SUHOOR_CITIES.map((city) => {
+    const distance = (c: typeof city) => Math.hypot(c.lat - city.lat, (c.lng - city.lng) * Math.cos((city.lat * Math.PI) / 180));
+    const towns = NEARBY[city.slug].map((key) => {
+      const town = places.get(key);
+      if (!town) throw new Error(`suhoor-places.json has no ${key}, listed near ${city.slug}`);
+      return town;
+    });
+    const cities = SUHOOR_CITIES.filter((c) => c.group === city.group && c !== city).sort((a, b) => distance(a) - distance(b)).slice(0, 3).map(cityPlace);
+    return { params: { city: city.slug }, props: { towns, cities } };
+  });
+};
+
+const { towns, cities } = Astro.props;
+const place = cityBySlug(Astro.params.city)!;
+const today = todayIn(place, Date.now());
+const setup = defaultSetup(place);
+const note = CITY_NOTES[place.key];
+---
+<SuhoorPage
+  place={place}
+  title={`Suhoor Time ${place.name} Today + Ramadan ${RAMADAN.year}`}
+  h1={`Suhoor time in ${place.name} today and for Ramadan ${RAMADAN.year}`}
+  description={`Suhoor time in ${place.name} today: when sehri ends, when iftar starts and when to wake up, plus the Ramadan ${RAMADAN.year} timetable to print or add to your calendar.`}
+  lede="Set how long you need to cook and eat to get your wake-up time. All 30 days print on one page."
+  today={today}
+  cities={cities}
+>
+  <Fragment slot="tables">
+    <div class="su-wide">
+      <h2>Ramadan {RAMADAN.year} dates in <span data-su-name>{place.name}</span></h2>
+      <div data-su-dates set:html={renderDates(setup)} />
+    </div>
+    <div class="su-pair">
+      <div class="su-wide">
+        <h2>The same morning by other methods</h2>
+        <p>Fajr is set by how far the sun is below the horizon. The further below, the earlier suhoor ends.</p>
+        <div data-su-methods set:html={renderMethods(setup, today)} />
+      </div>
+      <div class="su-wide">
+        <h2>Towns near {place.name}</h2>
+        <p>Minutes earlier or later than in {place.name}.</p>
+        <div data-su-nearby set:html={renderNearby(place, towns, today)} />
+      </div>
+    </div>
+  </Fragment>
+  {note && <><h2>{note.h2}</h2><Fragment set:html={note.html} />{note.sheet && <button type="button" class="su-load" data-needs-tool hidden data-load-sheet={JSON.stringify(note.sheet.times)}>{note.sheet.label}</button>}</>}
+</SuhoorPage>

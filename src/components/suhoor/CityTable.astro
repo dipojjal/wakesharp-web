@@ -1,0 +1,79 @@
+---
+/**
+ * All cities with a page: today's end of suhoor and the first and last fast, each
+ * with the city's own method. The build prints its own date; the script below
+ * brings that column to the date in each city.
+ */
+import { CITY_GROUPS, METHODS, RAMADAN, SUHOOR_CITIES, SUHOOR_PATH } from '../../data/suhoor-cities';
+import { CITY_PLACES, clockAt, dayMonth, dayTimes, defaultSetup, monthDates, todayIn } from '../../lib/tools/suhoor';
+
+interface Props { now: number }
+const { now } = Astro.props;
+const { first, last } = monthDates(RAMADAN.first);
+const rows = CITY_PLACES.map((place, i) => {
+  const setup = defaultSetup(place);
+  const at = (day: number) => dayTimes(setup, day);
+  return {
+    place, group: SUHOOR_CITIES[i].group, method: METHODS[setup.method].name,
+    today: clockAt(place, at(todayIn(place, now)).suhoor),
+    first: clockAt(place, at(first).suhoor), last: clockAt(place, at(last[0]).suhoor), iftar: clockAt(place, at(first).iftar),
+  };
+});
+---
+<div class="su-filter" role="group" aria-label="Filter the cities" data-city-filter hidden>
+  <button type="button" class="su-load" data-show="" aria-pressed="true">All</button>
+  {CITY_GROUPS.map(([id, label]) => <button type="button" class="su-load" data-show={id} aria-pressed="false">{label}</button>)}
+  <input type="search" aria-label="Find a city in the table" placeholder="Find a city" autocomplete="off" />
+</div>
+<table class="su-table su-cities" data-city-table>
+  <caption class="sr-only">Suhoor and iftar times for {rows.length} cities</caption>
+  <thead><tr>
+    <th scope="col">City</th>
+    <th scope="col" data-today-label>Suhoor ends on {dayMonth(todayIn(CITY_PLACES[0], now))}</th>
+    <th scope="col">First fast, {dayMonth(first)}</th>
+    <th scope="col">Iftar that day</th>
+    <th scope="col" class="su-wider">Fast 29, {dayMonth(last[0])}</th>
+    <th scope="col" class="su-wider">Method</th>
+  </tr></thead>
+  <tbody>{rows.map((r) => <tr data-group={r.group}>
+    <th scope="row"><a href={`${SUHOOR_PATH}/${r.place.slug}`}>{r.place.name}</a><small>{r.place.country}</small></th>
+    <td><b data-today-in={r.place.slug}>{r.today}</b></td>
+    <td>{r.first}</td>
+    <td>{r.iftar}</td>
+    <td class="su-wider">{r.last}</td>
+    <td class="su-wider">{r.method}</td>
+  </tr>)}</tbody>
+</table>
+<p class="su-note" role="status" data-city-none></p>
+
+<script>
+  import { cityBySlug, clockAt, dayTimes, defaultSetup, todayIn } from '../../lib/tools/suhoor';
+
+  const filter = document.querySelector<HTMLElement>('[data-city-filter]');
+  const table = document.querySelector<HTMLElement>('[data-city-table]');
+  if (filter && table) {
+    const rows = [...table.querySelectorAll<HTMLElement>('tr[data-group]')];
+    const buttons = [...filter.querySelectorAll<HTMLElement>('[data-show]')];
+    const input = filter.querySelector('input')!;
+    const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    let group = '';
+    const show = () => {
+      const typed = plain(input.value);
+      for (const row of rows) row.hidden = Boolean(group && row.dataset.group !== group) || !plain(row.querySelector('th')!.textContent ?? '').includes(typed);
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.show === group));
+      document.querySelector('[data-city-none]')!.textContent = rows.every((row) => row.hidden) ? 'No city here by that name. The City field at the top knows over 3,000 places.' : '';
+    };
+    filter.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-show]');
+      if (button) { group = button.dataset.show!; show(); }
+    });
+    input.addEventListener('input', show);
+    filter.hidden = false;
+
+    for (const cell of table.querySelectorAll<HTMLElement>('[data-today-in]')) {
+      const place = cityBySlug(cell.dataset.todayIn!)!;
+      cell.textContent = clockAt(place, dayTimes(defaultSetup(place), todayIn(place, Date.now())).suhoor);
+    }
+    table.querySelector('[data-today-label]')!.textContent = 'Suhoor ends today';
+  }
+</script>

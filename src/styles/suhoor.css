@@ -1,0 +1,207 @@
+/* The suhoor tool and its pages, on top of tools.css, which also holds the shared
+   shell of src/layouts/ToolPage.astro (.ss-page, .ss-body and .ss-app). */
+.tool-panel.su-tool{padding:clamp(.8rem,2vw,1.6rem);scroll-margin-top:5rem}
+.su-tool [hidden]{display:none!important}
+.su-tool .tool-error:empty{display:none}
+.su-tool h2:focus{outline:none}
+
+/* City */
+.su-city{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;margin-bottom:.9rem}
+.su-tool .su-city>label{margin:0;font-size:1rem}
+.su-combo{position:relative;flex:0 1 24rem;min-width:0}
+.su-tool .su-combo input{margin:0;padding:.55rem .9rem;min-height:46px;font-size:1.06rem;font-weight:750}
+.su-combo ul{position:absolute;z-index:20;inset-inline:0;top:calc(100% + 4px);margin:0;padding:.3rem;list-style:none;background:#fff;border:1px solid #958b82;border-radius:.8rem;box-shadow:0 14px 34px #35271926;max-height:24rem;overflow-y:auto}
+.su-combo li{padding:.6rem .7rem;border-radius:.5rem;cursor:pointer;font-weight:750;line-height:1.35}
+.su-combo li small{font-size:.86rem;font-weight:500;color:#655750}
+.su-combo li:hover{background:#faf6ef}
+.su-combo li[aria-selected=true]{background:#ffe9c4}
+.su-note{font-size:.88rem;line-height:1.5;color:#655750}
+.su-note:empty{display:none}
+.su-note-hub:empty{display:block;min-height:1.32rem}
+
+/* The night panel */
+.su-night{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"end wake" "facts wake" "choices choices";gap:1.1rem 1.75rem;background:var(--color-night-deep);color:var(--color-night-text);border-radius:1.1rem;padding:clamp(1rem,2.4vw,1.75rem)}
+.su-end{grid-area:end}
+.su-night h2,.su-night h3{font-size:1.12rem;line-height:1.35;font-weight:750}
+.su-big{font-size:clamp(3rem,6.4vw,4.6rem);line-height:1.08;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--color-amber);margin:.1rem 0 .2rem;white-space:nowrap}
+.su-when{line-height:1.45;text-wrap:balance}
+.su-status{text-wrap:balance;min-height:1.5em;line-height:1.5;color:var(--color-night-dim)}
+.su-high{font-size:.88rem;line-height:1.45;color:var(--color-amber);margin-top:.3rem}
+.su-high:empty{display:none}
+.su-facts{grid-area:facts;display:grid;grid-template-columns:auto auto 1fr;gap:.6rem 1.75rem;border-top:1px solid #3a3a63;padding-top:.9rem}
+.su-facts dt{font-size:.86rem;color:var(--color-night-dim);line-height:1.4}
+.su-facts dd{font-weight:800;font-size:1.3rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.su-facts .su-next dd{font-weight:500;font-size:1rem;line-height:1.75}
+.su-facts .su-next b{white-space:nowrap}
+.su-wake{grid-area:wake;background:var(--color-night-elevated);border-radius:.9rem;padding:clamp(.9rem,1.8vw,1.4rem);align-self:stretch}
+.su-wake .su-big{color:var(--color-night-text)}
+.su-tool .su-wake label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:1rem 0 0;font-size:.95rem;line-height:1.4}
+.su-wake output{font-size:1.15rem;font-weight:800;white-space:nowrap;color:var(--color-amber)}
+.su-tool .su-wake input{padding:0;margin:.2rem 0 0;border:0;background:none;min-height:44px;accent-color:var(--color-amber);cursor:pointer}
+.su-choices{grid-area:choices;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;border-top:1px solid #3a3a63;padding-top:.9rem}
+.su-choices legend{float:left;grid-column:1/-1;font-size:.86rem;color:var(--color-night-dim);padding:0}
+.su-tool .su-choices label{display:flex;align-items:center;gap:.7rem;margin:0;padding:.55rem .85rem;min-height:56px;border:1px solid #5b5b86;border-radius:.8rem;font-weight:500;font-size:.92rem;line-height:1.35;cursor:pointer}
+.su-choices label>span{display:flex;flex-wrap:wrap;gap:0 .55rem;align-items:baseline}
+.su-choices b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.su-tool .su-choices input{width:1.2rem;height:1.2rem;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--color-amber)}
+.su-tool .su-choices label:has(:checked){border-color:var(--color-amber);background:var(--color-night-elevated)}
+.su-tool .su-night :focus-visible{outline-color:var(--color-amber);outline-offset:3px}
+
+/* Method and the mosque's sheet */
+.su-more{margin-top:.6rem}
+.su-more summary{cursor:pointer;font-weight:750;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.su-tool .su-more>label{max-width:34rem}
+.su-tool .su-more select{text-overflow:ellipsis}
+.su-match{border-top:1px solid #e1dad2;padding-top:.9rem}
+.su-match legend{float:left;width:100%;font-weight:800;padding:0}
+.su-match p{clear:both;line-height:1.6;font-size:.93rem;max-width:70ch}
+.su-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem 1rem;margin:.8rem 0 .4rem}
+.su-tool .su-times label{margin:0;font-size:.88rem}
+.su-tool .su-times input{-webkit-appearance:none;appearance:none;padding:.5rem .7rem;min-height:46px;min-width:0}
+.su-times .tool-error{font-size:.86rem;line-height:1.45;margin:.35rem 0 .6rem}
+.su-tool [data-clear-sheet]{margin-top:.5rem;padding:.4rem .95rem;font-size:.88rem;background:#fff}
+
+/* The month */
+.su-sheet{scroll-margin-top:4.5rem;margin-top:.8rem;border-top:1px solid #e1dad2;padding-top:1.1rem}
+.su-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1.5rem}
+.su-head h2{font-size:1.4rem;line-height:1.3}
+.su-picks{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+.su-picks>div{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.su-picks span{font-size:.88rem;font-weight:700;margin-inline-end:.15rem}
+.su-tool .su-picks button{margin:0;padding:.4rem .95rem;font-size:.88rem;background:#fff}
+.su-tool .su-picks [aria-pressed=true],.su-filter [aria-pressed=true]{background:var(--color-night-deep);color:var(--color-night-text);border-color:var(--color-night-deep)}
+.su-basis{font-size:.92rem;line-height:1.6;color:#655750;margin:.5rem 0 .8rem}
+.su-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.su-tool .su-actions>*{display:inline-flex;align-items:center;justify-content:center;text-align:center;margin:0;padding:.5rem 1rem;min-height:44px;border:1px solid #958b82;border-radius:999px;font-size:.88rem;font-weight:750;line-height:1.25;background:#fff}
+.su-tool .su-actions>*:hover{border-color:var(--color-coral-ink);background:#fff7eb}
+.su-copy{margin-top:.8rem}
+.su-copy textarea{display:block;width:100%;margin-top:.4rem;padding:.7rem;border:1px solid #958b82;border-radius:.6rem;font:inherit;font-weight:500;font-size:.86rem}
+
+.su-band{margin:1.1rem 0 .5rem}
+.su-band ul{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin:0;padding:0;list-style:none;font-size:.86rem}
+.su-band li{display:flex;align-items:center;gap:.45rem}
+.su-band i{width:.95rem;height:.95rem;border-radius:.25rem}
+.su-band svg{display:block;width:100%;height:9.5rem}
+.su-days{width:3.9rem;display:flex;flex-direction:column;justify-content:space-between;font-size:.76rem;line-height:1.2;color:#655750;text-align:end}
+.su-band [data-band]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;margin-top:.5rem}
+.su-axis{display:flex;justify-content:space-between;padding-inline-start:4.5rem;margin-top:.25rem;font-size:.76rem;color:#655750}
+.su-days span{white-space:nowrap}
+
+/* Tables */
+.su-table{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.su-table th,.su-table td{padding:.5rem .8rem;border-bottom:1px solid #ece5dc;text-align:start;vertical-align:top}
+.su-table thead th{font-size:.82rem;color:#655750;background:#faf6ef;vertical-align:bottom}
+.su-table tbody th{font-weight:700}
+.su-table caption{text-align:start;font-size:.92rem;color:#655750;padding-bottom:.5rem}
+.su-table caption.sr-only{padding:0}
+.su-table a{text-decoration:underline;text-underline-offset:3px}
+.su-table td{white-space:nowrap}
+.su-table .su-wider{white-space:normal}
+.su-table small{display:block;font-weight:500;font-size:.8rem;color:#655750}
+.su-month td,.su-month th{white-space:nowrap}
+.su-month small{white-space:normal}
+.su-month th[scope=row] small{display:inline-block;margin-inline-start:.6rem}
+.su-month .su-n{width:3.2rem;color:#655750}
+.su-month .su-odd{display:inline-block;background:var(--color-night-elevated);color:var(--color-night-text);border-radius:999px;padding:.05rem .55rem;font-weight:700;font-size:.74rem}
+.su-month .su-ten th{background:#f0e6d8;font-size:.86rem;padding-block:.35rem;white-space:normal}
+.su-cities th small{display:inline;margin-inline-start:.5rem}
+.su-now>*{background:#fff3da}
+.su-made{display:none}
+.su-fine{margin-top:1rem;font-size:.86rem;line-height:1.6;color:#655750}
+.su-fine a{text-decoration:underline;text-underline-offset:3px;color:var(--color-morning-text)}
+.su-fine [data-page-link]{font-weight:750}
+
+/* Under the tool */
+.su-wide{margin-top:2.6rem}
+.su-wide>h2{font-size:1.5rem;line-height:1.35;margin-bottom:.5rem}
+.su-wide>p,.su-wide [data-su-dates]>p{max-width:46rem;line-height:1.75;margin-bottom:1rem}
+.su-wide .su-table{border:1px solid #e1dad2}
+.su-pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 2rem;align-items:start}
+.su-dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:.9rem 0 1rem}
+.su-dates>div{background:#fff;border:1px solid #e1dad2;border-radius:1rem;padding:1rem 1.1rem}
+.su-dates dt{font-size:.86rem;color:#655750}
+.su-dates dd{font-weight:800;font-size:1.05rem;line-height:1.4;margin-top:.15rem}
+.su-dates small{display:block;font-weight:500;font-size:.88rem;line-height:1.5;color:#655750;margin-top:.25rem}
+.su-load{display:inline-flex;align-items:center;border:1px solid #958b82;border-radius:999px;background:#fff;padding:.3rem .95rem;min-height:40px;font-weight:750;font-size:.88rem;cursor:pointer}
+.su-load:hover{border-color:var(--color-coral-ink)}
+.su-load:disabled{opacity:.45;cursor:default}
+.su-load[hidden]{display:none}
+.ss-body .su-load{margin-top:1rem}
+.su-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.9rem 0}
+.su-filter input{border:1px solid #958b82;border-radius:999px;padding:.4rem 1rem;min-height:40px;width:14rem;max-width:100%;background:#fff;font:inherit;font-size:1rem}
+.su-angles{display:block;width:100%;max-width:36rem;height:auto;margin:1.25rem auto .5rem}
+figure:has(.su-angles){margin-bottom:1.25rem;text-align:center}
+
+@media(max-width:900px){
+  .su-facts{grid-template-columns:auto 1fr;gap:.5rem 1.5rem}
+  .su-facts .su-next{grid-column:1/-1}
+  .su-times,.su-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .su-pair{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .su-city{display:grid;grid-template-columns:auto 1fr}
+  .su-city .su-note{grid-column:1/-1}
+  .su-night{grid-template-columns:minmax(0,1fr);grid-template-areas:"end" "facts" "wake" "choices";gap:.8rem;padding:1rem}
+  .su-night .su-wake{margin-inline:-.35rem}
+  .su-facts{padding-top:.6rem}
+  .su-facts .su-next dd{font-size:.95rem}
+  .su-choices{grid-template-columns:1fr;gap:.45rem}
+  .su-tool .su-choices label{min-height:48px;padding:.4rem .8rem}
+  .su-choices label>span{flex:1;justify-content:space-between}
+  .su-picks{width:100%}
+  .su-tool .su-actions{display:grid;grid-template-columns:1fr 1fr}
+  .su-tool .su-actions>*{padding:.45rem .6rem}
+  /* The times need the width; the length of each fast is on wider screens and on paper. */
+  .su-month .su-len{display:none}
+  .su-month{font-size:.9rem}
+  .su-month th,.su-month td{padding:.5rem .3rem}
+  .su-month .su-n{width:2rem}
+  .su-month thead th{font-size:.76rem}
+  .su-month th[scope=row] small{display:block;margin:0}
+  .su-month th[scope=row] small:has(.su-odd){margin-top:.15rem}
+  .su-wide .su-table{font-size:.9rem}
+  .su-wide .su-table th,.su-wide .su-table td{padding:.5rem .45rem}
+  .su-table .su-load{padding:.25rem .75rem}
+  .su-table .su-wider{display:none}
+  .su-cities th small{display:block;margin:0}
+}
+@media(max-width:480px){
+  .tool-panel.su-tool{margin-inline:-.65rem;padding:.75rem}
+  .su-month{font-size:.875rem}
+  .su-month th,.su-month td{padding-inline:.22rem}
+  .su-month .su-n{width:1.75rem}
+  .su-dates{grid-template-columns:1fr}
+  .su-band svg{height:7.5rem}
+  .su-filter input{width:100%}
+}
+
+@media(max-width:360px){
+  .su-month{font-size:.8rem}
+  .su-month th,.su-month td{padding-inline:.15rem}
+  .su-wide .su-table{font-size:.82rem}
+  .su-wide .su-table th,.su-wide .su-table td{padding-inline:.25rem}
+  .su-wide .su-table small{white-space:normal}
+  .su-table .su-load{padding-inline:.55rem}
+}
+@media(max-width:340px){.su-month .su-n{display:none}}
+
+/* One portrait page: the heading, how the times were made, 30 rows and the address. */
+@page{size:portrait;margin:11mm}
+@media print{
+  html,body{background:#fff!important}
+  body:has(.su-sheet)>:not(main),.ss-page .tool-wrap>:not(.su-tool),.su-tool>:not(.su-sheet),.su-picks,.su-actions,.su-copy,.su-band{display:none!important}
+  .ss-page,.ss-page .tool-wrap,.su-tool{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:#fff!important;max-width:none!important}
+  .su-sheet{margin:0;padding:0;border:0;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .su-head h2{font-size:17pt;line-height:1.15}
+  .su-basis{font-size:9.5pt;line-height:1.35;color:#222;margin:1mm 0 2.5mm}
+  .su-month{font-size:10.5pt;line-height:1.2}
+  .su-month th,.su-month td{padding:1.15mm 2.5mm;white-space:nowrap}
+  .su-month .su-len{display:table-cell}
+  .su-month .su-n{width:12mm;color:#000}
+  .su-month thead th{font-size:9pt;color:#222}
+  .su-month th[scope=row] small{display:inline-block;margin:0 0 0 2.5mm;font-size:8pt;color:#222}
+  .su-month .su-odd{font-size:7.5pt;line-height:1.15;padding:0 2mm}
+  .su-month .su-ten th{font-size:9pt;padding-block:.8mm}
+  .su-month .su-now>*{background:none}
+  .su-made{display:block;margin-top:2.5mm;font-size:9pt;line-height:1.35;color:#222}
+}

@@ -123,6 +123,8 @@ export function sitemapLastmod(page: string, distDir: string): Date | undefined 
   if (path === '/tools/shift-schedule' || path.startsWith('/tools/shift-schedule/')) return new Date('2026-12-30T17:00:00Z');
   // 2026-12-31: the Stroop test.
   if (path === '/tools/stroop-test') return new Date('2026-12-31T17:00:00Z');
+  // 2027-01-01: the suhoor tool and its city pages.
+  if (path === '/tools/sehri-time' || path.startsWith('/tools/sehri-time/')) return new Date('2027-01-01T17:00:00Z');
   if (path === '/about') return new Date('2026-10-23T16:00:00Z');
   if (path === '/privacy') return new Date(PRIVACY.lastUpdated);
   if (path === '/terms') return new Date(SITE.lastUpdated);

@@ -13,7 +13,7 @@ const t = getCatalog(locale.code).shell;
 const tools = toolCopy(locale.code);
 const href = (p: string) => localePath(locale,p);
 // Tools outside the 12-language registry (src/i18n/tools.ts). They exist in English only.
-const englishTools = locale.code === 'en' ? [['/tools/shift-schedule','Shift Schedule Maker'],['/tools/stroop-test','Stroop Test']] : [];
+const englishTools = locale.code === 'en' ? [['/tools/shift-schedule','Shift Schedule Maker'],['/tools/stroop-test','Stroop Test'],['/tools/sehri-time','Sehri Time Today']] : [];
 const links = [[t.nav.features,href('/features')],[t.nav.pricing,href('/#pricing')],[t.nav.blog,blogHref],[t.nav.contact,href('/contact')]];
 ---
 <header class="site-header">

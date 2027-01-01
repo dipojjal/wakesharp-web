@@ -1,0 +1,63 @@
+---
+/**
+ * Every page under /tools/sehri-time: the shared tool shell with the suhoor tool
+ * in it. English only, so no other language is advertised.
+ */
+import ToolPage from './ToolPage.astro';
+import SuhoorTool from '../components/suhoor/SuhoorTool.astro';
+import { RAMADAN, SUHOOR_PAGE, SUHOOR_PATH } from '../data/suhoor-cities';
+import { CITY_PLACES, defaultSetup, type Place } from '../lib/tools/suhoor';
+import '../styles/suhoor.css';
+
+interface Props {
+  /** The page's city; without one it is the hub, which opens on New York until it knows better. */
+  place?: Place;
+  title: string;
+  h1: string;
+  description: string;
+  lede: string;
+  /** The build's date in the city. */
+  today: number;
+  faq?: { q: string; a: string }[];
+  /** Other cities to go to. */
+  cities?: Place[];
+}
+const { place, title, h1, description, lede, today, faq, cities = [] } = Astro.props;
+const path = place ? `${SUHOOR_PATH}/${place.slug}` : SUHOOR_PATH;
+const shown = place ?? CITY_PLACES[0];
+---
+<ToolPage
+  path={path}
+  crumbs={[[SUHOOR_PAGE.name, SUHOOR_PATH], ...(place ? [[place.name, path] as [string, string]] : [])]}
+  title={title}
+  h1={h1}
+  description={description}
+  lede={lede}
+  image={`${SUHOOR_PATH}/${place?.slug ?? 'today'}.png`}
+  imageAlt={place ? `Ramadan ${RAMADAN.year} in ${place.name} as 30 lines from midnight to midnight: the night, the time to cook and eat, and the fast` : `Ramadan ${RAMADAN.year} in four cities, a line for each day: the night, the time to cook and eat, and the fast`}
+  familyPage
+  product={{
+    heading: 'Thirty early alarms, set once',
+    lines: [
+      'Add the calendar file above to your phone’s calendar. In WakeSharp, set a calendar alarm the same number of minutes before your first event, and an earliest time before your earliest wake-up. The alarm then moves as suhoor moves.',
+      'It ends with a mission, such as scanning an object in the kitchen. On iPhone, a group alarm rings for up to 8 people at once. Keep a fixed backup alarm for the first morning.',
+    ],
+    screen: 'home',
+    screenAlt: 'WakeSharp’s next alarm and morning overview',
+    feature: { href: '/features/calendar-alarm-clock', label: 'How calendar alarms work' },
+  }}
+  faq={faq}
+  relatedTitle={place ? 'More cities and sleep tools' : 'Sleep around suhoor'}
+  related={[
+    ...(place ? [{ href: SUHOOR_PATH, name: 'Sehri time in every city', text: 'All 60 cities with their first and last fast.' }] : []),
+    ...cities.map((c) => ({ href: `${SUHOOR_PATH}/${c.slug}`, name: `Suhoor time in ${c.name}` })),
+    { href: '/tools/sleep-calculator', name: 'Sleep calculator', text: 'Work back from your wake-up time to a bedtime.' },
+    { href: '/blog/how-long-should-a-nap-be', name: 'How long should a nap be?', text: 'For the afternoon after an early start.' },
+    { href: '/tools/caffeine-calculator', name: 'Caffeine calculator', text: 'How much of your iftar coffee is left at bedtime.' },
+  ]}
+  closing="Be up before suhoor ends"
+>
+  <SuhoorTool slot="tool" setup={defaultSetup(shown)} today={today} hub={!place} />
+  <slot name="tables" slot="tables" />
+  <slot />
+</ToolPage>
