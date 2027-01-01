@@ -2,6 +2,7 @@ import { SITE } from '../config/site';
 import { getPublishedPosts } from '../lib/blog';
 import { featurePath, getFeaturePages } from '../lib/features';
 import { TOOL_SLUGS, toolCopy } from '../i18n/tools';
+import { CALENDAR_PAGE } from '../data/calendar-alarm';
 import { GROUP_PAGES, HUB, SHIFT_PAGES } from '../data/shift-pages';
 import { STROOP_PAGE } from '../data/stroop';
 import { RAMADAN, SUHOOR_CITIES, SUHOOR_PAGE, SUHOOR_PATH } from '../data/suhoor-cities';
@@ -52,6 +53,7 @@ export async function GET(): Promise<Response> {
     '## Features',
     '',
     ...features.map((page) => line(page.data.title, featurePath(page), page.data.description)),
+    line(CALENDAR_PAGE.name, CALENDAR_PAGE.path, CALENDAR_PAGE.description),
     '',
     '## About the app',
     '',

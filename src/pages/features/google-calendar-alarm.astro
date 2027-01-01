@@ -1,0 +1,362 @@
+---
+/**
+ * /features/google-calendar-alarm: the calendar alarm for somebody whose first
+ * event keeps moving. A static file, so it wins over [slug].astro and is not
+ * one of the generated feature pages. English only.
+ *
+ * The setup steps follow the makers' help pages in src/data/calendar-alarm.ts;
+ * what the app does was read in the released apps' code on 1 January 2027. It
+ * has no setting for an earliest or latest wake time, so the page names none.
+ *
+ * familyPage: the footer's language list shows English as text, not as a link
+ * to this page. The Product column links it.
+ */
+import { Image } from 'astro:assets';
+import brand from '../../assets/brand/icon.png';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCTA from '../../components/BlogCTA.astro';
+import CalendarAlarmDemo from '../../components/CalendarAlarmDemo.astro';
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { SITE } from '../../config/site';
+import { CALENDAR_PAGE, MORNINGS, SOURCES } from '../../data/calendar-alarm';
+import { defaultLocale } from '../../i18n/config';
+import { alternatesFor } from '../../i18n/routes';
+import { renderAgenda, renderStrip } from '../../lib/calendar-alarm';
+import { pageIdFor } from '../../lib/download';
+import { pageTitle } from '../../lib/seo';
+import { capture } from '../../lib/store-assets';
+
+const { path, name, title, h1, description, lede, updated } = CALENDAR_PAGE;
+const url = SITE.url + path;
+const pageId = pageIdFor(path);
+const { trialDays, annual, monthly } = SITE.unlimited;
+
+const media = '/media/google-calendar-alarm-f82c967c';
+const icons = {
+  google: { src: `${media}/the-google-calendar-app-icon-af5b447a.webp`, width: 1000, height: 1000 },
+  outlook: { src: `${media}/the-microsoft-outlook-app-icon-d52e3b12.webp`, width: 1000, height: 947 },
+  apple: { src: `${media}/the-apple-calendar-app-icon-on-iphone-dbc2967f.webp`, width: 1000, height: 1000 },
+};
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage', '@id': url, url, name: title, description, inLanguage: 'en', dateModified: updated,
+      isPartOf: { '@id': `${SITE.url}/#website` }, about: { '@id': `${SITE.url}/#app` }, breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
+      itemListElement: [['WakeSharp', SITE.url], ['Features', `${SITE.url}/features`], [name, url]].map(([label, item], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item })),
+    },
+  ],
+};
+---
+<BaseLayout
+  title={pageTitle(title, ' - WakeSharp')}
+  description={description}
+  path={path}
+  locale={defaultLocale()}
+  alternates={alternatesFor(path, [defaultLocale()])}
+  fallbackPath="/features"
+  image={`${path}.png`}
+  imageAlt="A calendar alarm in WakeSharp: 90 min before your first event, Thu 7:30 AM, Standup"
+  familyPage
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+
+  <div class="gca-hero" data-tone="night">
+    <div class="gca-top">
+      <div class="gca-head">
+        <nav aria-label="Breadcrumb"><a href="/">WakeSharp</a> › <a href="/features">Features</a> › <span aria-current="page">{name}</span></nav>
+        <h1>{h1}</h1>
+        <p class="gca-lede">{lede}</p>
+      </div>
+      <div class="gca-demo"><CalendarAlarmDemo calendarIcon={icons.google} /></div>
+      <div class="gca-get">
+        <StoreButtons pageId={pageId} placement="hero" localeCode="en" />
+        <p class="gca-jump">
+          <a href="#setup">Jump to the setup steps</a>
+          <a href="#notifications">Just set Google Calendar’s own notifications and sound</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gca-body" data-tone="morning">
+    <section class="gca-wide">
+      <h2>Three mornings it sorts out</h2>
+      <div class="gca-mornings">
+        {MORNINGS.map(({ title, text, days, alarms }, i) => (
+          <article>
+            <div class="gca-pair">
+              <p class="gca-from">
+                <img {...icons.google} alt="Google Calendar app icon" loading="lazy" decoding="async" />
+                {i === 1 && <img {...icons.outlook} alt="Microsoft Outlook app icon" loading="lazy" decoding="async" />}
+                {i === 1 ? 'Google Calendar and Outlook' : 'Google Calendar'}
+              </p>
+              <div set:html={renderAgenda(days, 7, 13)} />
+              <p class="gca-from"><Image src={brand} alt="WakeSharp app icon" width={24} height={24} densities={[1, 2, 3]} format="webp" />Alarm</p>
+              <div set:html={renderStrip(alarms)} />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="gca-wide" id="setup">
+      <h2>Get your Google Calendar onto your phone</h2>
+      <p>WakeSharp reads the calendars already on your phone, so there is no Google sign-in inside the alarm. If tomorrow’s events show in the iPhone’s Calendar app, or in Google Calendar on Android, go straight to <a href="#alarm">setting the alarm</a>.</p>
+      <div class="gca-setups">
+        <article>
+          <header><img {...icons.google} alt="Google Calendar app icon" loading="lazy" decoding="async" /><h3>Google Calendar on iPhone</h3></header>
+          <ol>
+            <li>Open <b>Settings &gt; Apps &gt; Calendar &gt; Calendar Accounts &gt; Add Account</b>.</li>
+            <li>Tap <b>Google</b> and sign in.</li>
+            <li>Leave <b>Calendars</b> on. To sync only the calendar, turn the other items off. Tap <b>Save</b>.</li>
+            <li>Open the iPhone’s Calendar app and find tomorrow’s first event.</li>
+          </ol>
+          <p><a href={SOURCES.googleIphone}>Google’s help for iPhone</a></p>
+        </article>
+        <article>
+          <header><img {...icons.google} alt="Google Calendar app icon" loading="lazy" decoding="async" /><h3>Google Calendar on Android</h3></header>
+          <ol>
+            <li>Install the Google Calendar app and sign in.</li>
+            <li>Open <b>Settings &gt; Passwords, passkeys &amp; accounts</b>, choose your Google Account, tap <b>Account sync</b> and make sure <b>Calendar</b> is on.</li>
+            <li>For a calendar other than your main one, open <b>Google Calendar &gt; Menu &gt; Settings</b>, tap the calendar (<b>Show more</b> if it is hidden) and turn on <b>Sync</b>.</li>
+            <li>Events can take a while to appear. <b>Menu &gt; Refresh</b> syncs now.</li>
+          </ol>
+          <p>Menu names vary by phone maker. <a href={SOURCES.googleAndroid}>Google’s help for Android</a></p>
+        </article>
+        <article>
+          <header><img {...icons.outlook} alt="Microsoft Outlook app icon" loading="lazy" decoding="async" /><h3>Outlook calendar</h3></header>
+          <h4>On iPhone</h4>
+          <ol>
+            <li>Open <b>Settings &gt; Apps &gt; Mail &gt; Mail Accounts &gt; Add Account</b>.</li>
+            <li>Enter your Microsoft 365, Exchange or Outlook address, tap <b>Next</b>, sign in and accept the permissions.</li>
+            <li>Keep <b>Calendars</b> on when it asks what to sync, then tap <b>Save</b>.</li>
+          </ol>
+          <h4>On Android</h4>
+          <ol>
+            <li>In the Outlook app, open your account’s <b>Settings &gt; Calendar</b>.</li>
+            <li>Turn on <b>Sync calendars</b>. Microsoft supports it for Microsoft 365, Outlook.com and on-premises mailboxes with hybrid modern authentication.</li>
+          </ol>
+          <p>If a work or school account refuses, its Microsoft 365 admin decides. Microsoft’s help for <a href={SOURCES.outlookIphone}>iPhone</a> and <a href={SOURCES.outlookAndroid}>Android</a></p>
+        </article>
+        <article>
+          <header><img class="gca-plain" {...icons.apple} alt="Apple Calendar app icon" loading="lazy" decoding="async" /><h3>Apple Calendar</h3></header>
+          <p>iPhone only. iCloud calendars are already in the Calendar app, so you can <a href="#alarm">set the alarm</a> now. If yours are missing:</p>
+          <ol>
+            <li>Open <b>Settings &gt; Apps &gt; Calendar &gt; Calendar Accounts &gt; Add Account</b>.</li>
+            <li>Tap <b>iCloud</b> and sign in.</li>
+          </ol>
+          <p><a href={SOURCES.appleAccounts}>Apple’s help for calendar accounts</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gca-wide" id="alarm">
+      <div class="gca-app">
+        <div>
+          <h2>Set the alarm in WakeSharp</h2>
+          <ol>
+            <li>On the <b>Alarms</b> tab, tap the plus button and choose <b>Calendar</b>.</li>
+            <li><b>Wake me before</b>: 30, 45, 60, 75, 90, 105 or 120 min. It starts at 90.</li>
+            <li><b>Days</b>: Monday to Friday are on. Add the weekend if you need it.</li>
+            <li><b>Nothing scheduled?</b> starts off, so a day without a morning event is skipped. If you have to be up either way, turn it on and set <b>Still wake me at</b>. It starts at 7:30 AM.</li>
+            <li>Pick the mission that ends the alarm, such as <a href="/features/math-alarm-clock">math</a>.</li>
+            <li>Tap <b>Save</b> and allow calendar access when your phone asks.</li>
+          </ol>
+          <p>The Alarms tab then shows a <b>Calendar alarm</b> card with the next day, time and event. WakeSharp reads the calendar again overnight and each time you open the app.</p>
+          <p>On iPhone it rings through Silent mode and Focus once alarm permission is granted. On Android it rings through silent mode, and through Do Not Disturb when it allows alarms. It plays the alarm sound you chose in WakeSharp’s Settings. On iPhone that can be one of the <a href="/features/loud-alarm-clock">loud tones</a>.</p>
+        </div>
+        <PhoneFrame src={capture('en', 'home')} width={260} alt="WakeSharp’s Alarms screen with a calendar alarm set 90 minutes before the first event, next ringing Thursday at 7:30 AM for Standup" />
+      </div>
+    </section>
+
+    <section>
+      <h2>Which events count</h2>
+      <div class="gca-counts">
+        <div>
+          <h3>Counts</h3>
+          <ul>
+            <li>The first event of the day that starts before noon</li>
+            <li>Invitations you accepted, answered with maybe or have not answered</li>
+            <li>Every calendar on the phone: Google, Outlook, iCloud and shared ones</li>
+          </ul>
+        </div>
+        <div class="gca-not">
+          <h3>Doesn’t count</h3>
+          <ul>
+            <li>All-day events, such as birthdays and holidays</li>
+            <li>Invitations you declined</li>
+            <li>Events the organizer cancelled</li>
+            <li>Anything that starts at noon or later</li>
+            <li>On Android, a calendar you have hidden in your calendar app</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What it reads, and how to turn it off</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Reads</th><td>The upcoming events on your phone, to work out the time.</td></tr>
+          <tr><th scope="row">Changes</th><td>Nothing. iPhone calls the permission Full Access, but WakeSharp never creates, edits or deletes an event.</td></tr>
+          <tr><th scope="row">Sends</th><td>No titles, guests, places, notes or times. They stay on the phone, as the <a href="/privacy">privacy policy</a> says.</td></tr>
+          <tr><th scope="row">Off on iPhone</th><td><b>Settings &gt; Privacy &amp; Security &gt; Calendars &gt; WakeSharp</b>. <a href={SOURCES.appleAccess}>Apple’s steps</a></td></tr>
+          <tr><th scope="row">Off on Android</th><td><b>Settings &gt; Apps &gt; WakeSharp &gt; Permissions &gt; Calendar &gt; Don’t allow</b>. <a href={SOURCES.androidPermissions}>Google’s steps</a></td></tr>
+        </tbody>
+      </table>
+      <p>With access off, the alarm rings at your <b>Still wake me at</b> time, or not at all if you have not set one.</p>
+    </section>
+
+    <section>
+      <h2>If the alarm did not move</h2>
+      <ol>
+        <li><b>The event is not in the phone’s calendar.</b> Look for it in the iPhone’s Calendar app, or in Google Calendar on Android. If it is missing, go through <a href="#setup">the setup</a> again. For a shared Google calendar on iPhone, open Google’s Calendar sync page on a computer, tick the calendar and press <b>Save</b> (<a href={SOURCES.googleShared}>Google’s steps</a>).</li>
+        <li><b>The change has not reached the phone.</b> On iPhone, open <b>Settings &gt; Apps &gt; Calendar &gt; Calendar Accounts &gt; Fetch New Data</b> and choose a schedule. <b>Automatically</b> only downloads while the iPhone is charging and on Wi-Fi. On Android, tap <b>Google Calendar &gt; Menu &gt; Refresh</b>. Then open WakeSharp and check the card.</li>
+        <li><b>The card says “Calendar access is off”.</b> Tap <b>Turn on</b> under it and allow access.</li>
+        <li><b>Background refresh is off on iPhone.</b> In WakeSharp, <b>Settings &gt; Alarm reliability</b> tells you. The alarm still rings, but it may use yesterday’s calendar.</li>
+      </ol>
+      <p class="gca-safe">For a flight or an exam, set a second alarm on another device.</p>
+    </section>
+
+    <section id="notifications">
+      <h2>Can Google Calendar ring an alarm by itself?</h2>
+      <p>No, it has no alarm clock. It sends notifications, on your phone, in your browser or by email. You can add more of them and change their sound.</p>
+      <h3>Add a notification to every event in a calendar</h3>
+      <p>Open <b>Google Calendar &gt; Menu &gt; Settings</b>, tap the calendar, then <b>Add a notification</b>. On iPhone it is called <b>Add another notification</b>.</p>
+      <h3>Add a notification to one event</h3>
+      <ul>
+        <li><a href={SOURCES.notifyAndroid}>Android</a>: open the event, then <b>Edit &gt; Add notification</b>. Choose when, tap <b>Done</b>, then <b>Save</b>.</li>
+        <li><a href={SOURCES.notifyIphone}>iPhone</a>: open the event, then <b>Edit &gt; Add another notification</b>, then <b>Save</b>.</li>
+      </ul>
+      <h3>Change the notification sound on Android</h3>
+      <p>Open <b>Google Calendar &gt; Menu &gt; Settings &gt; General &gt; Calendar notifications &gt; Sound</b>.</p>
+      <h3>When no notification arrives</h3>
+      <p>Check that the calendar is not set to <b>No notification</b>. On Android, also check that <b>Settings &gt; Notifications &gt; App notifications &gt; Calendar</b> is on.</p>
+
+      <table class="gca-versus">
+        <thead><tr><td></td><th scope="col">Google Calendar notification</th><th scope="col">WakeSharp calendar alarm</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">When</th><td data-label="Notification">Before each event, at the time you set</td><td data-label="Alarm">Once, before the first event of the day that starts before noon</td></tr>
+          <tr><th scope="row">What you get</th><td data-label="Notification">A notification</td><td data-label="Alarm">A ringing alarm that ends with a mission</td></tr>
+          <tr><th scope="row">Calendars</th><td data-label="Notification">Those in Google Calendar</td><td data-label="Alarm">Every calendar on the phone</td></tr>
+          <tr><th scope="row">Price</th><td data-label="Notification">Included</td><td data-label="Alarm"><a href="/#pricing">{annual} a year</a> after a {trialDays}-day trial, or {monthly} a month with no trial</td></tr>
+        </tbody>
+      </table>
+      <p>Keep the notifications for the rest of the day’s meetings. Use the alarm for the one you have to wake up for.</p>
+    </section>
+
+    <section>
+      <h2>Phones it runs on</h2>
+      <p>iPhone with {SITE.requirements.ios}, and Android phones with {SITE.requirements.android}.</p>
+      <h2 class="gca-more">More for mornings that move</h2>
+      <ul>
+        <li><a href="/features/calendar-alarm-clock">WakeSharp’s calendar alarm clock</a></li>
+        <li><a href="/blog/meeting-ready-morning-calendar-alarm">How long before a meeting to wake up</a></li>
+        <li><a href="/features/shift-work-alarm-clock">An alarm clock for shift workers</a></li>
+      </ul>
+      <BlogCTA
+        pageId={pageId}
+        locale={defaultLocale()}
+        heading="Set tomorrow’s alarm from your calendar"
+        body="WakeSharp is an alarm clock for heavy sleepers, on iPhone and Android. Save one calendar alarm and it follows your first event from then on."
+      />
+      <p class="gca-marks">Google Calendar is a trademark of Google LLC and Outlook of Microsoft. WakeSharp is not affiliated with either. Icons from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Google_Calendar_icon_(2020).svg">Google Calendar</a>, <a href="https://commons.wikimedia.org/wiki/File:Microsoft_Outlook_Icon_(2025%E2%80%93present).svg">Outlook</a>, <a href="https://commons.wikimedia.org/wiki/File:Apple_Calendar_(iOS).svg">Apple Calendar</a>.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .gca-hero{background:linear-gradient(#10111f,#16172e);color:var(--tone-text);padding:1.25rem 1rem 3rem}
+  .gca-top{display:grid;gap:1.25rem;max-width:44rem;margin:auto}
+  .gca-head nav{font-size:.875rem;color:var(--tone-dim)}
+  .gca-head nav a,.gca-jump a{text-decoration:underline;text-underline-offset:4px}
+  .gca-head h1{margin-top:.8rem;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.12}
+  .gca-lede{margin-top:.8rem;color:var(--tone-dim);font-size:1.02rem;line-height:1.55}
+  .gca-jump{display:flex;flex-wrap:wrap;column-gap:1.5rem;margin-top:.3rem}
+  .gca-jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+  @media(min-width:640px){.gca-hero{padding:2rem 1.5rem 4rem}.gca-lede{font-size:1.15rem}}
+  @media(min-width:1120px){
+    .gca-top{max-width:72rem;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr;gap:1.75rem 3rem}
+    .gca-demo{grid-column:2;grid-row:1/3}
+    .gca-head{padding-top:1rem}
+  }
+
+  .gca-body{background:var(--color-morning-cream);color:var(--tone-text);padding:3rem 1rem 4rem;line-height:1.7}
+  @media(min-width:640px){.gca-body{padding-inline:1.5rem}}
+  .gca-body section{max-width:46rem;margin:0 auto 3.5rem}
+  .gca-body section:last-child{margin-bottom:0}
+  .gca-body .gca-wide{max-width:66rem}
+  .gca-wide>h2,.gca-wide>p{max-width:46rem}
+  .gca-body h2{font-size:clamp(1.5rem,3vw,1.9rem);line-height:1.3;margin-bottom:.9rem}
+  .gca-body h3{font-size:1.1rem;line-height:1.4;margin:1.4rem 0 .3rem}
+  .gca-body section>p+p{margin-top:.9rem}
+  .gca-body :is(p,li,td) a{color:var(--color-coral-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .gca-body :is(ol,ul){padding-inline-start:1.4rem}
+  .gca-body ol{list-style:decimal}
+  .gca-body ul{list-style:disc}
+  .gca-body li+li{margin-top:.5rem}
+  .gca-body b{font-weight:700}
+
+  .gca-mornings{display:grid;gap:1.25rem;margin-top:1.4rem}
+  .gca-mornings article{max-width:30rem;width:100%;margin-inline:auto}
+  .gca-pair{--ca-hour:1.8rem;background:#fff;border:1px solid #e1dad2;border-radius:var(--radius-card);padding:1rem}
+  .gca-pair>div :global(.ca-agenda){font-size:.76rem;margin:.6rem 0 .8rem}
+  .gca-from{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:800}
+  .gca-from+div{margin-top:.5rem}
+  .gca-from img{width:24px;height:auto;border-radius:5px}
+  .gca-mornings h3{margin-top:1rem}
+  @media(min-width:960px){
+    .gca-mornings{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .gca-mornings article,.gca-pair{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+    .gca-pair{grid-row:span 1;grid-template-rows:auto 1fr auto auto}
+  }
+
+  .gca-setups{display:grid;gap:1.25rem;margin-top:1.5rem}
+  .gca-setups article{background:#fff;border:1px solid #e1dad2;border-radius:var(--radius-card);padding:1.4rem 1.5rem}
+  .gca-setups header{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+  .gca-setups header img{width:40px;height:auto}
+  .gca-setups header .gca-plain{border:1px solid #d9d2c9;border-radius:9px}
+  .gca-setups header h3{margin:0;font-size:1.2rem}
+  .gca-setups h4{font-weight:800;margin:1rem 0 .3rem}
+  .gca-setups ol+p{margin-top:.9rem;font-size:.95rem}
+  .gca-setups p+ol{margin-top:.7rem}
+  @media(min-width:860px){.gca-setups{grid-template-columns:1fr 1fr}}
+
+  .gca-app{display:grid;gap:2rem;justify-items:center}
+  .gca-app ol+p,.gca-app p+p{margin-top:1rem}
+  @media(min-width:860px){.gca-app{grid-template-columns:minmax(0,46rem) auto;gap:3.5rem;align-items:center;justify-content:center}}
+
+  .gca-counts{display:grid;gap:1rem}
+  .gca-counts>div{background:#fff;border:1px solid #e1dad2;border-radius:var(--radius-card);padding:1.2rem 1.4rem}
+  .gca-counts h3{margin:0 0 .5rem;color:#1f6b3d}
+  .gca-counts .gca-not h3{color:#8a3a12}
+  .gca-counts li{line-height:1.5}
+  @media(min-width:640px){.gca-counts{grid-template-columns:1fr 1fr}}
+
+  .gca-body table{width:100%;border-collapse:collapse;line-height:1.55}
+  .gca-body :is(th,td){padding:.75rem .9rem .75rem 0;border-bottom:1px solid #e1dad2;text-align:start;vertical-align:top}
+  .gca-body tbody th{font-weight:800;white-space:nowrap}
+  .gca-body table+p{margin-top:1rem}
+  .gca-versus{margin-top:1.8rem}
+  @media(max-width:600px){
+    .gca-body :is(tr,th,td){display:block}
+    .gca-body tr{padding:.7rem 0;border-bottom:1px solid #e1dad2}
+    .gca-body :is(th,td){border:0;padding:.1rem 0}
+    .gca-versus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .gca-versus td::before{content:attr(data-label) ': ';font-weight:700}
+  }
+
+  .gca-safe{border-inline-start:3px solid #ad5b00;background:#fff0d5;padding:.8rem 1rem;font-weight:700}
+  .gca-body ol+.gca-safe{margin-top:1.2rem}
+  .gca-body .gca-more{margin-top:3rem}
+  .gca-body .gca-marks{margin-top:1.5rem;font-size:.82rem;line-height:1.6;color:var(--tone-dim)}
+  .gca-body .gca-marks a{font-weight:400;color:inherit}
+</style>

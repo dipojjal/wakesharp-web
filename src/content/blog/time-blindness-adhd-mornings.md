@@ -1,5 +1,5 @@
 ---
-title: "Time Blindness: Why ADHD Mornings Slip Away (and Alarms That Help)"
+title: "Time Blindness: Why ADHD Mornings Slip Away"
 seoTitle: "Time Blindness: What It Is and How to Manage ADHD Mornings"
 description: "Time blindness makes minutes slip by unnoticed, so ADHD mornings run late. What research says, and the alarm, cue and routine tricks that make time visible."
 pubDate: 2026-11-30T18:00:00-05:00
@@ -70,7 +70,7 @@ Body doubling means doing a task with someone else present, who need not help or
 
 ## An alarm that follows your first commitment
 
-The weak point of step 2 is that the first commitment moves, and nobody redoes wake-up arithmetic at 11 PM. That is the job of [calendar alarms](/features/calendar-alarm-clock) in [WakeSharp](/download). You set a rule such as "ring 90 minutes before my first event," with an earliest and a latest time so an odd calendar cannot drag the alarm somewhere absurd. The app reads your calendar read-only on your phone, re-checks it overnight and moves the alarm when the meeting moves, as long as calendar access stays on. That access is optional, and calendar event content stays on your device.
+The weak point of step 2 is that the first commitment moves, and nobody redoes wake-up arithmetic at 11 PM. That is the job of [calendar alarms](/features/calendar-alarm-clock) in [WakeSharp](/download). You set a rule such as "ring 90 minutes before my first event," and it goes by the first event of the day that starts before noon, ignoring all-day events and invitations you declined. The app reads your calendar read-only on your phone, re-checks it overnight and moves the alarm when the meeting moves, as long as calendar access stays on. That access is optional, and calendar event content stays on your device. If your events live in Google Calendar, here is [how to get them onto your phone and set the alarm](/features/google-calendar-alarm).
 
 When it rings, the alarm asks for a mission rather than a tap: Math Problems, say, or Photo Proof, where you retake the photo of a spot you chose the night before. Make that spot the launch pad by the door, somewhere you can light well, and the first trip of the day goes past your keys. The wake-up becomes a task with a start and an end. However you quiet the alarm, the morning only counts once the mission is done.
 

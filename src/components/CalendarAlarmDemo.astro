@@ -1,0 +1,247 @@
+---
+/**
+ * A morning in Google Calendar beside WakeSharp's calendar alarm. The standup
+ * has moved from 9:00 to 8:00 and the alarm from 7:30 to 6:30; the controls
+ * move it again with the rules the app uses (src/lib/calendar-alarm.ts).
+ *
+ * The build prints the moved state, so the page shows it without a script. With
+ * one, and with motion allowed, the move plays once when the demo is in view.
+ * The ca- styles also dress the page's smaller drawings by the same functions.
+ */
+import { Image } from 'astro:assets';
+import icon from '../assets/brand/icon.png';
+import { MOVED_TO, demoMorning, demoStart } from '../data/calendar-alarm';
+import { LEADS, clock, renderAgenda, renderCard, renderTime } from '../lib/calendar-alarm';
+
+interface Props { calendarIcon: { src: string; width: number; height: number } }
+const { calendarIcon } = Astro.props;
+const state = demoStart(MOVED_TO);
+const { day, alarm, was } = demoMorning(state);
+---
+<style is:inline>
+  .ca-agenda{--gutter:3rem;display:grid;grid-template-columns:var(--gutter) repeat(var(--days),minmax(0,1fr));column-gap:.25rem;color:#3c4043;font-size:.8rem;line-height:1.3}
+  .ca-agenda ul{padding:0;margin:0;list-style:none}
+  .ca-name{font-weight:800;text-align:center;padding-bottom:.35rem}
+  .ca-hour-name,.ca-hours{font-size:.72rem;color:#5f6368;text-align:right;padding-right:.5rem;white-space:nowrap}
+  .ca-hour-name{align-self:center}
+  .ca-hours,.ca-day{position:relative;height:calc(var(--span)/60*var(--ca-hour));margin:.55rem 0}
+  .ca-agenda .ca-day{margin:.55rem 0;border-bottom:1px solid #dadce0;background:repeating-linear-gradient(#dadce0 0 1px,transparent 1px var(--ca-hour))}
+  .ca-hours span{position:absolute;right:.5rem;top:calc(var(--at)/60*var(--ca-hour));transform:translateY(-50%)}
+  .ca-event{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:0 .4em;overflow:hidden;border-radius:6px;padding:.2rem .5rem;border:1px solid transparent}
+  .ca-event em{margin-left:auto;font-size:.72rem;font-style:normal;font-weight:700;white-space:nowrap}
+  .ca-day .ca-event,.ca-ghost{position:absolute;top:calc(var(--at)/60*var(--ca-hour) + 1px);height:calc(var(--len)/60*var(--ca-hour) - 2px)}
+  /* A short event gives up its padding before its text. */
+  .ca-day .ca-event,.ca-ghost{padding-block:clamp(0px,(var(--len)/60*var(--ca-hour) - 4px - 1.3em)/2,.2rem)}
+  .ca-day .ca-event{left:calc(var(--lane)/var(--lanes)*100%);width:calc(100%/var(--lanes))}
+  .ca-day .ca-shared{padding-inline:.3rem;column-gap:.25em;font-size:.72rem}
+  .ca-ghost{inset-inline:0;border:1.5px dashed #1967d2;border-radius:6px;padding:.2rem .5rem;text-align:right;font-size:.72rem;color:#3c5a8c}
+  .ca-first{background:#1967d2;color:#fff}
+  .ca-later{background:#d2e3fc;color:#174ea6}
+  .ca-outlook.ca-first{background:#0f5a9e}
+  .ca-off{background:#fff;border-color:#9aa0a6;color:#5f6368}
+  .ca-declined b{text-decoration:line-through}
+
+  .ca-strip{display:flex;gap:1px;padding:0;margin:0;list-style:none;overflow:hidden;border-radius:14px;background:#4a4a73;color:var(--color-night-text);text-align:center}
+  .ca-strip li{flex:1 1 0;padding:.6rem .4rem;background:var(--color-night-surface)}
+  .ca-strip span{display:block;font-size:.78rem;color:var(--color-night-dim)}
+  .ca-strip b{font-size:1.1rem;font-weight:800;white-space:nowrap}
+  .ca-strip .ca-silent b{color:var(--color-night-dim)}
+
+  .ca-demo{--ca-hour:2.9rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"agenda ring" "agenda card" "controls controls";grid-template-rows:1fr auto auto;gap:1rem;width:100%;max-width:44rem;margin-inline:auto}
+  .ca-sheet{grid-area:agenda;min-width:0;background:#fff;border-radius:var(--radius-card);padding:.9rem .9rem .3rem .4rem}
+  .ca-source{display:flex;align-items:center;gap:.6rem;font-weight:800}
+  .ca-source img{width:28px;height:auto}
+  .ca-source small{margin-left:auto;font-size:.8rem;font-weight:600}
+  .ca-sheet .ca-source{color:#3c4043;padding:0 0 .7rem .5rem}
+  .ca-ring{grid-area:ring;align-self:center;min-width:0;padding-left:.5rem}
+  .ca-ring .ca-source img{border-radius:7px}
+  .ca-time{margin-top:.9rem;font-size:3.4rem;font-weight:800;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ca-time.ca-silent{color:var(--color-night-dim)}
+  .ca-note{min-height:3.2em;margin-top:.3rem;font-size:.95rem;line-height:1.5;color:var(--color-night-dim)}
+  .ca-was{font-size:1.15rem;min-height:2.65em;color:var(--color-amber);font-weight:700;font-variant-numeric:tabular-nums}
+  .ca-slot{grid-area:card;min-width:0}
+  .ca-card{display:flex;align-items:center;gap:.6rem;min-height:7rem;padding:.9rem 1rem;border-radius:var(--radius-card);background:var(--color-night-surface);color:var(--color-night-text)}
+  .ca-card>div{flex:1;min-width:0}
+  .ca-card-name{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--color-amber)}
+  .ca-card-rule{margin-top:.25rem;font-size:.98rem;line-height:1.35;text-wrap:balance}
+  .ca-card-next{margin-top:.2rem;font-size:.85rem;line-height:1.35;color:var(--color-night-dim);font-variant-numeric:tabular-nums}
+  .ca-switch{flex:none;width:46px;height:26px;border-radius:99px;background:radial-gradient(circle at 32px 13px,#fff 10.5px,transparent 11px) var(--color-coral)}
+
+  .ca-controls{grid-area:controls;padding:.9rem 1.1rem;border-radius:var(--radius-card);background:var(--color-night-surface)}
+  .ca-controls fieldset{min-width:0}
+  .ca-controls label{font-weight:700;font-size:.95rem}
+  .ca-move{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 .9rem}
+  .ca-move p{grid-column:1/-1;display:flex;justify-content:space-between;gap:1rem}
+  .ca-move output{font-weight:800;color:var(--color-amber);font-variant-numeric:tabular-nums}
+  .ca-controls input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--color-coral);color-scheme:dark;cursor:pointer}
+  .ca-controls button,.ca-controls select{min-height:44px;padding:.4rem .95rem;border:1px solid #7c7ca6;border-radius:99px;background:var(--color-night-elevated);color:var(--color-night-text);color-scheme:dark;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+  .ca-controls button:hover,.ca-controls select:hover{border-color:var(--color-amber)}
+  .ca-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem;margin-top:.5rem}
+  .ca-more label{display:flex;align-items:center;gap:.6rem;min-height:44px}
+  .ca-more input{flex:none;width:22px;height:22px;accent-color:var(--color-coral);color-scheme:dark;cursor:pointer}
+  .ca-more div{display:flex;gap:.6rem}
+  .ca-nojs{margin-top:.5rem;font-size:.9rem;color:var(--color-night-dim)}
+
+  @media(max-width:640px){
+    .ca-demo{--ca-hour:2.7rem;grid-template-columns:minmax(0,1fr);grid-template-areas:"ring" "agenda" "card" "controls";grid-template-rows:none;gap:.75rem}
+    .ca-ring{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.9rem;padding:0;width:100%;min-height:3.6rem}
+    .ca-ring .ca-source{display:none}
+    .ca-ring>div{display:contents}
+    .ca-time{margin:0;font-size:2.5rem}
+    .ca-note,.ca-was{margin:0;min-height:0;line-height:1.3}
+    .ca-note{font-size:.88rem}
+    .ca-was{font-size:1.05rem}
+    .ca-card{min-height:6.2rem}
+    .ca-move{grid-template-columns:1fr 1fr;gap:0 .6rem}
+    .ca-move input{grid-column:1/-1;grid-row:2}
+    .ca-more label{width:100%}
+    .ca-more select{margin-left:auto}
+    .ca-more div{width:100%}
+    .ca-more button{flex:1 1 auto;white-space:nowrap}
+  }
+  @media(max-width:359px){
+    .ca-agenda{--gutter:2.5rem;font-size:.72rem}
+    .ca-event{padding-inline:.3rem}
+    .ca-event em{font-size:.66rem}
+    .ca-ring{min-height:4.6rem}
+  }
+</style>
+
+<div class="ca-demo" data-tool="calendar-alarm" role="group" aria-label="Move a meeting and see the alarm follow">
+  <div class="ca-sheet">
+    <p class="ca-source"><img {...calendarIcon} alt="Google Calendar app icon" />Google Calendar<small>Thursday</small></p>
+    <div data-agenda set:html={renderAgenda([day], 7, 12)} />
+  </div>
+  <div class="ca-ring">
+    <p class="ca-source"><Image src={icon} alt="WakeSharp app icon" width={28} height={28} densities={[1, 2, 3]} format="webp" loading="eager" />WakeSharp</p>
+    <div data-ring set:html={renderTime(alarm, was)} />
+  </div>
+  <div class="ca-slot" data-card set:html={renderCard(alarm, state.lead, 'Thu')} />
+  <form class="ca-controls" autocomplete="off">
+    <fieldset disabled data-controls>
+      <legend class="sr-only">Change the morning</legend>
+      <div class="ca-move">
+        <p><label for="ca-standup">Move the standup</label><output for="ca-standup" data-at>{clock(state.standup)}</output></p>
+        <button type="button" data-step="-15">15 min earlier</button>
+        <input id="ca-standup" type="range" min="450" max="705" step="15" value={state.standup} aria-valuetext={clock(state.standup)} />
+        <button type="button" data-step="15">15 min later</button>
+      </div>
+      <div class="ca-more">
+        <label>Wake me before <select data-lead>{LEADS.map((lead) => <option value={lead} selected={lead === state.lead}>{lead} min</option>)}</select></label>
+        <label><input type="checkbox" data-still />Nothing scheduled? Still wake me at 7:30 AM</label>
+        <div><button type="button" data-clear>Clear the morning</button><button type="button" data-replay>Replay</button></div>
+      </div>
+    </fieldset>
+    <noscript><p class="ca-nojs">Moving the meeting needs JavaScript.</p></noscript>
+    <p class="sr-only" role="status" data-status></p>
+  </form>
+</div>
+
+<script>
+  import { MOVED_TO, WAS_AT, demoMorning, demoStart } from '../data/calendar-alarm';
+  import { alarmText, clock, renderAgenda, renderCard, renderTime } from '../lib/calendar-alarm';
+  import { trackWebsite } from '../scripts/website-analytics';
+
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-tool="calendar-alarm"]')) {
+    const $ = <T extends HTMLElement>(selector: string) => demo.querySelector<T>(selector)!;
+    const controls = $<HTMLFieldSetElement>('[data-controls]');
+    const standup = $<HTMLInputElement>('#ca-standup');
+    const lead = $<HTMLSelectElement>('[data-lead]');
+    const still = $<HTMLInputElement>('[data-still]');
+    const clear = $<HTMLButtonElement>('[data-clear]');
+    const clearLabel = clear.textContent;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+    let state = demoStart(MOVED_TO);
+    let used = false;
+
+    function draw() {
+      const { day, alarm, was } = demoMorning(state);
+      $('[data-agenda]').innerHTML = renderAgenda([day], 7, 12);
+      $('[data-ring]').innerHTML = renderTime(alarm, was);
+      $('[data-card]').innerHTML = renderCard(alarm, state.lead, 'Thu');
+      standup.value = String(state.standup);
+      $('[data-at]').textContent = clock(state.standup);
+      standup.setAttribute('aria-valuetext', clock(state.standup));
+      lead.value = String(state.lead);
+      still.checked = state.stillWake;
+      clear.textContent = state.cleared ? 'Put the events back' : clearLabel;
+      return alarm;
+    }
+    const say = () => { $('[data-status]').textContent = alarmText(demoMorning(state).alarm, state.lead); };
+
+    /* ---- The move from 9:00 to 8:00 ---- */
+
+    let playing = false, timer = 0, frame = 0;
+    function play() {
+      cancel();
+      playing = true;
+      state = demoStart(WAS_AT);
+      draw();
+      timer = window.setTimeout(() => {
+        if (calm.matches) return finish();
+        let begun = 0;
+        const slide = (now: number) => {
+          begun ||= now;
+          const t = Math.min(1, (now - begun) / 1000);
+          const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+          if (t === 1) return finish();
+          state.standup = Math.round(WAS_AT + (MOVED_TO - WAS_AT) * eased);
+          draw();
+          frame = requestAnimationFrame(slide);
+        };
+        frame = requestAnimationFrame(slide);
+      }, 1100);
+    }
+    function cancel() { clearTimeout(timer); cancelAnimationFrame(frame); }
+    /** The end of the move, also when a control is touched halfway. */
+    function finish() {
+      if (!playing) return;
+      cancel();
+      playing = false;
+      state.standup = MOVED_TO;
+      draw();
+      if (used) say();
+    }
+
+    /* ---- The controls ---- */
+
+    function change(next: Partial<typeof state>, announce = true) {
+      start();
+      state = { ...state, ...next };
+      draw();
+      if (announce) say();
+    }
+    function start() {
+      seen.disconnect();
+      finish();
+      if (used) return;
+      used = true;
+      trackWebsite('website_tool_started', { tool: 'calendar-alarm' });
+      trackWebsite('website_tool_completed', { tool: 'calendar-alarm' });
+    }
+    /** Moving the standup also brings a cleared morning back. */
+    const move = (to: number, announce: boolean) => change({ standup: Math.min(Number(standup.max), Math.max(Number(standup.min), to)), cleared: false }, announce);
+
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      seen.disconnect();
+      play();
+    }, { threshold: 0.6 });
+
+    controls.addEventListener('pointerdown', finish);
+    standup.addEventListener('input', () => move(Number(standup.value), false));
+    standup.addEventListener('change', say);
+    for (const button of demo.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => { start(); move(state.standup + Number(button.dataset.step), true); });
+    }
+    lead.addEventListener('change', () => change({ lead: Number(lead.value) }));
+    still.addEventListener('change', () => change({ stillWake: still.checked }));
+    clear.addEventListener('click', () => change({ cleared: !state.cleared }));
+    $('[data-replay]').addEventListener('click', () => { start(); play(); });
+    $<HTMLFormElement>('form').addEventListener('submit', (event) => event.preventDefault());
+
+    controls.disabled = false;
+    if (!calm.matches) seen.observe($('[data-agenda]'));
+  }
+</script>
