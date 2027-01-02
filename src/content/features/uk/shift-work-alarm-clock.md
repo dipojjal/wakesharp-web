@@ -7,8 +7,8 @@ lang: "uk"
 translationOf: "shift-work-alarm-clock"
 order: 7
 missions: []
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/en/rotation.webp"
 screenshotAlt: "Змінний графік і календар"
 ---

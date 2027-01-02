@@ -23,7 +23,7 @@ Here are the seven causes that account for most missed alarms, roughly in the or
 
 **Quick fixes, in the order to try them:**
 
-1. Raise the alarm volume in Settings > Sounds & Haptics: on iOS 27, turn off Match Ringtone Volume under Alarms and Timers and raise that slider; on iOS 26, raise the slider under Ringtone and Alerts. Then turn off Change with Buttons.
+1. [Raise the alarm volume](/blog/iphone-alarm-volume-too-low) in Settings > Sounds & Haptics: on iOS 27, turn off Match Ringtone Volume under Alarms and Timers and raise that slider; on iOS 26, raise the slider under Ringtone and Alerts. Then turn off Change with Buttons.
 2. Open the alarm in the Clock app and make sure its Sound is not set to None.
 3. Turn off Attention Aware Features in Settings > Face ID & Passcode.
 4. Check the alarm is switched on and repeats on the days you expect.

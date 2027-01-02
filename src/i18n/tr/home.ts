@@ -8,7 +8,7 @@ export const home = {
       "accent": "görevli",
       "post": "çalar saat"
     },
-    "lede": "Alarmınız çaldığında WakeSharp size bitirmeniz gereken bir görev verir: bir nesneyi bulup tarayın, iPhone’unuzun kamerasıyla sayılan squat ya da şınav yapın, biraz yürüyün veya birkaç matematik problemi çözün. Ertelerseniz, görev bitene kadar bir dakika içinde yeniden çalar.",
+    "lede": "Alarmınız çaldığında WakeSharp size bitirmeniz gereken bir görev verir: bir nesneyi bulup tarayın, telefonunuzun kamerasıyla sayılan squat ya da şınav yapın, biraz yürüyün veya birkaç matematik problemi çözün. Ertelerseniz, görev bitene kadar bir dakika içinde yeniden çalar.",
     "phoneAlt": "Sıradaki alarm ve sabah özeti"
   },
   "mission": {
@@ -18,7 +18,7 @@ export const home = {
       "accent": "yataktan kaldıran",
       "post": " görevler"
     },
-    "lede": "Aşağıdaki görevlerden birini seç veya en fazla dördünü sıraya koy. Bu liste iPhone 2.30 seçimidir; Google Play’de 2.9 sürümü var, bu yüzden Squat ve Şınav şimdilik yalnızca iPhone’da. Kamera, hareket ve ses görevleri ilgili izinleri ve desteklenen donanımı gerektirir.",
+    "lede": "Aşağıdaki görevlerden birini seç veya en fazla dördünü sıraya koy. Liste iPhone’da ve Android’de aynıdır. Kamera, hareket ve ses görevleri ilgili izinleri ve desteklenen donanımı gerektirir.",
     "missions": [
       {
         "name": "Matematik Problemleri",
@@ -94,13 +94,13 @@ export const home = {
       },
       {
         "name": "Squat",
-        "kind": "Hareket · iPhone",
+        "kind": "Hareket",
         "body": "Cihaz üzerinde kamera takibiyle squat yap.",
         "id": "squats"
       },
       {
         "name": "Şınav",
-        "kind": "Hareket · iPhone",
+        "kind": "Hareket",
         "body": "Yerdeki telefonunuzun üzerinde şınav çekin, kamera saysın.",
         "id": "push_ups"
       },
@@ -140,7 +140,7 @@ export const home = {
     "cards": [
       {
         "title": "Grup alarmı",
-        "body": "Artı düğmesinden bir grup alarmı oluşturun ve davet bağlantısını gönderin. İlk arkadaşınız katıldığında açılır ve her sabah kimin kalktığını, kimin ertelediğini ve kimin hâlâ uyuduğunu gösterir. Bir WakeSharp hesabı gerektirir; böylece arkadaşlarınız kalktığınızı görebilir. Şimdilik iPhone’da: Google Play’in 2.9 sürümünde yok."
+        "body": "Artı düğmesinden bir grup alarmı oluşturun ve davet bağlantısını gönderin. İlk arkadaşınız katıldığında açılır ve her sabah kimin kalktığını, kimin ertelediğini ve kimin hâlâ uyuduğunu gösterir. Bir WakeSharp hesabı gerektirir; böylece arkadaşlarınız kalktığınızı görebilir. iPhone’da ve Android’de çalışır."
       }
     ],
     "note": "Davet bir bağlantıdır. Onu açan telefon gruba katılır, sonra alarmı tek dokunuşla kurar."
@@ -151,7 +151,7 @@ export const home = {
       "accent": "İki telefonda da.",
       "post": ""
     },
-    "lede": "WakeSharp Google Play’de de var; oradaki güncel sürüm 2.9. Alarm ses kanalı, izinler ve pil ayarları iPhone’dan farklıdır ve bu sayfada adı geçen daha yeni iPhone özelliklerini içermez. Bu görüntüler iPhone ve Apple Watch’a aittir, Android veya Wear OS’a değil. Platformundaki görevleri ve ayarları yüklü uygulamadan kontrol et. WakeSharp, iPhone’da {ios}, Android’de {android} gerektirir. Saat uygulamaları watchOS 26 veya Wear OS 3 gerektirir.",
+    "lede": "WakeSharp Google Play’de de var; aynı görevler, grup alarmları ve 30 saniyelik tekrar orada da bulunur. Alarm ses kanalı, izinler ve pil ayarları iPhone’dan farklıdır. Bu görüntüler iPhone ve Apple Watch’a aittir, Android veya Wear OS’a değil. Platformundaki görevleri ve ayarları yüklü uygulamadan kontrol et. WakeSharp, iPhone’da {ios}, Android’de {android} gerektirir. Saat uygulamaları watchOS 26 veya Wear OS 3 gerektirir.",
     "watch": "iPhone’da Apple Watch üzerindeki “Kalktım” düğmesi telefon alarmını bir dakika erteler. Tekrarları durdurmak için görevi iPhone’da tamamla. Saat şarj edilmiş, bağlı ve ayarlanmış olmalıdır.",
     "account": "Grup alarmları dışında WakeSharp hesabı gerekmez. Apple veya Google ile isteğe bağlı giriş; alarmları, geçmişi, tercihleri ve küçük fotoğraf hedefi ön izlemelerini yedekler. Fotoğraf eşleştirme ve takvim işlemleri cihazda yapılır. Takvim etkinliklerinin içeriği cihazda kalır. Ayrıntılar gizlilik politikasındadır."
   },
@@ -207,7 +207,7 @@ export const home = {
         "Vardiya rotasyonları, profiller ve ihtiyacınız kadar alarm",
         "Güvenilirlik kontrolü ve tüm alarm sesleri",
         "Tüm Lark sahneleri, alarm duvar kâğıtları ve kutlamalar",
-        "iPhone’da grup alarmları ve her iki bilek için saat uygulaması",
+        "Grup alarmları ve her iki bilek için saat uygulaması",
         "Reklam yok"
       ]
     },
@@ -231,11 +231,11 @@ export const home = {
       },
       {
         "q": "Sabah 6’da matematik yapmak zorunda mıyım?",
-        "a": "Aşağıdaki görevlerden birini seç veya en fazla dördünü sıraya koy. Bu liste iPhone 2.30 seçimidir; Google Play’de 2.9 sürümü var, bu yüzden Squat ve Şınav şimdilik yalnızca iPhone’da. Kamera, hareket ve ses görevleri ilgili izinleri ve desteklenen donanımı gerektirir."
+        "a": "Aşağıdaki görevlerden birini seç veya en fazla dördünü sıraya koy. Liste iPhone’da ve Android’de aynıdır. Kamera, hareket ve ses görevleri ilgili izinleri ve desteklenen donanımı gerektirir."
       },
       {
         "q": "Görevi atlatıp hile yapabilir miyim?",
-        "a": "iPhone’da durdur ya da ertele, görevin bitene kadar 30 saniye içinde yeniden çalar. Google Play’in 2.9 sürümü bir dakika sonra yeniden çalar, en fazla bir saat boyunca. Telefonun kendi kontrolleri çalışmaya devam eder. Karanlık bir oda ya da reddedilmiş bir izin de asla daha kolay bir görev koymaz: uygulama seni uyarır ya da izni yeniden ister."
+        "a": "Durdur ya da ertele, görevin bitene kadar 30 saniye içinde yeniden çalar. Telefonun kendi kontrolleri çalışmaya devam eder. Karanlık bir oda ya da reddedilmiş bir izin de asla daha kolay bir görev koymaz: uygulama seni uyarır ya da izni yeniden ister."
       },
       {
         "q": "Kamera ne işe yarıyor?",

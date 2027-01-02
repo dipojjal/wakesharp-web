@@ -8,7 +8,7 @@ import { shell as en } from '../en/shell';
  * homepage targets ("ağır uyuyanlar için alarm saati").
  */
 export const shell = {
-  siteDescription: "WakeSharp; matematik, kamera, yürüyüş ve egzersiz görevleri, grup ve takvim alarmları ve günlük puanla yüksek sesli bir alarm saati. 2.30 App Store’da.",
+  siteDescription: "WakeSharp; matematik, kamera, yürüyüş ve egzersiz görevleri, grup ve takvim alarmları ve günlük puanla yüksek sesli alarm saati. iPhone ve Android için.",
   tagline: `Uyanın, hem de zinde. Sadece uyanık değil.`,
   requirements: { ios: `iOS 26 veya üzeri`, android: `Android 8.0 veya üzeri` },
   ogImageAlt: `WakeSharp - uyanın, hem de zinde; sadece uyanık değil.`,
@@ -58,7 +58,7 @@ export const shell = {
    * does not ship in (StoreButtons reads SITE.appLanguages). The app ships in
    * Turkish, so Turkish pages never show it, but every catalog carries the key.
    */
-  appLanguageNote: `WakeSharp uygulaması İngilizce, İspanyolca, Rusça, Türkçe, Almanca, Fransızca ve Arapça olarak kullanılabilir.`,
+  appLanguageNote: `WakeSharp uygulaması iPhone’da 45 dilde kullanılabilir. Android’de İngilizce, İspanyolca, Rusça, Türkçe, Almanca, Fransızca ve Arapça olarak sunulur.`,
 
   /**
    * The "As seen on" badge (src/components/PressBadge.astro): the literal

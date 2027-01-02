@@ -7,8 +7,8 @@ lang: "hi"
 translationOf: "photo-alarm-clock"
 order: 4
 missions: ["photo_proof", "fetch", "face_check", "fruit_slash"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/en/missions.webp"
 screenshotAlt: "उपलब्ध अलार्म मिशन"
 ---

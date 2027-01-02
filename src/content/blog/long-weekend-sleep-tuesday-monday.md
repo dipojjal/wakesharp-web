@@ -3,7 +3,7 @@ title: "The Long-Weekend Effect: Why Tuesday Feels Like Double Monday"
 seoTitle: "Long Weekend Sleep Schedule: Why Tuesday Feels Like Monday"
 description: "Three days of drift is a small self-inflicted time zone shift. A recovery plan for today, tonight and tomorrow, before the short week starts."
 pubDate: 2026-09-07T08:00:00-04:00
-updatedDate: 2026-11-13T12:00:00-05:00
+updatedDate: 2027-01-01T12:00:00-05:00
 reviewedBy: founder
 reviewedDate: 2026-09-24T12:00:00-04:00
 heroImage: ../../assets/blog/long-weekend-sleep-tuesday-monday/hero.jpg
@@ -83,7 +83,7 @@ And then Wednesday, which nobody plans for. Wednesday often feels worse than Tue
 
 The hard part of all this is not the plan. It is 6:32 tomorrow morning, when the plan is abstract and forty more minutes is concrete.
 
-That is a commitment problem, not an information problem, so a commitment device is a reasonable answer. WakeSharp has **group alarms** (on iPhone for now): you agree a wake time with a friend, send them the invite link, and everyone’s alarm rings at the same time on their own phone. The group sees who is up, who snoozed and who is still asleep, so the witness is built in. Not whether you slept well, not whether you dismissed something at 6:31 and rolled over. Whether you did the thing.
+That is a commitment problem, not an information problem, so a commitment device is a reasonable answer. WakeSharp has **group alarms**: you agree a wake time with a friend, send them the invite link, and everyone’s alarm rings at the same time on their own phone. The group sees who is up, who snoozed and who is still asleep, so the witness is built in. Not whether you slept well, not whether you dismissed something at 6:31 and rolled over. Whether you did the thing.
 
 Tomorrow is the right day for one, because tomorrow is the day with the biggest gap between what you intend tonight and what you will want at 6:32. Invite someone who is in the same short-week hole. Agree on a time. That is the whole setup.
 

@@ -1,28 +1,32 @@
 /**
  * Public product facts: which release each store serves and which missions
- * the site may name. Checked 2026-11-07 against the stores and the app repo.
+ * the site may name. Checked 2027-01-01 against the stores and the app repo.
  *
- * The App Store serves 2.30 (itunes.apple.com/lookup?id=6801198703, released
- * 2026-11-04; app repo 4036424b7). 2.26 to 2.30 kept what the site describes:
- * the mission catalog (WSGames GameCatalog.json) is the same in 2.25's build
- * and 2.30's, and the claims-matrix rows the copy rests on have not changed
- * since 2026-10-22. What they added (the iPad from 2.29, iPhone Duo in 2.30) is
- * not named on the site. Google Play still serves 2.9: nothing later was ever
- * uploaded (app repo, Docs/PLAY-STORE-METADATA.md), so the site names both
- * versions and marks what 2.9 lacks as iPhone. Squats is public since the server
- * unlock of 2026-10-14 and the 2.21 builds (DeviceValidation.squatsReleased,
- * ReferralReward.missionLockInEffect = false); Push-ups shipped in 2.18 with
- * no gate. The warm-up games have no entry point in the app since iOS 2.23,
- * so they are not offered. Retired serial_sevens resolves to math_sprint.
+ * The App Store serves 2.40 (itunes.apple.com/lookup?id=6801198703, released
+ * 2026-12-31) and Google Play serves 2.24 (versionCode 25, updated 2026-12-30).
+ * Android 2.24 has every mission the site names (GameRegistry.kt,
+ * DeviceValidation.SQUATS_RELEASED), up to four in a sequence
+ * (MissionSequence.MAXIMUM), group alarms (GroupAlarmFeature.SHOWS_PANEL_ROW; since 2.20),
+ * the 30-second repeat (WakeContract.RE_RING_SECONDS) and the Loud sound
+ * category (ToneCategory.LOUD). So nothing on the site is marked iPhone-only any
+ * more except what really differs: AlarmKit, weather, and the app's languages
+ * (SITE.appLanguages and SITE.iosAppLanguages in src/config/site.ts).
+ *
+ * The version numbers appear in copy only through this record: ReleaseNotice
+ * fills {iosVersion} and {androidVersion}, and /press and /compare read it. A
+ * new release is this one edit plus `npm run features:build`.
+ *
+ * The warm-up games have no entry point in the app since iOS 2.23, so they are
+ * not offered. Retired serial_sevens resolves to math_sprint.
  */
 export const RELEASE = {
   /** The newest public release, the one the copy describes. */
-  version: '2.30',
+  version: '2.40',
   status: 'live',
-  publicIOS: '2.30',
-  /** Play production, fully rolled out since 2026-09-11; its upload key was lost on 2026-09-23. */
-  publicAndroid: '2.9',
-  checked: '2026-11-07',
+  publicIOS: '2.40',
+  /** Play production. */
+  publicAndroid: '2.24',
+  checked: '2027-01-01',
 } as const;
 const definitions = [
   ['math_sprint', 'mind', 'math-alarm-clock', '2.14'],
@@ -44,8 +48,6 @@ const definitions = [
 ] as const;
 /** `since` is the first public iPhone release that offered the mission to every subscriber. */
 export const MISSIONS = definitions.map(([id, group, feature, since]) => ({ id, group, feature, public: true, since, platform: 'ios' } as const));
-/** Missions Google Play's current release (2.9) does not have: say "iPhone" beside them. */
-export const IPHONE_ONLY_MISSIONS = ['squats', 'push_ups'] as const;
 export const HIDDEN_MISSIONS = [
   { id: 'serial_sevens', public: false, reason: 'retired; migrated to math_sprint' },
 ] as const;

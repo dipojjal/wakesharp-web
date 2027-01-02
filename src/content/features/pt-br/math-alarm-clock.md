@@ -7,13 +7,13 @@ lang: "pt-BR"
 translationOf: "math-alarm-clock"
 order: 2
 missions: ["math_sprint"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/en/missions.webp"
 screenshotAlt: "Missões disponíveis"
 ---
 
-Escolha uma missão abaixo ou coloque até quatro em sequência. Esta é a seleção do iPhone 2.30; o Google Play tem a versão 2.9, então Squats (agachamentos) e Push-ups (flexões) por enquanto são só para iPhone. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes.
+Escolha uma missão abaixo ou coloque até quatro em sequência. A lista é a mesma no iPhone e no Android. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes.
 
 ## Como usar
 
@@ -23,4 +23,4 @@ Escolha uma missão abaixo ou coloque até quatro em sequência. Esta é a sele�
 
 ## O que conferir
 
-No iPhone, pare ou adie o alarme e ele toca de novo em até 30 segundos, até a missão ser concluída. A versão 2.9 do Google Play toca de novo um minuto depois, por até uma hora. Os controles do telefone continuam funcionando.
+Pare ou adie o alarme e ele toca de novo em até 30 segundos, até a missão ser concluída. Os controles do telefone continuam funcionando.

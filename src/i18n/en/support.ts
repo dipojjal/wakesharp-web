@@ -51,10 +51,10 @@ export const support = {
   "missions": {
     "heading": "Missions and snoozing",
     "items": [
-      "Choose from the missions below, or put up to four in a sequence. This is the iPhone 2.30 selection; Google Play has version 2.9, so Squats and Push-ups are iPhone-only for now. Camera, movement and voice missions need their corresponding permissions and supported hardware.",
+      "Choose from the missions below, or put up to four in a sequence. The list is the same on iPhone and Android. Camera, movement and voice missions need their corresponding permissions and supported hardware.",
       "Choose a target such as a bottle, mug or sink. When the alarm rings, point the camera at that object. The green match confirmation tells you when WakeSharp has recognised it. Object recognition runs on your phone.",
       "**A dark room or a refused permission never swaps in an easier mission.** WakeSharp warns you, or asks for the permission back. Only a real fault, such as a phone with no camera or no step counter, hands the morning over to Math Problems, so you are not left with an alarm you cannot finish.",
-      "On iPhone, stop it or snooze it and it rings again within 30 seconds, until your mission is done. Google Play’s version 2.9 rings again a minute later, for up to an hour. Your phone’s own controls still work."
+      "Stop it or snooze it and it rings again within 30 seconds, until your mission is done. Your phone’s own controls still work."
     ]
   },
   "smartAlarms": {
@@ -64,7 +64,7 @@ export const support = {
   },
   "groups": {
     "heading": "Group alarms",
-    "body": "A group alarm rings at the same time on every member's phone, and the group can see who is up, who snoozed and who is still asleep. Create one from the plus button on Home, give it a name and your own name, then share the invite link; the alarm switches on when the first friend joins. Group alarms need a WakeSharp account, so your friends can see you are up, and they are on iPhone for now: Google Play's version 2.9 does not have them. What the group sees is described in the [Privacy Policy](privacy)."
+    "body": "A group alarm rings at the same time on every member's phone, and the group can see who is up, who snoozed and who is still asleep. Create one from the plus button on Home, give it a name and your own name, then share the invite link; the alarm switches on when the first friend joins. Group alarms need a WakeSharp account, so your friends can see you are up. They work on iPhone and Android. What the group sees is described in the [Privacy Policy](privacy)."
   },
   "sharpness": {
     "heading": "The Sharpness Score",
@@ -85,10 +85,11 @@ export const support = {
   "purchases": {
     "heading": "Purchases and WakeSharp Unlimited",
     "items": [
-      "**WakeSharp Unlimited** is the whole app: every wake-up mission, your full Sharpness history, calendar alarms, group alarms on iPhone, shift rotations and profiles, and every Lark scene and wallpaper. New subscribers can start with a **{trialDays}-day free trial** of the yearly plan, then {annual} a year, or choose the monthly plan at {monthly} a month, which has no trial. WakeSharp shows no ads.",
+      "**WakeSharp Unlimited** is the whole app: every wake-up mission, your full Sharpness history, calendar alarms, group alarms, shift rotations and profiles, and every Lark scene and wallpaper. New subscribers can start with a **{trialDays}-day free trial** of the yearly plan, then {annual} a year, or choose the monthly plan at {monthly} a month, which has no trial. WakeSharp shows no ads.",
       "**Lifetime** was a one-time purchase, and it stays valid for everyone who bought it: it never renews, and there is nothing to cancel.",
       "**Restoring a purchase:** open the paywall and tap _Restore_. Make sure you are signed in with the same Apple or Google account you bought with.",
       "**Cancelling:** [App Store subscriptions](apple-subs) or [Google Play subscriptions](google-subs), any time, including during the free trial. Deleting the app does not cancel a subscription.",
+      "**When access ends:** your alarms stop ringing when your subscription or free trial ends. The app warns you on its Home screen, and by notification if you allow notifications. Subscribe again and every repeating alarm comes back exactly as you set it. If you are subscribed and your alarms stopped, open the app once while you are online so it can check your subscription.",
       "**Refunds** are handled by Apple or Google, not by us, but email me if something went wrong and I will help where I can."
     ]
   },

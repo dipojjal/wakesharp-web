@@ -1,19 +1,19 @@
 ---
 title: "大きな音のアラーム"
 seoTitle: "大きな音のアラーム"
-description: "iPhoneではLoudカテゴリから音を選び、使う前に端末の音量とアラーム権限を確認しましょう。"
-lede: "iPhoneではLoudカテゴリから音を選び、使う前に端末の音量とアラーム権限を確認しましょう。"
+description: "Loudカテゴリから音を選び、使う前に端末の音量とアラーム権限を確認しましょう。"
+lede: "Loudカテゴリから音を選び、使う前に端末の音量とアラーム権限を確認しましょう。"
 lang: "ja"
 translationOf: "loud-alarm-clock"
 order: 0
 missions: []
-updatedDate: "2026-11-13"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/en/tones.webp"
 screenshotAlt: "Loudカテゴリとアラーム音"
 ---
 
-iPhoneでは、Loudはアラームの音を選ぶ画面にあるカテゴリです。音を試聴し、そのアラームに使うものを保存します。利用可能なミッションと自由に組み合わせられます。Google Playのバージョン2.9にはまだLoudカテゴリがないため、Androidでは利用できる音を試聴し、いちばん気づきやすいものを選んでください。
+Loudは、iPhoneでもAndroidでも、アラームの音を選ぶ画面にあるカテゴリです。音を試聴し、そのアラームに使うものを保存します。利用可能なミッションと自由に組み合わせられます。
 
 ## 使い方
 

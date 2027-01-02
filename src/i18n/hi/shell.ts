@@ -6,7 +6,7 @@ import { shell as en } from '../en/shell';
  * site.ts से आते हैं, वे यहाँ अनुवाद के रूप में लिखे गए हैं।
  */
 export const shell = {
-  siteDescription: "WakeSharp एक तेज़ आवाज़ वाला अलार्म है, जिसमें गणित, कैमरा, चलने और कसरत के मिशन, ग्रुप अलार्म, कैलेंडर अलार्म और रोज़ का स्कोर हैं। संस्करण 2.30 App Store पर है।",
+  siteDescription: "WakeSharp एक तेज़ आवाज़ वाला अलार्म है, जिसमें गणित, कैमरा, चलने और कसरत के मिशन, ग्रुप अलार्म, कैलेंडर अलार्म और रोज़ का स्कोर हैं। iPhone और Android पर।",
   tagline: `चुस्त उठें। सिर्फ़ जागे हुए नहीं।`,
   requirements: { ios: `iOS 26 या नया`, android: `Android 8.0 या नया` },
   ogImageAlt: `WakeSharp - चुस्त उठें, सिर्फ़ जागे हुए नहीं।`,
@@ -57,7 +57,7 @@ export const shell = {
    * नहीं है (StoreButtons, SITE.appLanguages पढ़ता है), ताकि साइट कभी यह न जताए
    * कि ऐप, मसलन, हिंदी में है। भाषाओं के नाम इसी भाषा में लिखें।
    */
-  appLanguageNote: `WakeSharp ऐप अंग्रेज़ी, स्पैनिश, रूसी, तुर्की, जर्मन, फ़्रेंच और अरबी में उपलब्ध है।`,
+  appLanguageNote: `iPhone पर WakeSharp ऐप हिंदी समेत 45 भाषाओं में उपलब्ध है। Android पर यह अंग्रेज़ी, स्पैनिश, रूसी, तुर्की, जर्मन, फ़्रेंच और अरबी में है।`,
 
   /**
    * "As seen on" बैज (src/components/PressBadge.astro)। लेबल "As seen on" का

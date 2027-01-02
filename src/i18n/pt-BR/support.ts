@@ -52,10 +52,10 @@ export const support = {
   "missions": {
     "heading": "Missões e soneca",
     "items": [
-      "Escolha uma missão abaixo ou coloque até quatro em sequência. Esta é a seleção do iPhone 2.30; o Google Play tem a versão 2.9, então Squats (agachamentos) e Push-ups (flexões) por enquanto são só para iPhone. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes.",
+      "Escolha uma missão abaixo ou coloque até quatro em sequência. A lista é a mesma no iPhone e no Android. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes.",
       "Escolha um alvo, como garrafa, caneca ou pia. Quando o alarme tocar, aponte a câmera para ele. A confirmação verde indica que o WakeSharp reconheceu o objeto. O reconhecimento acontece no telefone.",
       "**Um quarto escuro ou uma permissão recusada nunca troca a missão por uma mais fácil.** O WakeSharp avisa você, ou pede a permissão de novo. Só uma falha real, como um celular sem câmera ou sem contador de passos, entrega a manhã ao Math Problems, para você não ficar com um alarme que não consegue concluir.",
-      "No iPhone, pare ou adie o alarme e ele toca de novo em até 30 segundos, até a missão ser concluída. A versão 2.9 do Google Play toca de novo um minuto depois, por até uma hora. Os controles do telefone continuam funcionando."
+      "Pare ou adie o alarme e ele toca de novo em até 30 segundos, até a missão ser concluída. Os controles do telefone continuam funcionando."
     ]
   },
   "smartAlarms": {
@@ -65,7 +65,7 @@ export const support = {
   },
   "groups": {
     "heading": "Group alarms (alarmes de grupo)",
-    "body": "Um alarme de grupo toca na mesma hora no celular de cada membro, e o grupo vê quem levantou, quem adiou e quem ainda está dormindo. Crie um pelo botão de mais na tela inicial, dê um nome a ele e informe o seu, depois compartilhe o link de convite; o alarme é ativado quando o primeiro amigo entra. Os alarmes de grupo precisam de uma conta no WakeSharp, para que seus amigos vejam que você levantou, e por enquanto são só para iPhone: a versão 2.9 do Google Play não tem esse recurso. O que o grupo vê está descrito na [Política de Privacidade](privacy)."
+    "body": "Um alarme de grupo toca na mesma hora no celular de cada membro, e o grupo vê quem levantou, quem adiou e quem ainda está dormindo. Crie um pelo botão de mais na tela inicial, dê um nome a ele e informe o seu, depois compartilhe o link de convite; o alarme é ativado quando o primeiro amigo entra. Os alarmes de grupo precisam de uma conta no WakeSharp, para que seus amigos vejam que você levantou, e funcionam no iPhone e no Android. O que o grupo vê está descrito na [Política de Privacidade](privacy)."
   },
   "sharpness": {
     "heading": "O Sharpness Score",
@@ -86,10 +86,11 @@ export const support = {
   "purchases": {
     "heading": "Compras e WakeSharp Unlimited",
     "items": [
-      "**WakeSharp Unlimited** é o app inteiro: todas as missões de despertar, seu histórico completo de Sharpness, os alarmes de calendário, os alarmes de grupo no iPhone, as escalas de turno e os perfis, e todas as cenas do Lark (a cotovia mascote) e todos os papéis de parede. Novos assinantes podem começar com **{trialDays} dias de teste grátis** do plano anual, depois {annual} por ano, ou escolher o plano mensal de {monthly} por mês, que não tem teste. O WakeSharp não mostra anúncios.",
+      "**WakeSharp Unlimited** é o app inteiro: todas as missões de despertar, seu histórico completo de Sharpness, os alarmes de calendário, os alarmes de grupo, as escalas de turno e os perfis, e todas as cenas do Lark (a cotovia mascote) e todos os papéis de parede. Novos assinantes podem começar com **{trialDays} dias de teste grátis** do plano anual, depois {annual} por ano, ou escolher o plano mensal de {monthly} por mês, que não tem teste. O WakeSharp não mostra anúncios.",
       "**Lifetime** (vitalício) foi uma compra única, e continua válido para todos que o compraram: nunca renova, e não há nada para cancelar.",
       "**Para restaurar uma compra:** abra a tela de assinatura e toque em _Restore_ (restaurar). Confira se você está com a mesma conta Apple ou Google usada na compra.",
       "**Para cancelar:** [assinaturas da App Store](apple-subs) ou [assinaturas do Google Play](google-subs), a qualquer momento, inclusive durante o teste grátis. Excluir o app não cancela uma assinatura.",
+      "**Quando o acesso termina:** seus alarmes param de tocar quando a assinatura ou o teste grátis termina. O app avisa na tela inicial, e por notificação se você permitir. Assine de novo e cada alarme repetido volta exatamente como você o configurou. Se você tem uma assinatura ativa e os alarmes pararam, abra o app uma vez com conexão à internet para que ele verifique a assinatura.",
       "**Reembolsos** são tratados pela Apple ou pelo Google, não por nós, mas me escreva se algo deu errado e eu ajudo no que puder."
     ]
   },

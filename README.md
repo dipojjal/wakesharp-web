@@ -116,23 +116,23 @@ WAKESHARP_DESIGN_DIR=../WakeSharp/Design npm run assets:store
 Both apps are live: Google Play since 2026-08-18, the App Store since 2026-08-22, both
 as *WakeSharp: Math Alarm Clock* from KineticBit Inc.
 
-The two stores serve **different versions**, and the site says so. Checked
-2026-11-07: the App Store serves **2.30** (released 2026-11-04) and Google Play
-still serves **2.9** (nothing later was ever uploaded: the Play upload key was
-lost on 2026-09-23, see the app repo's `Docs/PLAY-STORE-METADATA.md`). The
-release notices and feature pages describe 2.30 and mark what 2.9 lacks
-(Squats, Push-ups, group alarms, the 30-second repeat) as iPhone. Both versions
-live in `src/lib/product.ts` (`RELEASE`); when Android ships 2.18, set
-`publicAndroid` and drop the iPhone-only marks.
+The stores number their releases separately, and the site names both. Checked
+2027-01-01: the App Store serves **2.40** (released 2026-12-31) and Google Play
+serves **2.24** (updated 2026-12-30). Android 2.24 has the same missions, group
+alarms, 30-second repeat and Loud sounds, so nothing on the site is marked
+iPhone-only except AlarmKit, weather and the app's languages (45 on iPhone, 7 on
+Android).
 
-The App Store number is also written into the copy, so when it changes, `git grep`
-the old one: `SITE.description`, `siteDescription` in each
-`src/i18n/<locale>/shell.ts`, `releaseNotice` and `missionsIntro` in each
-`src/data/refresh/<locale>.json` (and the same sentence in the `home` and
-`support` catalogs), the `release` literal in `src/content.config.ts`, the
-Spanish, Russian and Turkish `iphone-alarm-didnt-go-off-causes` posts and
-`/compare/wakesharp-vs-alarmy`. Then run `npm run features:build`, which stamps
-`RELEASE.version` and `RELEASE.checked` on the feature pages.
+Both versions live in `src/lib/product.ts` (`RELEASE`) and nowhere else: the
+release notices fill `{iosVersion}` and `{androidVersion}` from it, and `/press`
+and `/compare/wakesharp-vs-alarmy` read it. When a store ships, change that
+record and run `npm run features:build`, which stamps `RELEASE.version` and
+`RELEASE.checked` on the feature pages. Keep version numbers out of the copy. If
+a release adds something only one platform has, say so in all 12 languages.
+
+`public/<32 hex characters>.txt` is the IndexNow key. ClicksPal holds the same key
+and pings Bing, Yandex, Naver and Seznam for every page it publishes; a page
+pushed any other way needs its own submit. Google does not use IndexNow.
 
 The "As seen on" badge (`src/config/press.ts`, `src/components/PressBadge.astro`,
 `npm run assets:press`) names the outlets that ran the 2026-10-08 launch press

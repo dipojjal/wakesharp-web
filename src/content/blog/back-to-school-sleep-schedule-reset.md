@@ -2,7 +2,7 @@
 title: "How to Fix Your Sleep Schedule in One Week"
 description: "How to fix your sleep schedule in 15-minute steps: enter your wake-up time, the one you need and a date, and get a bedtime and alarm for every day."
 pubDate: 2026-08-29T08:00:00-04:00
-updatedDate: 2026-12-31T10:00:00-05:00
+updatedDate: 2027-01-01T12:00:00-05:00
 heroImage: ../../assets/blog/back-to-school-sleep-schedule-reset/hero.jpg
 heroImageAlt: "Flat illustration of a bedroom at dawn: a school backpack and a small alarm clock in warm morning light, with the night sky receding on the left and a row of rising bars on the right suggesting a wake time shifting earlier day by day."
 category: morning-routines
@@ -131,7 +131,7 @@ Keep a sleep diary for 1 to 2 weeks before the visit: when you go to sleep, wake
 
 The plan is easy on paper. The hard part is the fourth or fifth morning, when turning the alarm off and taking the 15 minutes back is one tap away.
 
-[WakeSharp](/download) is an alarm app for iPhone and Android whose alarms can end with a mission. [Math Problems](/features/math-alarm-clock) asks for quick arithmetic. Photo Proof has you retake a photo of a spot you chose the night before, so choose one outside the bedroom. Finish seven mornings in a row and you earn the Week Strong badge. On iPhone, a group alarm rings on everyone's phone at the same time and shows who is up, which suits a household that is resetting together.
+[WakeSharp](/download) is an alarm app for iPhone and Android whose alarms can end with a mission. [Math Problems](/features/math-alarm-clock) asks for quick arithmetic. Photo Proof has you retake a photo of a spot you chose the night before, so choose one outside the bedroom. Finish seven mornings in a row and you earn the Week Strong badge. A group alarm rings on everyone's phone at the same time and shows who is up, which suits a household that is resetting together.
 
 You set each day's alarm yourself, so take the time from your plan. WakeSharp does not track sleep, and it cannot replace daylight or an earlier bedtime. No app can guarantee that you wake up: for a morning you cannot miss, set a second alarm on another device.
 

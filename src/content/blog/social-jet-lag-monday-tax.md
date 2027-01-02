@@ -76,7 +76,7 @@ That changes the tone of the advice. You are not being scolded for enjoying a we
 
 3. **Buy the morning light back.** Weekend mornings are where the advancing signal goes missing, so put it back deliberately: outside within an hour of waking, ten to twenty minutes, both days. Outdoor light on an overcast day still comfortably beats indoor lighting. Coffee on a doorstep counts.
 
-4. **If you are genuinely short, nap early and briefly.** Twenty to thirty minutes in the early afternoon repays some sleep pressure without touching your morning light exposure. A three hour lie-in moves your clock. A short nap essentially does not.
+4. **If you are genuinely short, nap early and briefly.** Twenty to thirty minutes in the early afternoon repays some sleep pressure without touching your morning light exposure. A three hour lie-in moves your clock. A short nap essentially does not. ([How long a nap should be](/blog/how-long-should-a-nap-be) has the numbers.)
 
 5. **Move the bedtime, not the wake time.** The real lever, and the hardest. Every hour reclaimed at the front of Friday and Saturday night is one you do not fight for at 6:30 on Monday. If your late nights are less about plans and more about reclaiming the day, that is [a well-documented pattern](/blog/revenge-bedtime-procrastination) with its own fixes.
 

@@ -7,13 +7,13 @@ lang: "fr"
 translationOf: "puzzle-alarm-clock"
 order: 3
 missions: ["memory_match", "sequence_recall", "colour_clash", "type_quote", "name_five", "surprise"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/fr/missions.webp"
 screenshotAlt: "Les missions de réveil disponibles"
 ---
 
-Choisissez une mission ci-dessous ou enchaînez-en jusqu’à quatre. Voici la sélection sur iPhone 2.30 ; Google Play a la version 2.9, donc Squats et Pompes sont pour l’instant réservés à l’iPhone. Les missions utilisant la caméra, le mouvement ou la voix demandent les autorisations et le matériel correspondants.
+Choisissez une mission ci-dessous ou enchaînez-en jusqu’à quatre. La sélection est la même sur iPhone et Android. Les missions utilisant la caméra, le mouvement ou la voix demandent les autorisations et le matériel correspondants.
 
 ## Comment l’utiliser
 
@@ -30,4 +30,4 @@ Choisissez une mission ci-dessous ou enchaînez-en jusqu’à quatre. Voici la s
 
 ## À vérifier
 
-Sur iPhone, arrêtez-la ou reportez-la et elle sonne de nouveau en moins de 30 secondes, jusqu’à ce que votre mission soit terminée. La version 2.9 de Google Play sonne de nouveau une minute plus tard, pendant une heure au maximum. Les commandes du téléphone restent utilisables.
+Arrêtez-la ou reportez-la et elle sonne de nouveau en moins de 30 secondes, jusqu’à ce que votre mission soit terminée. Les commandes du téléphone restent utilisables.

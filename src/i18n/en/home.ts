@@ -7,7 +7,7 @@ export const home = {
       "accent": "Mission-based",
       "post": "alarm clock that ensures you wake up"
     },
-    "lede": "When your alarm rings, WakeSharp gives you a mission to finish: hunt down an object and scan it, do squats or push-ups counted by your iPhone’s camera, walk it off, or solve a few math problems. Snooze it and it rings again within a minute, until the mission is done.",
+    "lede": "When your alarm rings, WakeSharp gives you a mission to finish: hunt down an object and scan it, do squats or push-ups counted by your phone’s camera, walk it off, or solve a few math problems. Snooze it and it rings again within a minute, until the mission is done.",
     "phoneAlt": "Your next alarm and morning overview"
   },
   "mission": {
@@ -17,7 +17,7 @@ export const home = {
       "accent": "get you up",
       "post": ""
     },
-    "lede": "Choose from the missions below, or put up to four in a sequence. This is the iPhone 2.30 selection; Google Play has version 2.9, so Squats and Push-ups are iPhone-only for now. Camera, movement and voice missions need their corresponding permissions and supported hardware.",
+    "lede": "Choose from the missions below, or put up to four in a sequence. The list is the same on iPhone and Android. Camera, movement and voice missions need their corresponding permissions and supported hardware.",
     "missions": [
       {
         "name": "Math Problems",
@@ -93,13 +93,13 @@ export const home = {
       },
       {
         "name": "Squats",
-        "kind": "Movement · iPhone",
+        "kind": "Movement",
         "body": "Complete squats with on-device camera tracking.",
         "id": "squats"
       },
       {
         "name": "Push-ups",
-        "kind": "Movement · iPhone",
+        "kind": "Movement",
         "body": "Do push-ups over your phone on the floor, counted by the camera.",
         "id": "push_ups"
       },
@@ -139,7 +139,7 @@ export const home = {
     "cards": [
       {
         "title": "Group alarm",
-        "body": "Create a group alarm from the plus button and send the invite link. It switches on when the first friend joins, and each morning shows who is up, who snoozed and who is still asleep. It needs a WakeSharp account, so your friends can see you are up. On iPhone for now: Google Play’s version 2.9 does not have it."
+        "body": "Create a group alarm from the plus button and send the invite link. It switches on when the first friend joins, and each morning shows who is up, who snoozed and who is still asleep. It needs a WakeSharp account, so your friends can see you are up. It works on iPhone and Android."
       }
     ],
     "note": "The invite is a link. The phone that opens it joins the group, then sets the alarm with a tap."
@@ -150,7 +150,7 @@ export const home = {
       "accent": "Both phones.",
       "post": ""
     },
-    "lede": "WakeSharp is also on Google Play, where version 2.9 is the current release. Its alarm stream, permissions and battery settings differ from iPhone, and it does not include the newer iPhone features named on this page. These images show iPhone and Apple Watch, not Android or Wear OS. Check the installed app for the missions and controls available on your platform. WakeSharp needs {ios} on iPhone, or {android} on Android. The watch apps need watchOS 26 or Wear OS 3.",
+    "lede": "WakeSharp is also on Google Play, with the same missions, group alarms and 30-second repeat. Its alarm stream, permissions and battery settings differ from iPhone. These images show iPhone and Apple Watch, not Android or Wear OS. Check the installed app for the missions and controls available on your platform. WakeSharp needs {ios} on iPhone, or {android} on Android. The watch apps need watchOS 26 or Wear OS 3.",
     "watch": "On iPhone, tapping “I’m up” on Apple Watch delays the phone alarm by one minute. Finish the mission on your iPhone to stop the repeat alarms. The Watch needs to be charged, connected and set up.",
     "account": "No WakeSharp account is required, except for group alarms. Optional sign-in with Apple or Google backs up alarms, history, preferences and small photo-target thumbnails. Camera matching and calendar processing happen on your device. Calendar event content stays there. Read the privacy policy for the full details."
   },
@@ -201,12 +201,12 @@ export const home = {
       "included": "Both plans include all of WakeSharp Unlimited:",
       "features": [
         "The reliability check, so you know tonight whether it will ring",
-        "Every wake-up mission, and up to four in a row on iPhone",
+        "Every wake-up mission, and up to four in a row",
         "Calendar alarms that can move when your first meeting does",
         "Shift rotations, profiles, and as many alarms as you need",
         "Your full Sharpness history, badges and achievements",
         "Every Lark scene, alarm wallpaper and celebration",
-        "Group alarms on iPhone, and the watch app on both wrists",
+        "Group alarms, and the watch app on both wrists",
         "No ads"
       ]
     },
@@ -230,11 +230,11 @@ export const home = {
       },
       {
         "q": "Do I have to do maths at 6am?",
-        "a": "Choose from the missions below, or put up to four in a sequence. This is the iPhone 2.30 selection; Google Play has version 2.9, so Squats and Push-ups are iPhone-only for now. Camera, movement and voice missions need their corresponding permissions and supported hardware."
+        "a": "Choose from the missions below, or put up to four in a sequence. The list is the same on iPhone and Android. Camera, movement and voice missions need their corresponding permissions and supported hardware."
       },
       {
         "q": "Can I cheat past the mission?",
-        "a": "On iPhone, stop it or snooze it and it rings again within 30 seconds, until your mission is done. Google Play’s version 2.9 rings again a minute later, for up to an hour. Your phone’s own controls still work. A dark room or a refused permission never swaps in an easier mission either: the app warns you, or asks for the permission back."
+        "a": "Stop it or snooze it and it rings again within 30 seconds, until your mission is done. Your phone’s own controls still work. A dark room or a refused permission never swaps in an easier mission either: the app warns you, or asks for the permission back."
       },
       {
         "q": "What does the camera do?",

@@ -46,7 +46,7 @@ export const share = {
     intro: `Quelqu’un veut se réveiller avec vous.`,
     opening: `Ouverture de votre invitation…`,
     /** Affiché une fois le code du lien vérifié. */
-    cta: `Ouvrez ce lien sur un iPhone avec WakeSharp installé pour rejoindre le groupe. L’alarme de chacun sonne à la même heure, sur son propre téléphone, et le groupe voit qui est debout. Rejoindre le groupe nécessite un compte WakeSharp, pour que vos amis voient que vous êtes debout. Les réveils de groupe sont sur iPhone pour l’instant : la version 2.9 de Google Play ne les a pas.`,
+    cta: `Ouvrez ce lien sur un téléphone avec WakeSharp installé pour rejoindre le groupe. L’alarme de chacun sonne à la même heure, sur son propre téléphone, et le groupe voit qui est debout. Rejoindre le groupe nécessite un compte WakeSharp, pour que vos amis voient que vous êtes debout. Les réveils de groupe fonctionnent sur iPhone et Android.`,
     /** Le bouton qui transmet le code à l’application installée. */
     open: `Ouvrir WakeSharp`,
     error: `Ce lien n’a pas pu être lu. Demandez à la personne qui vous l’a envoyé de le renvoyer, ou de partager un nouveau lien d’invitation depuis le groupe.`,

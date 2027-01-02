@@ -47,7 +47,7 @@ Practically, set the alarm 15 minutes earlier than your current honest average. 
 
 ### 2. Anchor light at both ends
 
-Morning light is the advance signal. Get outside within the first 30 to 60 minutes of waking, for 10 to 20 minutes if the sky is bright, longer if it is grey. A window is much weaker than actually standing outdoors. On genuinely dark winter mornings, a light box used at the same time each day is the sensible substitute.
+Morning light is the advance signal. Get outside within the first 30 to 60 minutes of waking, for 10 to 20 minutes if the sky is bright, longer if it is grey. A window is much weaker than actually standing outdoors. On genuinely [dark winter mornings](/blog/winter-blues-dark-mornings), a light box used at the same time each day is the sensible substitute.
 
 Evening is the half people skip. Dim the room in the last hour or two before bed, keep the overhead lights off, and accept that this matters more than the colour temperature debate. You are not trying to achieve darkness. You are trying to stop broadcasting midday.
 
@@ -65,7 +65,7 @@ Nor does the lie-in buy back what you think it does. In a controlled study, week
 
 ### 5. Stop doing these
 
-Stop setting a target more than two hours from your current wake time. Stop starting on a Monday of a hard week. Stop stacking a new gym habit, a cold shower, journalling and a 5 AM alarm in the same week, because when one collapses they all collapse together. Stop pushing your last coffee late to survive the transition, since caffeine's tail is long enough to sabotage the bedtime you are trying to move. And stop using multiple backup alarms spaced ten minutes apart as a strategy, because that is just a fragmented final hour of sleep with extra steps.
+Stop setting a target more than two hours from your current wake time. Stop starting on a Monday of a hard week. Stop stacking a new gym habit, a cold shower, journalling and a 5 AM alarm in the same week, because [a habit takes weeks to form](/blog/how-long-does-it-take-to-form-a-habit), and when one collapses they all collapse together. Stop pushing your last coffee late to survive the transition, since caffeine's tail is long enough to sabotage the bedtime you are trying to move. And stop using multiple backup alarms spaced ten minutes apart as a strategy, because that is just a fragmented final hour of sleep with extra steps.
 
 ## Why the 5 AM maximalism fails, specifically
 

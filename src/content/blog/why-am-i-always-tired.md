@@ -70,7 +70,7 @@ Thyroid hormones control how your body uses energy. When the gland makes too lit
 
 ### 8. Depression or anxiety
 
-Depression is not only a mood. [NIMH's symptom list](https://www.nimh.nih.gov/health/publications/depression) includes fatigue, lack of energy or feeling slowed down, and trouble sleeping, early waking or oversleeping; for a diagnosis, symptoms last most of the day, nearly every day, for at least two weeks. [Generalized anxiety](https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad) can bring poor sleep and fatigue on top of the worry. NIMH adds that thyroid disorders and some medications can mimic depression.
+Depression is not only a mood. [NIMH's symptom list](https://www.nimh.nih.gov/health/publications/depression) includes fatigue, lack of energy or feeling slowed down, and trouble sleeping, early waking or oversleeping; for a diagnosis, symptoms last most of the day, nearly every day, for at least two weeks. [Generalized anxiety](https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad) can bring poor sleep and fatigue on top of the worry; [waking up with anxiety](/blog/waking-up-with-anxiety) has its own guide. NIMH adds that thyroid disorders and some medications can mimic depression.
 
 **What helps:** tell your doctor about your mood as well as your energy; most people with depression benefit from treatment. If you are having thoughts of harming yourself, call or text 988, the Suicide and Crisis Lifeline in the US.
 

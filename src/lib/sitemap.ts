@@ -112,13 +112,8 @@ function newest(dir: string, modified: (file: string) => Date): Date {
  */
 export function sitemapLastmod(page: string, distDir: string): Date | undefined {
   const [prefix, path] = splitLocale(page);
-  // 2026-12-02: every homepage's hero shows App Store frame 03 (the mission tiles) and its gallery
-  // the current listing frames; the English hero leads with missions. /press offers the same frames.
-  if (path === '/' || path === '/press') return new Date('2026-12-02T17:00:00Z');
-  // 2026-11-13: the English support page's guide list shows the posts' new headlines.
-  if (path === '/support' && prefix === '') return new Date('2026-11-13T17:00:00Z');
-  // 2026-11-07: the bold store screenshots, the 2.29 in-app screens and the $29.99 yearly price.
-  if (path === '/support' || path === '/compare/wakesharp-vs-alarmy') return new Date('2026-11-07T17:00:00Z');
+  // 2027-01-01: iPhone 2.40 and Android 2.24, whose features now match.
+  if (['/', '/press', '/support', '/compare/wakesharp-vs-alarmy'].includes(path)) return new Date('2027-01-01T17:00:00Z');
   // 2026-12-30: the shift schedule maker and its pattern pages.
   if (path === '/tools/shift-schedule' || path.startsWith('/tools/shift-schedule/')) return new Date('2026-12-30T17:00:00Z');
   // 2026-12-31: the Stroop test.

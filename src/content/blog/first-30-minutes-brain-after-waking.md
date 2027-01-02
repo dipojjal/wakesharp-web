@@ -37,7 +37,7 @@ How deep the low point goes depends on what you were pulled out of. Tassi and Mu
 
 ## Minutes 0 to 15: cortisol makes its one dramatic move
 
-Within minutes of waking, your adrenal glands do the most theatrical thing they will do all day. Free salivary cortisol climbs somewhere between 50 and 156 percent across the first 30 to 45 minutes, an event distinct enough to have its own name: the cortisol awakening response ([Stalder et al., *Endocrine Reviews*, 2025](https://pubmed.ncbi.nlm.nih.gov/39177247/)).
+Within minutes of waking, your adrenal glands do the most theatrical thing they will do all day. Free salivary cortisol climbs somewhere between 50 and 156 percent across the first 30 to 45 minutes, an event distinct enough to have its own name: the cortisol awakening response ([Stalder et al., *Endocrine Reviews*, 2025](https://pubmed.ncbi.nlm.nih.gov/39177247/)). If your mornings start with dread or a racing heart, read [waking up with anxiety](/blog/waking-up-with-anxiety).
 
 It is tied to the act of waking rather than to the clock on the wall. Clow and colleagues argue that attaining consciousness flips several switches at once, including a release of the damping on adrenal sensitivity that was in place before you woke, and a further increase driven by light. They discuss the link between this response and the ending of sleep inertia directly ([Clow et al., *Neuroscience and Biobehavioral Reviews*, 2010](https://pubmed.ncbi.nlm.nih.gov/20026350/)).
 
@@ -53,7 +53,7 @@ The timing is the part worth knowing this morning. In a controlled bioavailabili
 
 ## Minutes 15 to 30: the prefrontal cortex clocks in last
 
-Back to the PET data. The regions still climbing fifteen minutes after waking are the anterior ones, and the prefrontal cortex is the part of that territory you care about at 7 AM: planning, working memory, impulse control, holding an intention in mind while something interrupts it.
+Back to the PET data. The regions still climbing fifteen minutes after waking are the anterior ones, and the prefrontal cortex is the part of that territory you care about at 7 AM: planning, [working memory](/blog/working-memory-morning-brain), impulse control, holding an intention in mind while something interrupts it.
 
 That region is also unusually sensitive to sleep in general. It is the one most conspicuously affected by sleep deprivation, and it is deactivated during REM sleep ([Muzur, Pace-Schott and Hobson, *Trends in Cognitive Sciences*, 2002](https://pubmed.ncbi.nlm.nih.gov/12457899/)).
 

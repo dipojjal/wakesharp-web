@@ -7,7 +7,7 @@ import { shell as en } from '../en/shell';
  * sebagai teks literal.
  */
 export const shell = {
-  siteDescription: "WakeSharp: alarm keras dengan misi matematika, kamera, berjalan, dan olahraga, alarm grup, alarm kalender, serta skor harian. Versi 2.30 ada di App Store.",
+  siteDescription: "WakeSharp: alarm keras dengan misi matematika, kamera, berjalan, dan olahraga, alarm grup, alarm kalender, serta skor harian. Untuk iPhone dan Android.",
   tagline: `Bangun sigap. Bukan sekadar terjaga.`,
   requirements: { ios: `iOS 26 atau lebih baru`, android: `Android 8.0 atau lebih baru` },
   ogImageAlt: `WakeSharp - bangun sigap, bukan sekadar terjaga.`,
@@ -59,7 +59,7 @@ export const shell = {
    * SITE.appLanguages), supaya situs tidak pernah menyiratkan aplikasi berbahasa
    * Indonesia. Sebutkan bahasa-bahasanya dalam bahasa lokal ini.
    */
-  appLanguageNote: `Aplikasi WakeSharp tersedia dalam bahasa Inggris, Spanyol, Rusia, Turki, Jerman, Prancis, dan Arab.`,
+  appLanguageNote: `Di iPhone, aplikasi WakeSharp tersedia dalam 45 bahasa, termasuk bahasa Indonesia. Di Android, aplikasi ini tersedia dalam bahasa Inggris, Spanyol, Rusia, Turki, Jerman, Prancis, dan Arab.`,
 
   /**
    * Lencana "As seen on" (src/components/PressBadge.astro). Labelnya adalah

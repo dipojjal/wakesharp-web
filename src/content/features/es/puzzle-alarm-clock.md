@@ -7,13 +7,13 @@ lang: "es"
 translationOf: "puzzle-alarm-clock"
 order: 3
 missions: ["memory_match", "sequence_recall", "colour_clash", "type_quote", "name_five", "surprise"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/es/missions.webp"
 screenshotAlt: "Las misiones disponibles"
 ---
 
-Elige una de estas misiones o pon hasta cuatro en secuencia. Esta es la selección de iPhone 2.30; Google Play tiene la versión 2.9, así que Sentadillas y Flexiones por ahora son solo para iPhone. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.
+Elige una de estas misiones o pon hasta cuatro en secuencia. La selección es la misma en iPhone y en Android. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.
 
 ## Cómo usarlo
 
@@ -30,4 +30,4 @@ Elige una de estas misiones o pon hasta cuatro en secuencia. Esta es la selecci�
 
 ## Qué comprobar
 
-En iPhone, si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. La versión 2.9 de Google Play vuelve a sonar un minuto después, durante una hora como máximo. Los controles del teléfono siguen funcionando.
+Si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. Los controles del teléfono siguen funcionando.

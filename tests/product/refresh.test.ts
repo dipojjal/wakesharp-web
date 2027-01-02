@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { publicMissions, HIDDEN_MISSIONS, IPHONE_ONLY_MISSIONS, WARMUP_ONLY, FEATURE_SLUGS, RELEASE } from '../../src/lib/product';
+import { publicMissions, HIDDEN_MISSIONS, WARMUP_ONLY, FEATURE_SLUGS, RELEASE } from '../../src/lib/product';
 import { REFRESH } from '../../src/lib/refresh';
 import { CATALOGS } from '../../src/i18n/catalog';
 import { enabledLocales } from '../../src/i18n/config';
@@ -20,7 +20,6 @@ test('production visibility excludes retired and warm-up-only entries and names 
  assert.deepEqual(publicMissions().map(m=>m.id),expected);
  const visible = new Set<string>(publicMissions().map(m=>m.id));
  for(const id of [...HIDDEN_MISSIONS.map(m=>m.id),...WARMUP_ONLY]) assert.ok(!visible.has(id));
- for(const id of IPHONE_ONLY_MISSIONS) assert.ok(visible.has(id));
  for(const locale of enabledLocales()) assert.deepEqual(CATALOGS[locale.code].home.mission.missions.map(m=>m.id),expected,locale.code);
 });
 test('store artwork: the bold gallery, the 2.29 in-app screens and the 2.14 watch frames match their manifest',()=>{
@@ -88,6 +87,10 @@ test('every locale has complete copy, a visible directory, all screenshots and l
   assert.equal((home.match(/data-mission-id=/g)||[]).length,16,locale.code);
   assert.equal((home.match(/<a[^>]*data-enlarge/g)||[]).length,12,locale.code);
   assert.ok(home.includes(releaseStamp),locale.code);
+  // The notice names both stores' current versions, filled from RELEASE.
+  assert.ok(t.releaseNotice.includes('{iosVersion}')&&t.releaseNotice.includes('{androidVersion}'),locale.code);
+  const notice=home.slice(home.indexOf('data-release-version'),home.indexOf('</aside>',home.indexOf('data-release-version')));
+  assert.ok(notice.includes(RELEASE.publicIOS)&&notice.includes(RELEASE.publicAndroid)&&!notice.includes('{'),locale.code);
   assert.ok(!home.includes('data-release-preview'));
   assert.ok(!/\b(?:Serial Sevens|Mind Games|Gentle Start|Colour Clash)\b|—/i.test(home),locale.code);
   assert.ok(home.indexOf('id="loud"')<home.indexOf('id="scan"'));
@@ -103,8 +106,7 @@ test('every locale has complete copy, a visible directory, all screenshots and l
  }
  assert.equal(RELEASE.status,'live');
  assert.equal(RELEASE.publicIOS,RELEASE.version);
- // Google Play lags the App Store (its upload key was lost on 2026-09-23); the
- // copy names both versions, so the two must stay in the release record.
+ // The stores number their releases separately, and the release notice names both.
  assert.match(RELEASE.publicAndroid,/^\d+\.\d+$/);
  assert.ok(read('/ar').includes('dir="rtl"'));
 });

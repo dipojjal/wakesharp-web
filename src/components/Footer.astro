@@ -48,12 +48,14 @@ const year = new Date().getFullYear();
           <li><a class="hover:text-[var(--color-amber)]" href={href('/features')}>{t.footer.features}</a></li>
           {/* English only, like the shift schedule pages. */}
           {locale.code === 'en' && <li><a class="hover:text-[var(--color-amber)]" href="/features/google-calendar-alarm">Google Calendar Alarm</a></li>}
+          {locale.code === 'en' && <li><a class="hover:text-[var(--color-amber)]" href="/compare/wakesharp-vs-alarmy">WakeSharp vs Alarmy</a></li>}
           <li><a class="hover:text-[var(--color-amber)]" href={href('/features/sharpness-score')}>{t.footer.sharpnessScore}</a></li>
           <li><a class="hover:text-[var(--color-amber)]" href={href('/#pricing')}>{t.footer.pricing}</a></li>
           <li><a class="hover:text-[var(--color-amber)]" href={blogHref}>{t.footer.blog}</a></li>
           <li><a class="hover:text-[var(--color-amber)]" href={href('/#faq')}>{t.footer.faq}</a></li>
           {/* English only, like the legal bodies: there is no /<locale>/about. */}
           <li><a class="hover:text-[var(--color-amber)]" href="/about">{t.footer.about}</a></li>
+          {locale.code === 'en' && <li><a class="hover:text-[var(--color-amber)]" href="/press">Press</a></li>}
         </ul>
       </nav>
 

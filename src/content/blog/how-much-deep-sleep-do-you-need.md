@@ -111,6 +111,6 @@ Sometimes it is repayment: in a lab study, volunteers held to four hours a night
 
 ## The number worth chasing
 
-Deep sleep is the stage your brain protects, which makes it a bad thing to micromanage and an easy thing to support: enough hours, a steady wake time, an earlier last coffee, a cooler room, the nightcap left out.
+Deep sleep is the stage your brain protects, which makes it a bad thing to micromanage and an easy thing to support: enough hours, a steady wake time, an earlier last coffee, [a cooler room](/blog/best-temperature-for-sleep), the nightcap left out.
 
 The 34 minutes on your screen this morning was an estimate. The 7 hours and 12 minutes was the part you controlled. Spend your attention there, and on how the next few mornings actually go.

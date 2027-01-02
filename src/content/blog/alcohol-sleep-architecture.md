@@ -53,7 +53,7 @@ One drink. Nine percentage units. That is not a rounding error, and it is well b
 
 A much larger wearable study, [Grosicki and colleagues in PLOS Digital Health](https://doi.org/10.1371/journal.pdig.0001284), analyzed over five million person-days from nearly 21,000 people and found each additional drink associated with a resting heart rate about 2.8 bpm higher in women and 2.4 bpm higher in men, with heart rate variability falling by around 3.8 and 3.3 milliseconds respectively. Sleep duration fell as intake rose.
 
-Layer on the plumbing. Alcohol suppresses vasopressin, the hormone that tells your kidneys to hold onto water, so you produce more urine than you otherwise would. Between a sympathetic nervous system coming back online, a heart rate that has not settled, and a bladder with opinions, the 3 AM wake-up is thoroughly over-determined.
+Layer on the plumbing. Alcohol suppresses vasopressin, the hormone that tells your kidneys to hold onto water, so you produce more urine than you otherwise would. Between a sympathetic nervous system coming back online, a heart rate that has not settled, and a bladder with opinions, the 3 AM wake-up is thoroughly over-determined. For the nights you drank nothing, see [why you wake up at 3 AM](/blog/why-do-i-wake-up-at-3am).
 
 ## Your airway relaxes too
 

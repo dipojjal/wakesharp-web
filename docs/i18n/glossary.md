@@ -45,7 +45,7 @@ Arabic (`SITE.appLanguages`). A reader has to be able to find the same words on 
 | the Lark | the mascot bird |
 | Math Problems, Memory Match, Sequence Recall, Color Clash, Type It Out | the brain missions (Color Clash took the US spelling on 2026-10-16, as the app shows it) |
 | Photo Proof, Scan an Object, Fetch, Face Check, Fruit Slash | the camera missions |
-| Walk It Off, First Light, Squats, Push-ups | the movement missions. Squats and Push-ups count reps with the camera and are iPhone-only while Google Play serves 2.9 |
+| Walk It Off, First Light, Squats, Push-ups | the movement missions. Squats and Push-ups count reps with the camera |
 | Serial Sevens, Name Five | the spoken missions |
 | Surprise Me | a different mission every morning |
 | Word Dash, Reaction Tap | the warm-up games, which the current app does not offer (no entry point since iOS 2.23); the site only ever says so |
@@ -100,9 +100,9 @@ These are enforced on the English pages by `scripts/check-copy.mjs` and seeded p
   Never "free, forever", never "free missions", never "Plus". Lifetime is no longer sold.
 - **"WakeSharp shows no ads."** Never "no tracking": it measures which ad brought someone in, on
   iPhone only with permission.
-- **The re-ring, in the approved words only.** On iPhone: "stop it or snooze it and it rings again
-  within 30 seconds, until your mission is done"; Google Play's 2.9 "rings again a minute later, for
-  up to an hour"; and always "your phone's own controls still work". Never Strict Mode (retired),
+- **The re-ring, in the approved words only.** "Stop it or snooze it and it rings again
+  within 30 seconds, until your mission is done", on iPhone and Android alike; and always "your
+  phone's own controls still work". Never Strict Mode (retired),
   snooze presets, "impossible to dismiss", "won't stop until", "no way out" or "the only way out".
   The version-proof line elsewhere: however you quiet the alarm, the morning only counts once the
   mission is done.

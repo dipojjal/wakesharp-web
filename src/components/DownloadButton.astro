@@ -7,6 +7,8 @@ interface Props { placement?: string; pageId?: string; label?: string; localeCod
 const { placement = 'download', pageId = pageIdFor(Astro.url.pathname), localeCode = Astro.currentLocale, compact = false, label } = Astro.props;
 const locale = resolveLocale(localeCode);
 const t = toolCopy(locale.code);
+// nofollow: every page, placement and language makes its own AppsFlyer URL, and each
+// one only redirects to a store. Google had crawled about 640 of them by 2026-12-29.
 ---
-{anyStoreLive() && <a href={buildDownloadUrl({ pageId, placement, locale: locale.code })} data-download data-page={pageId} data-placement={placement} data-locale={locale.code} class:list={['pill inline-flex justify-center bg-[var(--color-coral)] text-[var(--color-night-deep)]', compact ? 'px-3 py-2 text-sm' : 'px-6 py-3 text-base']}>{label ?? t.download}</a>}
+{anyStoreLive() && <a href={buildDownloadUrl({ pageId, placement, locale: locale.code })} rel="nofollow" data-download data-page={pageId} data-placement={placement} data-locale={locale.code} class:list={['pill inline-flex justify-center bg-[var(--color-coral)] text-[var(--color-night-deep)]', compact ? 'px-3 py-2 text-sm' : 'px-6 py-3 text-base']}>{label ?? t.download}</a>}
 <script>import '../scripts/download-routing';</script>

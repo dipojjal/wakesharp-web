@@ -7,8 +7,8 @@ lang: "fr"
 translationOf: "object-scan-alarm"
 order: 1
 missions: ["object_scan"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/fr/scan.webp"
 screenshotAlt: "Un objet reconnu avec confirmation verte"
 ---

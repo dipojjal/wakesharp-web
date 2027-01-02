@@ -6,7 +6,7 @@ import { shell as en } from '../en/shell';
  * Englischen aus site.ts kommen, stehen hier als übersetzter Text.
  */
 export const shell = {
-  siteDescription: "WakeSharp 2.30 ist im App Store: lauter Wecker mit Rechen-, Kamera-, Geh- und Sportmissionen, Gruppenweckern, Kalenderweckern und täglichem Wachheitswert.",
+  siteDescription: "WakeSharp: lauter Wecker mit Rechen-, Kamera-, Geh- und Sportmissionen, Gruppenweckern, Kalenderweckern und Wachheitswert. Für iPhone und Android.",
   tagline: `Hellwach aufwachen. Nicht nur wach.`,
   requirements: { ios: `iOS 26 oder neuer`, android: `Android 8.0 oder neuer` },
   ogImageAlt: `WakeSharp - hellwach aufwachen, nicht nur wach.`,
@@ -58,7 +58,7 @@ export const shell = {
    * SITE.appLanguages), damit die Website nie eine App etwa auf Japanisch
    * suggeriert. Die Sprachen werden in der Sprache dieses Katalogs genannt.
    */
-  appLanguageNote: `Die WakeSharp-App gibt es auf Englisch, Spanisch, Russisch, Türkisch, Deutsch, Französisch und Arabisch.`,
+  appLanguageNote: `Die WakeSharp-App gibt es auf dem iPhone in 45 Sprachen. Auf Android gibt es sie auf Englisch, Spanisch, Russisch, Türkisch, Deutsch, Französisch und Arabisch.`,
 
   /**
    * Das Badge „Gesehen auf“ (src/components/PressBadge.astro). Die Beschriftung

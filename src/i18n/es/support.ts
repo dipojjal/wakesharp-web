@@ -52,10 +52,10 @@ export const support = {
   "missions": {
     "heading": "Misiones y posponer",
     "items": [
-      "Elige una de estas misiones o pon hasta cuatro en secuencia. Esta es la selección de iPhone 2.30; Google Play tiene la versión 2.9, así que Sentadillas y Flexiones por ahora son solo para iPhone. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.",
+      "Elige una de estas misiones o pon hasta cuatro en secuencia. La selección es la misma en iPhone y en Android. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.",
       "Elige un objeto, como una botella, una taza o un lavabo. Cuando suene la alarma, apunta la cámara hacia él. La confirmación verde indica que WakeSharp lo ha reconocido. El reconocimiento se realiza en tu teléfono.",
       "**Una habitación a oscuras o un permiso rechazado nunca cambian la misión por otra más fácil.** WakeSharp te avisa, o te vuelve a pedir el permiso. Solo un fallo real, como un teléfono sin cámara o sin podómetro, deja la mañana en manos de Problemas de matemáticas, para que no te quedes con una alarma que no puedes terminar.",
-      "En iPhone, si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. La versión 2.9 de Google Play vuelve a sonar un minuto después, durante una hora como máximo. Los controles del teléfono siguen funcionando."
+      "Si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. Los controles del teléfono siguen funcionando."
     ]
   },
   "smartAlarms": {
@@ -65,7 +65,7 @@ export const support = {
   },
   "groups": {
     "heading": "Alarmas de grupo",
-    "body": "Una alarma de grupo suena a la misma hora en el teléfono de cada miembro, y el grupo puede ver quién ya se ha levantado, quién ha pospuesto y quién sigue dormido. Crea una desde el botón de más de la pantalla de inicio, ponle un nombre y pon también el tuyo, y comparte el enlace de invitación; la alarma se activa cuando se une el primer amigo. Las alarmas de grupo necesitan una cuenta de WakeSharp, para que tus amigos vean que te has levantado, y por ahora son solo para iPhone: la versión 2.9 de Google Play no las tiene. Lo que ve el grupo se describe en la [Política de privacidad](privacy)."
+    "body": "Una alarma de grupo suena a la misma hora en el teléfono de cada miembro, y el grupo puede ver quién ya se ha levantado, quién ha pospuesto y quién sigue dormido. Crea una desde el botón de más de la pantalla de inicio, ponle un nombre y pon también el tuyo, y comparte el enlace de invitación; la alarma se activa cuando se une el primer amigo. Las alarmas de grupo necesitan una cuenta de WakeSharp, para que tus amigos vean que te has levantado, y funcionan en iPhone y en Android. Lo que ve el grupo se describe en la [Política de privacidad](privacy)."
   },
   "sharpness": {
     "heading": "La puntuación de Agudeza",
@@ -86,10 +86,11 @@ export const support = {
   "purchases": {
     "heading": "Compras y WakeSharp Ilimitado",
     "items": [
-      "**WakeSharp Ilimitado** es la app entera: todas las misiones para despertar, tu historial completo de Agudeza, las alarmas de calendario, las alarmas de grupo en iPhone, las rotaciones de turnos y los perfiles, y todas las escenas de Lark (la alondra mascota) y todos los fondos. Los nuevos suscriptores pueden empezar con **{trialDays} días de prueba gratis** del plan anual, y después {annual} al año, o elegir el plan mensual a {monthly} al mes, que no tiene prueba. WakeSharp no muestra anuncios.",
+      "**WakeSharp Ilimitado** es la app entera: todas las misiones para despertar, tu historial completo de Agudeza, las alarmas de calendario, las alarmas de grupo, las rotaciones de turnos y los perfiles, y todas las escenas de Lark (la alondra mascota) y todos los fondos. Los nuevos suscriptores pueden empezar con **{trialDays} días de prueba gratis** del plan anual, y después {annual} al año, o elegir el plan mensual a {monthly} al mes, que no tiene prueba. WakeSharp no muestra anuncios.",
       "**Lifetime** (de por vida) fue una compra única, y sigue siendo válida para todos los que la compraron: nunca se renueva y no hay nada que cancelar.",
       "**Restaurar una compra:** abre la pantalla de pago y toca _Restaurar_. Asegúrate de haber iniciado sesión con la misma cuenta de Apple o Google con la que compraste.",
       "**Cancelar:** [suscripciones de App Store](apple-subs) o [suscripciones de Google Play](google-subs), en cualquier momento, incluso durante la prueba gratis. Borrar la app no cancela una suscripción.",
+      "**Cuando termina el acceso:** tus alarmas dejan de sonar cuando termina tu suscripción o tu prueba gratis. La app te avisa en la pantalla de inicio, y con notificaciones si las permites. Si te suscribes de nuevo, cada alarma repetida vuelve tal como la dejaste. Si tienes una suscripción activa y tus alarmas se han detenido, abre la app una vez con conexión a internet para que compruebe tu suscripción.",
       "**Los reembolsos** los gestionan Apple o Google, no nosotros; pero escríbeme si algo salió mal y te ayudaré en lo que pueda."
     ]
   },

@@ -41,7 +41,7 @@ So a filter runs all night, sorting sound into "worth surfacing for" and "not." 
 
 Here is the part that makes the missing memory stop being spooky. Arousal is not one switch for the whole head.
 
-Researchers recording from electrodes placed inside the brain captured a confusional arousal as it happened and saw the dissociation directly: local arousal in the motor and cingulate cortices while the frontoparietal associative cortices stayed in delta activity, which is to say still asleep ([Terzaghi et al., *Sleep*, 2009](https://academic.oup.com/sleep/article-abstract/32/3/409/3741724)). Motor systems awake. The parts that reason about what you are doing, not.
+Researchers recording from electrodes placed inside the brain captured a [confusional arousal](/blog/sleep-drunkenness-confusional-arousal) as it happened and saw the dissociation directly: local arousal in the motor and cingulate cortices while the frontoparietal associative cortices stayed in delta activity, which is to say still asleep ([Terzaghi et al., *Sleep*, 2009](https://academic.oup.com/sleep/article-abstract/32/3/409/3741724)). Motor systems awake. The parts that reason about what you are doing, not.
 
 That was a clinical episode in a monitored patient, and it would be dishonest to claim your alarm dismissal is the same event. What it establishes is the principle: a brain can be awake enough in one region to execute a practised action while other regions are unambiguously asleep. Silencing an alarm then stops looking like a decision and starts looking like what it is, a short motor sequence with no deliberation in it.
 

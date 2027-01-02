@@ -6,7 +6,7 @@ import { shell as en } from '../en/shell';
  * cadenas que en inglés se importan de site.ts van aquí como texto literal.
  */
 export const shell = {
-  siteDescription: "WakeSharp 2.30, en el App Store: alarma fuerte con misiones de cálculo, cámara, pasos y ejercicio, alarmas de grupo y de calendario y puntuación diaria.",
+  siteDescription: "WakeSharp: alarma fuerte con misiones de cálculo, cámara, pasos y ejercicio, alarmas de grupo y de calendario y puntuación diaria. Para iPhone y Android.",
   tagline: `Despierta lúcido. No solo despierto.`,
   requirements: { ios: `iOS 26 o posterior`, android: `Android 8.0 o posterior` },
   ogImageAlt: `WakeSharp - despierta lúcido, no solo despierto.`,
@@ -56,7 +56,7 @@ export const shell = {
    * la app no incluye (StoreButtons lee SITE.appLanguages); en español no se ve,
    * pero cada catálogo lleva la clave.
    */
-  appLanguageNote: `La app de WakeSharp está disponible en inglés, español, ruso, turco, alemán, francés y árabe.`,
+  appLanguageNote: `La app de WakeSharp está disponible en 45 idiomas en iPhone. En Android está en inglés, español, ruso, turco, alemán, francés y árabe.`,
 
   /**
    * La insignia «Visto en» (src/components/PressBadge.astro). La etiqueta es el

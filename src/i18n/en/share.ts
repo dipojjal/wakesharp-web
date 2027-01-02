@@ -44,7 +44,7 @@ export const share = {
     intro: `Someone wants to wake up with you.`,
     opening: `Opening your invite…`,
     /** Shown once the link's code checks out. */
-    cta: `Open this link on an iPhone with WakeSharp installed to join the group. Everyone’s alarm rings at the same time, on their own phone, and the group can see who is up. Joining needs a WakeSharp account, so your friends can see you are up. Group alarms are on iPhone for now: Google Play’s version 2.9 does not have them.`,
+    cta: `Open this link on a phone with WakeSharp installed to join the group. Everyone’s alarm rings at the same time, on their own phone, and the group can see who is up. Joining needs a WakeSharp account, so your friends can see you are up. Group alarms work on iPhone and Android.`,
     /** The button that hands the code to the installed app. */
     open: `Open WakeSharp`,
     error: `This link could not be read. Ask whoever sent it to send it again, or to share a new invite link from the group.`,

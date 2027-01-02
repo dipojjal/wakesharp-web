@@ -77,7 +77,7 @@ Going to bed at 9:30 tonight to become a lark usually fails, for a reason. In 19
 
 ### 5. Know when it is not a chronotype
 
-A late type who sleeps well when allowed to is not ill, just badly scheduled. But if you regularly can't fall asleep until around 3 AM, can't get up for work or school, and it has lasted three months or more, that may be delayed sleep-wake phase disorder; Mayo Clinic advises seeing a professional when symptoms persist ([Mayo Clinic](https://www.mayoclinic.org/diseases-conditions/delayed-sleep-phase/symptoms-causes/syc-20353340)). Its mirror image, sleepy by 6 to 9 PM and up for good between 2 and 5 AM with no way to adjust, can be advanced sleep phase disorder, which is more common in older adults ([Sleep Foundation](https://www.sleepfoundation.org/circadian-rhythm/advanced-sleep-phase)). Extreme daytime sleepiness deserves a doctor's visit whatever your animal.
+A late type who sleeps well when allowed to is not ill, just badly scheduled. But if you regularly can't fall asleep until around 3 AM, can't get up for work or school, and it has lasted three months or more, that may be [delayed sleep-wake phase disorder](/blog/delayed-sleep-phase-syndrome); Mayo Clinic advises seeing a professional when symptoms persist ([Mayo Clinic](https://www.mayoclinic.org/diseases-conditions/delayed-sleep-phase/symptoms-causes/syc-20353340)). Its mirror image, sleepy by 6 to 9 PM and up for good between 2 and 5 AM with no way to adjust, can be advanced sleep phase disorder, which is more common in older adults ([Sleep Foundation](https://www.sleepfoundation.org/circadian-rhythm/advanced-sleep-phase)). Extreme daytime sleepiness deserves a doctor's visit whatever your animal.
 
 ## Holding the wake time, and what an app can't do
 

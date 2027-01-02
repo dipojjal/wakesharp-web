@@ -7,13 +7,13 @@ lang: "ja"
 translationOf: "math-alarm-clock"
 order: 2
 missions: ["math_sprint"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/en/missions.webp"
 screenshotAlt: "選べるアラームミッション"
 ---
 
-以下から選ぶか、最大4つのミッションを順番に設定できます。これはiPhone 2.30で利用できる選択肢です。Google Playはバージョン2.9なので、SquatsとPush-upsはいまのところiPhoneのみです。カメラ、動き、音声を使うミッションには対応機器と権限が必要です。
+以下から選ぶか、最大4つのミッションを順番に設定できます。選択肢はiPhoneでもAndroidでも同じです。カメラ、動き、音声を使うミッションには対応機器と権限が必要です。
 
 ## 使い方
 
@@ -23,4 +23,4 @@ screenshotAlt: "選べるアラームミッション"
 
 ## 確認すること
 
-iPhoneでは、停止してもスヌーズしても、ミッションを終えるまで30秒以内にまた鳴ります。Google Playのバージョン2.9は1分後にまた鳴り、最長1時間続きます。電話自体の操作は引き続き使えます。
+停止してもスヌーズしても、ミッションを終えるまで30秒以内にまた鳴ります。電話自体の操作は引き続き使えます。

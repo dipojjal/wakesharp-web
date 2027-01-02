@@ -20,8 +20,8 @@ const published = new Date(`${PRESS.published}T12:00:00Z`).toLocaleDateString('e
   <h2>Product facts</h2>
   <ul>
     <li>Developer: Dipojjal Chakrabarti. Publisher: {SITE.publisher}, Ontario, Canada.</li>
-    <li>Platforms: {SITE.requirements.ios}; {SITE.requirements.android}. Version {RELEASE.publicIOS} is live on the App Store (checked {RELEASE.checked}). Google Play has version {RELEASE.publicAndroid}, which does not include Squats, Push-ups or group alarms. System controls and permissions differ.</li>
-    <li>App languages: English, Spanish, Russian, Turkish, German, French and Arabic. The website has 12 languages.</li>
+    <li>Platforms: {SITE.requirements.ios}; {SITE.requirements.android}. Version {RELEASE.publicIOS} is live on the App Store (checked {RELEASE.checked}). Google Play has version {RELEASE.publicAndroid}, with the same missions and group alarms. System controls and permissions differ.</li>
+    <li>App languages: {SITE.iosAppLanguages.length} on iPhone; English, Spanish, Russian, Turkish, German, French and Arabic on Android. The website has 12 languages.</li>
     <li>WakeSharp Unlimited: {SITE.unlimited.annual} per year after a {SITE.unlimited.trialDays}-day free trial for eligible new subscribers, or {SITE.unlimited.monthly} per month without a trial. US prices. Local prices appear in each store.</li>
     <li>No ads in the app. An account is optional, except for group alarms. See the <a href="/privacy">privacy policy</a> for backup and analytics details.</li>
     <li>Mission completion is an app action, not a medical assessment. Phone controls, permissions, volume and battery still matter.</li>

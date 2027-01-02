@@ -78,7 +78,7 @@ Sometimes sleep is not the right call, and pretending otherwise would be dishone
 
 If a whole unit is genuinely unlearned, if you have not opened the material and the exam is 40 percent that unit, then a couple of hours of well-aimed study beats the marginal consolidation of notes you barely have. You cannot consolidate what was never encoded.
 
-The least-bad version of that night: pick the two highest-yield topics, abandon the rest, set a hard stop as an actual alarm rather than a vague intention at 3 a.m. at the latest, and sleep at least one full cycle and preferably three. Do not run to 5 a.m. and then lie down for 90 minutes. Waking out of deep sleep at 6:45 produces the heaviest [sleep inertia](/blog/sleep-inertia-why-you-wake-up-groggy) available, and it lands exactly when you need to be moving. And if this is exam week rather than a single paper, an all-nighter on Monday degrades Wednesday too.
+The least-bad version of that night: pick the two highest-yield topics, abandon the rest, set a hard stop as an actual alarm rather than a vague intention at 3 a.m. at the latest, and sleep at least one full cycle and preferably three. Do not run to 5 a.m. and then lie down for 90 minutes. Waking out of deep sleep at 6:45 produces the heaviest [sleep inertia](/blog/sleep-inertia-why-you-wake-up-groggy) available, and it lands exactly when you need to be moving. And if this is exam week rather than a single paper, an all-nighter on Monday degrades Wednesday too. If the trouble is nodding off over the book much earlier in the evening, start with [how to stay awake while studying](/blog/how-to-stay-awake-while-studying).
 
 ## Two safety notes
 

@@ -6,7 +6,7 @@ import { shell as en } from '../en/shell';
  * qui, en anglais, viennent de site.ts sont écrites ici en toutes lettres.
  */
 export const shell = {
-  siteDescription: "WakeSharp 2.30, sur l’App Store : réveil puissant avec missions de calcul, caméra, marche et exercice, réveils de groupe et calendrier, score quotidien.",
+  siteDescription: "WakeSharp : réveil puissant avec missions de calcul, caméra, marche et exercice, réveils de groupe et calendrier, score quotidien. Pour iPhone et Android.",
   tagline: `Réveillez-vous affûté. Pas seulement réveillé.`,
   requirements: { ios: `iOS 26 ou version ultérieure`, android: `Android 8.0 ou version ultérieure` },
   ogImageAlt: `WakeSharp - réveillez-vous affûté, pas seulement réveillé.`,
@@ -56,7 +56,7 @@ export const shell = {
    * l’application ne parle pas la langue (StoreButtons lit SITE.appLanguages) ;
    * invisible en français, mais chaque catalogue porte la clé.
    */
-  appLanguageNote: `L’application WakeSharp est disponible en anglais, espagnol, russe, turc, allemand, français et arabe.`,
+  appLanguageNote: `L’application WakeSharp est disponible en 45 langues sur iPhone. Sur Android, elle est en anglais, espagnol, russe, turc, allemand, français et arabe.`,
 
   /**
    * Le badge « Vu sur » (src/components/PressBadge.astro). Le libellé est le

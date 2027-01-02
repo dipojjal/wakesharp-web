@@ -7,8 +7,8 @@ lang: "ar"
 translationOf: "object-scan-alarm"
 order: 1
 missions: ["object_scan"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/ar/scan.webp"
 screenshotAlt: "التعرف على هدف بتأكيد أخضر"
 ---

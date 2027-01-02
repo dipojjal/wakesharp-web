@@ -52,10 +52,10 @@ export const support = {
   "missions": {
     "heading": "Missionen und Schlummern",
     "items": [
-      "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Das ist die Auswahl für iPhone 2.30; Google Play hat Version 2.9, Kniebeugen und Liegestütze gibt es also vorerst nur auf dem iPhone. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.",
+      "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Die Auswahl ist auf iPhone und Android gleich. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.",
       "Wähle etwa eine Flasche, einen Becher oder ein Waschbecken. Richte beim Klingeln die Kamera darauf. Die grüne Bestätigung zeigt, dass WakeSharp das Objekt erkannt hat. Die Erkennung läuft auf deinem Telefon.",
       "**Ein dunkler Raum oder eine verweigerte Berechtigung tauscht die Mission nie gegen eine leichtere.** WakeSharp warnt dich oder bittet erneut um die Berechtigung. Nur ein echter Defekt, etwa ein Telefon ohne Kamera oder ohne Schrittzähler, übergibt den Morgen an Rechenaufgaben, damit du nicht mit einem Alarm dastehst, den du nicht abschließen kannst.",
-      "Auf dem iPhone klingelt der Wecker nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die Version 2.9 bei Google Play klingelt eine Minute später erneut, bis zu einer Stunde lang. Die eigenen Bedienelemente des Telefons funktionieren weiter."
+      "Der Wecker klingelt nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die eigenen Bedienelemente des Telefons funktionieren weiter."
     ]
   },
   "smartAlarms": {
@@ -65,7 +65,7 @@ export const support = {
   },
   "groups": {
     "heading": "Gruppenwecker",
-    "body": "Ein Gruppenwecker klingelt zur selben Zeit auf dem Telefon jedes Mitglieds, und die Gruppe sieht, wer wach ist, wer geschlummert hat und wer noch schläft. Erstelle einen über den Plus-Button auf dem Startbildschirm, gib ihm einen Namen und deinen eigenen dazu, und teile dann den Einladungslink; der Wecker schaltet sich ein, sobald der erste Freund beitritt. Gruppenwecker brauchen ein WakeSharp-Konto, damit deine Freunde sehen, dass du wach bist, und es gibt sie vorerst nur auf dem iPhone: Die Version 2.9 bei Google Play hat sie nicht. Was die Gruppe sieht, steht in der [Datenschutzerklärung](privacy)."
+    "body": "Ein Gruppenwecker klingelt zur selben Zeit auf dem Telefon jedes Mitglieds, und die Gruppe sieht, wer wach ist, wer geschlummert hat und wer noch schläft. Erstelle einen über den Plus-Button auf dem Startbildschirm, gib ihm einen Namen und deinen eigenen dazu, und teile dann den Einladungslink; der Wecker schaltet sich ein, sobald der erste Freund beitritt. Gruppenwecker brauchen ein WakeSharp-Konto, damit deine Freunde sehen, dass du wach bist. Sie funktionieren auf iPhone und Android. Was die Gruppe sieht, steht in der [Datenschutzerklärung](privacy)."
   },
   "sharpness": {
     "heading": "Der Wachheitswert",
@@ -86,10 +86,11 @@ export const support = {
   "purchases": {
     "heading": "Käufe und WakeSharp Unbegrenzt",
     "items": [
-      "**WakeSharp Unbegrenzt** ist die ganze App: jede Weck-Mission, dein vollständiger Wachheitsverlauf, Kalenderwecker, Gruppenwecker auf dem iPhone, Schichtrhythmen und Profile sowie jede Lark-Szene und jedes Hintergrundbild. Wenn du neu abonnierst, kannst du den Jahresplan mit **{trialDays} Tagen kostenlos** starten, danach {annual} pro Jahr, oder du wählst den Monatsplan für {monthly} pro Monat, der keine Testphase hat. WakeSharp zeigt keine Werbung.",
+      "**WakeSharp Unbegrenzt** ist die ganze App: jede Weck-Mission, dein vollständiger Wachheitsverlauf, Kalenderwecker, Gruppenwecker, Schichtrhythmen und Profile sowie jede Lark-Szene und jedes Hintergrundbild. Wenn du neu abonnierst, kannst du den Jahresplan mit **{trialDays} Tagen kostenlos** starten, danach {annual} pro Jahr, oder du wählst den Monatsplan für {monthly} pro Monat, der keine Testphase hat. WakeSharp zeigt keine Werbung.",
       "**Der lebenslange Zugang** war ein einmaliger Kauf und bleibt für alle gültig, die ihn gekauft haben: Er verlängert sich nie, und es gibt nichts zu kündigen.",
       "**Einen Kauf wiederherstellen:** Öffne die Kaufseite und tippe auf _Wiederherstellen_. Achte darauf, dass du mit demselben Apple- oder Google-Konto angemeldet bist, mit dem du gekauft hast.",
       "**Kündigen:** [Abos im App Store](apple-subs) oder [Abos bei Google Play](google-subs), jederzeit, auch während der kostenlosen Testphase. Die App zu löschen kündigt kein Abo.",
+      "**Wenn der Zugang endet:** Deine Wecker klingeln nicht mehr, sobald dein Abo oder deine kostenlose Testphase endet. Die App warnt dich auf dem Startbildschirm und per Mitteilung, wenn du Mitteilungen erlaubst. Schließt du wieder ein Abo ab, kommt jeder wiederkehrende Wecker genau so zurück, wie du ihn eingestellt hast. Ist dein Abo aktiv und deine Wecker sind trotzdem aus, öffne die App einmal mit Internetverbindung, damit sie dein Abo prüfen kann.",
       "**Erstattungen** wickeln Apple oder Google ab, nicht wir, aber schreib mir, wenn etwas schiefgegangen ist, und ich helfe, wo ich kann."
     ]
   },

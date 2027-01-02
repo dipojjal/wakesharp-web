@@ -8,7 +8,7 @@ export const home = {
       "accent": "com missões",
       "post": "que garante que você acorde"
     },
-    "lede": "Quando o alarme toca, o WakeSharp passa uma missão para você cumprir: encontre um objeto e escaneie, faça agachamentos ou flexões contados pela câmera do seu iPhone, dê uma caminhada ou resolva algumas contas. Adie o alarme e ele toca de novo em até um minuto, até a missão ser concluída.",
+    "lede": "Quando o alarme toca, o WakeSharp passa uma missão para você cumprir: encontre um objeto e escaneie, faça agachamentos ou flexões contados pela câmera do seu celular, dê uma caminhada ou resolva algumas contas. Adie o alarme e ele toca de novo em até um minuto, até a missão ser concluída.",
     "phoneAlt": "Próximo alarme e resumo da manhã"
   },
   "mission": {
@@ -18,7 +18,7 @@ export const home = {
       "accent": "tiram você da cama",
       "post": ""
     },
-    "lede": "Escolha uma missão abaixo ou coloque até quatro em sequência. Esta é a seleção do iPhone 2.30; o Google Play tem a versão 2.9, então Squats (agachamentos) e Push-ups (flexões) por enquanto são só para iPhone. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes.",
+    "lede": "Escolha uma missão abaixo ou coloque até quatro em sequência. A lista é a mesma no iPhone e no Android. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes.",
     "missions": [
       {
         "name": "Math Problems",
@@ -94,13 +94,13 @@ export const home = {
       },
       {
         "name": "Squats",
-        "kind": "Movimento · iPhone",
+        "kind": "Movimento",
         "body": "Faça agachamentos com rastreamento pela câmera no próprio aparelho.",
         "id": "squats"
       },
       {
         "name": "Push-ups",
-        "kind": "Movimento · iPhone",
+        "kind": "Movimento",
         "body": "Faça flexões sobre o celular no chão, contadas pela câmera.",
         "id": "push_ups"
       },
@@ -140,7 +140,7 @@ export const home = {
     "cards": [
       {
         "title": "Group alarm",
-        "body": "Crie um alarme de grupo pelo botão de mais e envie o link de convite. Ele é ativado quando o primeiro amigo entra, e toda manhã mostra quem levantou, quem adiou e quem ainda está dormindo. Precisa de uma conta no WakeSharp, para que seus amigos vejam que você levantou. Por enquanto só no iPhone: a versão 2.9 do Google Play não tem esse recurso."
+        "body": "Crie um alarme de grupo pelo botão de mais e envie o link de convite. Ele é ativado quando o primeiro amigo entra, e toda manhã mostra quem levantou, quem adiou e quem ainda está dormindo. Precisa de uma conta no WakeSharp, para que seus amigos vejam que você levantou. Funciona no iPhone e no Android."
       }
     ],
     "note": "O convite é um link. O celular que o abre entra no grupo e depois configura o alarme com um toque."
@@ -151,7 +151,7 @@ export const home = {
       "accent": "Nos dois celulares.",
       "post": ""
     },
-    "lede": "O WakeSharp também está no Google Play, onde a versão atual é a 2.9. O canal de áudio, as permissões e os ajustes de bateria são diferentes dos do iPhone, e ela não inclui os recursos mais novos do iPhone citados nesta página. Estas imagens mostram iPhone e Apple Watch, não Android ou Wear OS. Confira no app instalado as missões e os controles disponíveis na sua plataforma. O WakeSharp precisa de {ios} no iPhone, ou {android} no Android. Os apps de relógio precisam de watchOS 26 ou Wear OS 3.",
+    "lede": "O WakeSharp também está no Google Play, com as mesmas missões, os alarmes de grupo e a repetição em 30 segundos. O canal de áudio, as permissões e os ajustes de bateria são diferentes dos do iPhone. Estas imagens mostram iPhone e Apple Watch, não Android ou Wear OS. Confira no app instalado as missões e os controles disponíveis na sua plataforma. O WakeSharp precisa de {ios} no iPhone, ou {android} no Android. Os apps de relógio precisam de watchOS 26 ou Wear OS 3.",
     "watch": "No iPhone, tocar em “I’m up” no Apple Watch adia o alarme do telefone por um minuto. Termine a missão no iPhone para parar as repetições. O relógio precisa estar carregado, conectado e configurado.",
     "account": "Não é preciso ter conta no WakeSharp, exceto para os alarmes de grupo (Group alarm). Entrar com Apple ou Google é opcional e permite salvar alarmes, histórico, preferências e pequenas miniaturas de fotos de referência. A comparação de fotos e o calendário são processados no aparelho. O conteúdo dos eventos fica nele. Consulte a política de privacidade."
   },
@@ -207,7 +207,7 @@ export const home = {
         "Escalas de turno, perfis e quantos alarmes você precisar",
         "A verificação de confiabilidade e todos os toques de alarme",
         "Todas as cenas do Lark, papéis de parede de alarme e comemorações",
-        "Group alarms (alarmes de grupo) no iPhone, e o app de relógio nos dois pulsos",
+        "Group alarms (alarmes de grupo), e o app de relógio nos dois pulsos",
         "Sem anúncios"
       ]
     },
@@ -231,11 +231,11 @@ export const home = {
       },
       {
         "q": "Eu preciso fazer contas às 6 da manhã?",
-        "a": "Escolha uma missão abaixo ou coloque até quatro em sequência. Esta é a seleção do iPhone 2.30; o Google Play tem a versão 2.9, então Squats (agachamentos) e Push-ups (flexões) por enquanto são só para iPhone. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes."
+        "a": "Escolha uma missão abaixo ou coloque até quatro em sequência. A lista é a mesma no iPhone e no Android. Missões de câmera, movimento e voz precisam das permissões e do hardware correspondentes."
       },
       {
         "q": "Dá para trapacear e pular a missão?",
-        "a": "No iPhone, pare ou adie o alarme e ele toca de novo em até 30 segundos, até a missão ser concluída. A versão 2.9 do Google Play toca de novo um minuto depois, por até uma hora. Os controles do telefone continuam funcionando. Um quarto escuro ou uma permissão recusada também nunca troca a missão por uma mais fácil: o app avisa você, ou pede a permissão de novo."
+        "a": "Pare ou adie o alarme e ele toca de novo em até 30 segundos, até a missão ser concluída. Os controles do telefone continuam funcionando. Um quarto escuro ou uma permissão recusada também nunca troca a missão por uma mais fácil: o app avisa você, ou pede a permissão de novo."
       },
       {
         "q": "O que a câmera faz?",

@@ -46,7 +46,7 @@ export const share = {
     intro: `Jemand möchte mit dir zusammen aufwachen.`,
     opening: `Einladung wird geöffnet …`,
     /** Erscheint, sobald der Code im Link geprüft ist. */
-    cta: `Öffne diesen Link auf einem iPhone mit installiertem WakeSharp, um der Gruppe beizutreten. Bei allen klingelt der Wecker zur selben Zeit, auf dem eigenen Telefon, und die Gruppe sieht, wer schon wach ist. Zum Beitreten brauchst du ein WakeSharp-Konto, damit deine Freunde sehen, dass du wach bist. Gruppenwecker gibt es vorerst nur auf dem iPhone: Die Version 2.9 bei Google Play hat sie nicht.`,
+    cta: `Öffne diesen Link auf einem Telefon mit installiertem WakeSharp, um der Gruppe beizutreten. Bei allen klingelt der Wecker zur selben Zeit, auf dem eigenen Telefon, und die Gruppe sieht, wer schon wach ist. Zum Beitreten brauchst du ein WakeSharp-Konto, damit deine Freunde sehen, dass du wach bist. Gruppenwecker funktionieren auf iPhone und Android.`,
     /** Der Button, der den Code an die installierte App übergibt. */
     open: `WakeSharp öffnen`,
     error: `Dieser Link ließ sich nicht lesen. Bitte die Person, die ihn geschickt hat, ihn noch einmal zu schicken oder einen neuen Einladungslink aus der Gruppe zu teilen.`,

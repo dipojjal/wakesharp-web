@@ -1,12 +1,12 @@
 {
-  "releaseNotice": "WakeSharp 2.30 ya está en el App Store. Google Play tiene la versión 2.9, así que algunas funciones descritas aquí por ahora son solo para iPhone. Descarga la última actualización en el App Store o Google Play.",
-  "hero": "Cuando suena tu alarma, WakeSharp te da una misión que completar: busca un objeto y escanéalo, haz sentadillas o flexiones contadas por la cámara de tu iPhone, camina un poco o resuelve unos problemas de matemáticas. Si la pospones, vuelve a sonar en menos de un minuto, hasta que completes la misión.",
+  "releaseNotice": "WakeSharp {iosVersion} ya está en el App Store, y la versión {androidVersion}, en Google Play. Descarga la última actualización en el App Store o Google Play.",
+  "hero": "Cuando suena tu alarma, WakeSharp te da una misión que completar: busca un objeto y escanéalo, haz sentadillas o flexiones contadas por la cámara de tu teléfono, camina un poco o resuelve unos problemas de matemáticas. Si la pospones, vuelve a sonar en menos de un minuto, hasta que completes la misión.",
   "loudTitle": "Empieza con un sonido que se haga notar",
-  "loud": "En el iPhone, Fuerte es una categoría del selector de sonidos. Escucha los tonos y guarda el que quieras para esa alarma. Puedes combinarlo con cualquier misión disponible. Google Play tiene la versión 2.9, que aún no incluye la categoría Fuerte, así que en Android escucha los tonos que ofrece y elige el que más notes.",
+  "loud": "Fuerte es una categoría del selector de sonidos, en iPhone y en Android. Escucha los tonos y guarda el que quieras para esa alarma. Puedes combinarlo con cualquier misión disponible.",
   "volume": "En iPhone, iOS controla el volumen de la alarma del sistema. Un tono Fuerte no cambia ese ajuste. En Android, comprueba el volumen de las alarmas y permite alarmas en No molestar. Prueba el sonido en tu teléfono.",
   "scanTitle": "Levántate, encuéntralo y escanéalo",
   "scan": "Elige un objeto, como una botella, una taza o un lavabo. Cuando suene la alarma, apunta la cámara hacia él. La confirmación verde indica que WakeSharp lo ha reconocido. El reconocimiento se realiza en tu teléfono.",
-  "missionsIntro": "Elige una de estas misiones o pon hasta cuatro en secuencia. Esta es la selección de iPhone 2.30; Google Play tiene la versión 2.9, así que Sentadillas y Flexiones por ahora son solo para iPhone. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.",
+  "missionsIntro": "Elige una de estas misiones o pon hasta cuatro en secuencia. La selección es la misma en iPhone y en Android. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.",
   "hubTitle": "Misiones de alarma para empezar a moverte",
   "hubDescription": "Descubre las misiones, los tonos fuertes, las alarmas de grupo, las alarmas de calendario y los turnos de WakeSharp. Elige una tarea que encaje con tu mañana.",
   "galleryTitle": "WakeSharp por dentro",
@@ -14,14 +14,14 @@
   "open": "Ampliar captura",
   "close": "Cerrar captura",
   "watch": "En iPhone, tocar «Ya estoy despierto» en el Apple Watch retrasa la alarma del teléfono un minuto. Completa la misión en el iPhone para detener las repeticiones. El reloj debe estar cargado, conectado y configurado.",
-  "android": "WakeSharp también está en Google Play, donde la versión actual es la 2.9. Su canal de audio, sus permisos y sus ajustes de batería difieren de los del iPhone, y no incluye las funciones más recientes del iPhone que se mencionan en esta página: Sentadillas, Flexiones, las alarmas de grupo y la repetición a los 30 segundos. Estas imágenes muestran iPhone y Apple Watch, no Android ni Wear OS. Consulta en la app instalada las misiones y los controles disponibles en tu plataforma.",
+  "android": "WakeSharp también está en Google Play, con las mismas misiones, las alarmas de grupo y la repetición a los 30 segundos. Su canal de audio, sus permisos y sus ajustes de batería difieren de los del iPhone. Estas imágenes muestran iPhone y Apple Watch, no Android ni Wear OS. Consulta en la app instalada las misiones y los controles disponibles en tu plataforma.",
   "backup": "No necesitas una cuenta de WakeSharp, salvo para las alarmas de grupo. Iniciar sesión con Apple o Google es opcional y permite guardar alarmas, historial, preferencias y pequeñas miniaturas de fotos objetivo. La comparación de fotos y el calendario se procesan en el dispositivo. Los eventos no salen de él. Consulta la política de privacidad.",
   "deleting": "Desinstalar elimina los datos locales, pero no la copia en la nube ni la suscripción. Elimina la copia desde Ajustes → Cuenta → Eliminar cuenta o desde la página de eliminación de cuenta. Gestiona la suscripción en la tienda.",
   "scoreTitle": "Revisa cómo ha ido tu mañana",
   "score": "La puntuación de agudeza es un resultado diario dentro de la aplicación. Revísala en Logros, junto al historial, las rachas y las insignias, y sigue tu progreso con Lark en Nest. No mide el sueño ni es una evaluación médica. No determina si puedes conducir o trabajar con seguridad.",
   "warmup": "Tu puntuación de Agudeza sale de las misiones que completas cuando suena la alarma. El calentamiento mental aparte no se ofrece en la app actual. Problemas de matemáticas, Parejas de Memoria y Recordar Secuencia son misiones de alarma.",
   "developer": "Soy Dipojjal, el desarrollador de WakeSharp en KineticBit. Quiero que quede claro qué hace la aplicación y qué depende del teléfono. Si algo no se entiende o una alarma falla, el formulario de contacto llega a mí.",
-  "repeat": "En iPhone, si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. La versión 2.9 de Google Play vuelve a sonar un minuto después, durante una hora como máximo. Los controles del teléfono siguen funcionando.",
+  "repeat": "Si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. Los controles del teléfono siguen funcionando.",
   "how": "Cómo usarlo",
   "limits": "Qué comprobar",
   "related": "Explora otras funciones",
@@ -52,7 +52,7 @@
   "features": [
     [
       "Tonos de alarma fuertes",
-      "Elige un tono de la categoría Fuerte en el iPhone y comprueba el volumen y los permisos antes de usar la alarma.",
+      "Elige un tono de la categoría Fuerte y comprueba el volumen y los permisos antes de usar la alarma.",
       [
         "Abre el selector de sonidos de una alarma y elige Fuerte.",
         "Escucha un tono, guárdalo y elige una misión.",
@@ -97,9 +97,9 @@
     ],
     [
       "Alarma para caminar y hacer ejercicio",
-      "Camínalo cuenta pasos reales en tu misión de alarma. Primera Luz pide luz de día. En iPhone, Sentadillas y Flexiones cuentan tus repeticiones con la cámara.",
+      "Camínalo cuenta pasos reales en tu misión de alarma. Primera Luz pide luz de día. Sentadillas y Flexiones cuentan tus repeticiones con la cámara.",
       [
-        "Elige Camínalo y concede el permiso de movimiento que necesita, o elige Sentadillas o Flexiones en iPhone y permite la cámara.",
+        "Elige Camínalo y concede el permiso de movimiento que necesita, o elige Sentadillas o Flexiones y permite la cámara.",
         "Prueba un recorrido corto con el teléfono en la mano o en el bolsillo. Comprueba que los pasos se registran. En Flexiones, deja el teléfono en el suelo y deja que la cámara frontal cuente.",
         "Camina con cuidado cuando suene la alarma. Primera Luz, en cambio, te pide sostener el teléfono a la luz del día."
       ]

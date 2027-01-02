@@ -7,7 +7,7 @@ import { SAFETY_NOTICE, SITE } from '../../config/site';
  */
 export const shell = {
   /** The sitewide meta + OG description; the JSON-LD one reads it too. */
-  siteDescription: "WakeSharp is a loud alarm clock with math, camera, walking and exercise missions, group alarms, calendar alarms and daily scores. 2.30 is on the App Store.",
+  siteDescription: "WakeSharp is a loud alarm clock with math, camera, walking and exercise missions, group alarms, calendar alarms and daily scores. For iPhone and Android.",
   /** The footer strapline. The brand line stays here after it left the hero headline. */
   tagline: SITE.tagline as string,
   /** Minimum OS versions, mirrored from SITE.requirements so the sentence around them translates. */
@@ -58,11 +58,11 @@ export const shell = {
   },
 
   /**
-   * Shown near the store buttons on a localized page whose language the app
-   * itself does not ship in (StoreButtons reads SITE.appLanguages), so the site
-   * never implies an app in, say, Japanese. Name the languages in this locale.
+   * Shown near the store buttons on a localized page whose language the Android
+   * app does not ship in (StoreButtons reads SITE.appLanguages): the iPhone app
+   * speaks it, Android does not yet. Name the languages in this locale.
    */
-  appLanguageNote: `The WakeSharp app is available in English, Spanish, Russian, Turkish, German, French and Arabic.`,
+  appLanguageNote: `The WakeSharp app is available in 45 languages on iPhone. On Android it is in English, Spanish, Russian, Turkish, German, French and Arabic.`,
 
   /**
    * The "As seen on" badge (src/components/PressBadge.astro). The label is the

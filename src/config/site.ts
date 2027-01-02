@@ -5,8 +5,8 @@
  * Google Play since 2026-08-18, both from KineticBit Inc. StoreButtons, the
  * JSON-LD, the Smart App Banner and the footer all read from here, so a store
  * change is a one-file change. Which VERSION each store serves is a separate
- * fact and lives in src/lib/product.ts (RELEASE): checked 2026-11-07, the App
- * Store serves 2.30 and Google Play still 2.9, and the site says both.
+ * fact and lives in src/lib/product.ts (RELEASE). Keep version numbers out of
+ * this file: the description below is the sitewide meta description.
  *
  * The two listing NAMES differ and neither is ours to guess. Verified
  * 2026-09-24: the App Store reads "Loud Alarm Clock - WakeSharp" and Play reads
@@ -45,7 +45,7 @@ export const SITE = {
    * controls always work, so no mission is the only way to stop an alarm.
    */
   description:
-    'WakeSharp is a loud alarm clock with math, camera, walking and exercise missions, group alarms, calendar alarms and daily scores. 2.30 is on the App Store.',
+    'WakeSharp is a loud alarm clock with math, camera, walking and exercise missions, group alarms, calendar alarms and daily scores. For iPhone and Android.',
   url: 'https://wakesharp.app',
   email: 'support@wakesharp.app',
   /** The entity that publishes both apps, and the one named in the legal pages. */
@@ -85,13 +85,26 @@ export const SITE = {
    */
   unlimited: { monthly: '$9.99', annual: '$29.99', trialDays: 7 },
 
+  /** The app's own pages elsewhere, listed as sameAs in the JSON-LD next to the store listings. */
+  profiles: ['https://www.producthunt.com/products/wakesharp'],
+
   /**
-   * The languages the app itself ships in (iOS CFBundleLocalizations and the
-   * Android values-* folders, and the live App Store listing's languages, all
-   * checked 2026-09-24), as this site's locale codes. A localized page in any
-   * other language says which languages the app offers (StoreButtons).
+   * The languages BOTH apps ship in, which are all of Android's (its
+   * locales_config.xml, 2.24), as this site's locale codes. A localized page in
+   * any other language says which languages each app offers (StoreButtons).
    */
   appLanguages: ['en', 'es', 'ru', 'tr', 'de', 'fr', 'ar'],
+
+  /**
+   * The 45 languages the iPhone app ships in since 2.38 (app repo,
+   * tools/i18n/locales.json; the App Store listing agrees, checked 2027-01-01),
+   * as BCP 47 tags. The JSON-LD lists them.
+   */
+  iosAppLanguages: [
+    'en', 'ru', 'de', 'fr', 'tr', 'es', 'ar', 'uk', 'it', 'ca', 'pt-BR', 'pt-PT', 'nl', 'sv', 'da',
+    'nb', 'fi', 'pl', 'cs', 'sk', 'sl', 'hr', 'hu', 'ro', 'el', 'he', 'ur', 'hi', 'mr', 'bn',
+    'pa', 'gu', 'kn', 'ml', 'ta', 'te', 'or', 'id', 'ms', 'vi', 'th', 'ja', 'ko', 'zh-Hans', 'zh-Hant',
+  ],
 
   /** Needed by the Smart App Banner, which takes the bare id and not a URL. */
   appStoreId: '6801198703',
@@ -122,6 +135,8 @@ export const SITE = {
   requirements: { ios: string; android: string };
   unlimited: { monthly: string; annual: string; trialDays: number };
   appLanguages: readonly string[];
+  iosAppLanguages: readonly string[];
+  profiles: readonly string[];
   appStoreId: string;
   stores: { ios: StoreConfig; android: StoreConfig };
 };

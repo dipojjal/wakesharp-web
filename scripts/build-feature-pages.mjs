@@ -47,8 +47,7 @@ const artworkLocale = (code) => (['en', 'es', 'ru', 'tr', 'de', 'fr', 'ar'].incl
  * scripts/import-store.mjs) and the refresh `screens` text that describes it.
  */
 const PAGES = [
-  // updated 2026-11-13: Loud is an iPhone sound category while Google Play serves 2.9.
-  { slug: 'loud-alarm-clock', order: 0, feature: 0, screen: 'tones', missions: [], updated: '2026-11-13', intro: (r) => r.loud, check: (r) => r.volume },
+  { slug: 'loud-alarm-clock', order: 0, feature: 0, screen: 'tones', missions: [], intro: (r) => r.loud, check: (r) => r.volume },
   { slug: 'object-scan-alarm', order: 1, feature: 1, screen: 'scan', missions: ['object_scan'], intro: (r) => r.scan, check: (r) => r.backup },
   { slug: 'math-alarm-clock', order: 2, feature: 2, screen: 'missions', missions: ['math_sprint'], intro: (r) => r.missionsIntro, check: (r) => r.repeat },
   { slug: 'puzzle-alarm-clock', order: 3, feature: 3, screen: 'missions', missions: ['memory_match', 'sequence_recall', 'colour_clash', 'type_quote', 'name_five', 'surprise'], bullets: true, intro: (r) => r.missionsIntro, check: (r) => r.repeat },

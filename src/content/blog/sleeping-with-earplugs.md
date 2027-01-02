@@ -3,6 +3,7 @@ title: "Sleeping With Earplugs: Is It Safe, and Will You Hear Your Alarm?"
 seoTitle: "Sleeping With Earplugs: Safe, and Will You Hear the Alarm?"
 description: "Sleeping with earplugs is safe for most people with clean, well-fitted plugs. The real risks, what they block, and how to be sure you still hear your alarm."
 pubDate: 2026-11-26T18:00:00-05:00
+updatedDate: 2027-01-01T12:00:00-05:00
 heroImage: ../../assets/blog/sleeping-with-earplugs/hero.jpg
 heroImageAlt: "Flat editorial illustration of a person asleep in a guest bed with foam earplugs and a vibrating phone on the nightstand, as sound waves from the hallway fade before reaching them."
 category: tips-and-tricks
@@ -80,7 +81,7 @@ Guest rooms are rarely dark: a streetlight, a hallway nightlight, the glow of so
 
 [WakeSharp](/download) is an alarm app in which each alarm ends with a mission: a few sums, a memory game, real steps, a retaken photo of a spot you chose the night before. It cannot push sound through foam any better than your phone's speaker can, and it does not measure sleep.
 
-On iPhone, the sound picker has a [Loud category](/features/loud-alarm-clock) of tones for alarms that have to stand out: preview a few with the plugs in, keep one you can still hear, then run the test from step 1. A Loud tone does not override your iPhone's alarm volume, which iOS controls, so set that first. On Android, preview the tones the Google Play version offers. On iPhone, WakeSharp alarms ring through Silent mode and Focus once alarm permission is granted. On Android the alarm rings through silent mode, and through Do Not Disturb when Do Not Disturb allows alarms; Total Silence mutes every sound.
+The sound picker has a [Loud category](/features/loud-alarm-clock) of tones for alarms that have to stand out: preview a few with the plugs in, keep one you can still hear, then run the test from step 1. A Loud tone does not override your iPhone's alarm volume, which iOS controls, so set that first. On Android, set the alarm volume first too. On iPhone, WakeSharp alarms ring through Silent mode and Focus once alarm permission is granted. On Android the alarm rings through silent mode, and through Do Not Disturb when Do Not Disturb allows alarms; Total Silence mutes every sound.
 
 Once you hear it, the mission asks for deliberate attention rather than a reflex swipe at a muffled sound. However you quiet the alarm, the morning only counts once the mission is done. Your phone's own controls always work: nothing stops you switching the phone off. No app can promise you will wake up, which is why step 6 stays on the list.
 

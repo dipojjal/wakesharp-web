@@ -6,7 +6,7 @@ import { shell as en } from '../en/shell';
  * strings que em inglês vêm de site.ts entram aqui como texto literal.
  */
 export const shell = {
-  siteDescription: "WakeSharp: despertador alto com missões de cálculo, câmera, caminhada e exercício, alarmes de grupo e de calendário e pontuação diária. 2.30 na App Store.",
+  siteDescription: "WakeSharp: despertador alto com missões de cálculo, câmera, caminhada e exercício, alarmes de grupo e de calendário e pontuação diária. iPhone e Android.",
   tagline: `Acorde afiado. Não só acordado.`,
   requirements: { ios: `iOS 26 ou posterior`, android: `Android 8.0 ou posterior` },
   ogImageAlt: `WakeSharp - acorde afiado, não só acordado.`,
@@ -56,7 +56,7 @@ export const shell = {
    * oferece (StoreButtons lê SITE.appLanguages), como o português, para o site
    * nunca dar a entender que existe um app em português.
    */
-  appLanguageNote: `O app WakeSharp está disponível em inglês, espanhol, russo, turco, alemão, francês e árabe.`,
+  appLanguageNote: `No iPhone, o app WakeSharp está disponível em 45 idiomas, incluindo o português. No Android, está em inglês, espanhol, russo, turco, alemão, francês e árabe.`,
 
   /**
    * O selo "Visto em" (src/components/PressBadge.astro). O rótulo é o literal

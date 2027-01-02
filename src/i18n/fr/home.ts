@@ -8,7 +8,7 @@ export const home = {
       "accent": "à missions",
       "post": "qui s’assure que vous êtes bien réveillé"
     },
-    "lede": "Quand votre alarme sonne, WakeSharp vous donne une mission à accomplir : partez à la recherche d’un objet et scannez-le, faites des squats ou des pompes comptés par la caméra de votre iPhone, marchez un peu ou résolvez quelques calculs. Reportez-la et elle sonne de nouveau en moins d’une minute, jusqu’à ce que la mission soit terminée.",
+    "lede": "Quand votre alarme sonne, WakeSharp vous donne une mission à accomplir : partez à la recherche d’un objet et scannez-le, faites des squats ou des pompes comptés par la caméra de votre téléphone, marchez un peu ou résolvez quelques calculs. Reportez-la et elle sonne de nouveau en moins d’une minute, jusqu’à ce que la mission soit terminée.",
     "phoneAlt": "La prochaine alarme et votre matinée"
   },
   "mission": {
@@ -18,7 +18,7 @@ export const home = {
       "accent": "vous faire lever",
       "post": ""
     },
-    "lede": "Choisissez une mission ci-dessous ou enchaînez-en jusqu’à quatre. Voici la sélection sur iPhone 2.30 ; Google Play a la version 2.9, donc Squats et Pompes sont pour l’instant réservés à l’iPhone. Les missions utilisant la caméra, le mouvement ou la voix demandent les autorisations et le matériel correspondants.",
+    "lede": "Choisissez une mission ci-dessous ou enchaînez-en jusqu’à quatre. La sélection est la même sur iPhone et Android. Les missions utilisant la caméra, le mouvement ou la voix demandent les autorisations et le matériel correspondants.",
     "missions": [
       {
         "name": "Problèmes de maths",
@@ -94,13 +94,13 @@ export const home = {
       },
       {
         "name": "Squats",
-        "kind": "Mouvement · iPhone",
+        "kind": "Mouvement",
         "body": "Faites des squats, suivis par la caméra sur votre appareil.",
         "id": "squats"
       },
       {
         "name": "Pompes",
-        "kind": "Mouvement · iPhone",
+        "kind": "Mouvement",
         "body": "Faites des pompes au-dessus de votre téléphone posé au sol, comptées par la caméra.",
         "id": "push_ups"
       },
@@ -140,7 +140,7 @@ export const home = {
     "cards": [
       {
         "title": "Réveil de groupe",
-        "body": "Créez un réveil de groupe depuis le bouton plus et envoyez le lien d’invitation. Il s’active dès qu’un premier ami rejoint le groupe, et chaque matin il montre qui est debout, qui a reporté et qui dort encore. Il nécessite un compte WakeSharp, pour que vos amis voient que vous êtes debout. Sur iPhone pour l’instant : la version 2.9 de Google Play ne l’a pas."
+        "body": "Créez un réveil de groupe depuis le bouton plus et envoyez le lien d’invitation. Il s’active dès qu’un premier ami rejoint le groupe, et chaque matin il montre qui est debout, qui a reporté et qui dort encore. Il nécessite un compte WakeSharp, pour que vos amis voient que vous êtes debout. Il fonctionne sur iPhone et Android."
       }
     ],
     "note": "L’invitation est un lien. Le téléphone qui l’ouvre rejoint le groupe, puis règle l’alarme d’un geste."
@@ -151,7 +151,7 @@ export const home = {
       "accent": "Sur les deux téléphones.",
       "post": ""
     },
-    "lede": "WakeSharp est aussi sur Google Play, où la version actuelle est la 2.9. Son canal audio, ses autorisations et ses réglages de batterie diffèrent de ceux de l’iPhone, et elle n’inclut pas les fonctions iPhone plus récentes citées sur cette page. Ces images montrent l’iPhone et l’Apple Watch, pas Android ni Wear OS. Consultez les missions et commandes disponibles dans votre application installée. WakeSharp nécessite {ios} sur iPhone, ou {android} sur Android. Les applications de montre nécessitent watchOS 26 ou Wear OS 3.",
+    "lede": "WakeSharp est aussi sur Google Play, avec les mêmes missions, les réveils de groupe et la répétition en 30 secondes. Son canal audio, ses autorisations et ses réglages de batterie diffèrent de ceux de l’iPhone. Ces images montrent l’iPhone et l’Apple Watch, pas Android ni Wear OS. Consultez les missions et commandes disponibles dans votre application installée. WakeSharp nécessite {ios} sur iPhone, ou {android} sur Android. Les applications de montre nécessitent watchOS 26 ou Wear OS 3.",
     "watch": "Sur iPhone, toucher « Je suis debout » sur Apple Watch repousse l’alarme du téléphone d’une minute. Terminez la mission sur l’iPhone pour arrêter les répétitions. La montre doit être chargée, connectée et configurée.",
     "account": "Aucun compte WakeSharp n’est obligatoire, sauf pour les réveils de groupe. Une connexion facultative avec Apple ou Google sauvegarde les alarmes, l’historique, les préférences et de petites vignettes des photos cibles. La comparaison des photos et le calendrier sont traités sur l’appareil. Le contenu des événements y reste. Consultez la politique de confidentialité."
   },
@@ -207,7 +207,7 @@ export const home = {
         "Les rotations d’équipe, les profils et autant d’alarmes que nécessaire",
         "La vérification de fiabilité et toutes les sonneries d’alarme",
         "Toutes les scènes du Lark, tous les fonds d’écran d’alarme et toutes les célébrations",
-        "Les réveils de groupe sur iPhone, et l’application de montre aux deux poignets",
+        "Les réveils de groupe, et l’application de montre aux deux poignets",
         "Sans publicité"
       ]
     },
@@ -231,11 +231,11 @@ export const home = {
       },
       {
         "q": "Dois-je faire des calculs à 6 h du matin ?",
-        "a": "Choisissez une mission ci-dessous ou enchaînez-en jusqu’à quatre. Voici la sélection sur iPhone 2.30 ; Google Play a la version 2.9, donc Squats et Pompes sont pour l’instant réservés à l’iPhone. Les missions utilisant la caméra, le mouvement ou la voix demandent les autorisations et le matériel correspondants."
+        "a": "Choisissez une mission ci-dessous ou enchaînez-en jusqu’à quatre. La sélection est la même sur iPhone et Android. Les missions utilisant la caméra, le mouvement ou la voix demandent les autorisations et le matériel correspondants."
       },
       {
         "q": "Puis-je tricher et sauter la mission ?",
-        "a": "Sur iPhone, arrêtez-la ou reportez-la et elle sonne de nouveau en moins de 30 secondes, jusqu’à ce que votre mission soit terminée. La version 2.9 de Google Play sonne de nouveau une minute plus tard, pendant une heure au maximum. Les commandes du téléphone restent utilisables. Une pièce sombre ou une autorisation refusée ne remplace jamais la mission par une plus facile non plus : l’application vous prévient, ou redemande l’autorisation."
+        "a": "Arrêtez-la ou reportez-la et elle sonne de nouveau en moins de 30 secondes, jusqu’à ce que votre mission soit terminée. Les commandes du téléphone restent utilisables. Une pièce sombre ou une autorisation refusée ne remplace jamais la mission par une plus facile non plus : l’application vous prévient, ou redemande l’autorisation."
       },
       {
         "q": "Que fait l’appareil photo ?",

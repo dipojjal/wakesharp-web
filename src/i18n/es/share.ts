@@ -46,7 +46,7 @@ export const share = {
     intro: `Alguien quiere despertar contigo.`,
     opening: `Abriendo tu invitación…`,
     /** Se muestra cuando el código del enlace es válido. */
-    cta: `Abre este enlace en un iPhone con WakeSharp instalado para unirte al grupo. La alarma de todos suena a la misma hora, cada uno en su teléfono, y el grupo puede ver quién ya se ha levantado. Para unirte necesitas una cuenta de WakeSharp, para que tus amigos vean que te has levantado. Las alarmas de grupo por ahora son solo para iPhone: la versión 2.9 de Google Play no las tiene.`,
+    cta: `Abre este enlace en un teléfono con WakeSharp instalado para unirte al grupo. La alarma de todos suena a la misma hora, cada uno en su teléfono, y el grupo puede ver quién ya se ha levantado. Para unirte necesitas una cuenta de WakeSharp, para que tus amigos vean que te has levantado. Las alarmas de grupo funcionan en iPhone y en Android.`,
     /** El botón que entrega el código a la app instalada. */
     open: `Abrir WakeSharp`,
     error: `No se pudo leer este enlace. Pide a quien te lo envió que lo mande otra vez, o que comparta un enlace de invitación nuevo desde el grupo.`,

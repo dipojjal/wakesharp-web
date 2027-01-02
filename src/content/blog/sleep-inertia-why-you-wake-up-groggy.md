@@ -41,7 +41,7 @@ Sleep inertia does not feel like being tired. It feels like being slightly not t
 - **Worse judgement and arithmetic.** Decisions that feel fine at the time and look odd an hour later.
 - **Clumsiness**: the kettle that overflows, the phone that falls off the nightstand.
 
-In an extreme form, sometimes called sleep drunkenness or confusional arousal, people wake up disoriented, confused or even aggressive for a stretch. That is uncommon and worth mentioning to a clinician if it happens often (more on that in the FAQ below).
+In an extreme form, sometimes called [sleep drunkenness or confusional arousal](/blog/sleep-drunkenness-confusional-arousal), people wake up disoriented, confused or even aggressive for a stretch. That is uncommon and worth mentioning to a clinician if it happens often (more on that in the FAQ below).
 
 ## What causes sleep inertia
 
@@ -58,7 +58,7 @@ Here's the study that should worry anyone who trusts themselves at 6 AM. Researc
 
 That's the core problem with ordinary alarms. Dismissing one is a decision, and it's being made by the version of you with the weakest judgement you'll have all day. Groggy-you will swipe an alarm away without forming a memory of it. Groggy-you sincerely believes the fifth snooze is different from the previous four. You're negotiating with someone who isn't fully there, and *you're* that someone.
 
-Snoozing compounds it. Those nine-minute fragments aren't restorative sleep; they're shallow, broken dozing that can tip you back toward another sleep cycle, so the next alarm catches you descending instead of surfacing. You're not easing into the morning. You're re-running the worst part of it on a loop. (The full accounting is in [what the snooze button really costs](/blog/snooze-button-psychology-cost).)
+Snoozing compounds it. Those [nine-minute](/blog/why-is-snooze-9-minutes) fragments aren't restorative sleep; they're shallow, broken dozing that can tip you back toward another sleep cycle, so the next alarm catches you descending instead of surfacing. You're not easing into the morning. You're re-running the worst part of it on a loop. (The full accounting is in [what the snooze button really costs](/blog/snooze-button-psychology-cost).)
 
 ## How to get rid of sleep inertia (or at least shorten it)
 
@@ -95,7 +95,7 @@ Typically 15 to 60 minutes for the worst of it, with measurable effects up to a 
 
 ### Is sleep inertia a disorder?
 
-Everyday sleep inertia is normal physiology, not a condition. An extreme form (sometimes called sleep drunkenness, with prolonged confusion on waking) can accompany disorders like idiopathic hypersomnia. If waking up feels disabling most days despite adequate sleep, that's worth raising with a clinician; a blog post is not the tool for that job.
+Everyday sleep inertia is normal physiology, not a condition. An extreme form (sometimes called sleep drunkenness, with prolonged confusion on waking) can accompany disorders like idiopathic hypersomnia. If waking up feels disabling most days despite adequate sleep, or you [can't get out of bed](/blog/dysania-cant-get-out-of-bed) at all, that's worth raising with a clinician; a blog post is not the tool for that job.
 
 ### Doesn't coffee fix it instantly?
 

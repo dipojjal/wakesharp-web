@@ -45,7 +45,7 @@ export const share = {
     intro: `Seseorang ingin bangun bersama Anda.`,
     opening: `Membuka undangan Anda…`,
     /** Ditampilkan setelah kode tautannya terbaca dengan benar. */
-    cta: `Group alarm (alarm grup): Buka tautan ini di iPhone yang sudah terpasang WakeSharp untuk bergabung ke grup. Alarm setiap orang berbunyi pada waktu yang sama, di ponsel masing-masing, dan grup bisa melihat siapa yang sudah bangun. Bergabung memerlukan akun WakeSharp, supaya teman Anda bisa melihat bahwa Anda sudah bangun. Alarm grup untuk saat ini hanya ada di iPhone: Google Play versi 2.9 tidak memilikinya.`,
+    cta: `Group alarm (alarm grup): Buka tautan ini di ponsel yang sudah terpasang WakeSharp untuk bergabung ke grup. Alarm setiap orang berbunyi pada waktu yang sama, di ponsel masing-masing, dan grup bisa melihat siapa yang sudah bangun. Bergabung memerlukan akun WakeSharp, supaya teman Anda bisa melihat bahwa Anda sudah bangun. Alarm grup tersedia di iPhone dan Android.`,
     /** Tombol yang menyerahkan kodenya ke aplikasi yang terpasang. */
     open: `Buka WakeSharp`,
     error: `Tautan ini tidak bisa dibaca. Minta pengirimnya mengirim ulang, atau membagikan tautan undangan baru dari grupnya.`,

@@ -16,7 +16,8 @@ import type { EnabledLocale } from '../i18n/config';
  *   or monthly without one. There is no free tier and no Lifetime offer
  *   (claims-matrix.md), so neither appears. `applicationCategory` is one of
  *   the values Google supports and matches the App Store genre (Health &
- *   Fitness); `inLanguage` is the app's own languages, not the page's.
+ *   Fitness); `inLanguage` is the iPhone app's own languages, not the page's;
+ *   `sameAs` ties the app to its store listings and its own pages elsewhere.
  *
  * Still no `aggregateRating`. The ratings live on the stores (one on the App
  * Store as of 2026-09-24), and Google's review-snippet rules forbid marking up
@@ -39,7 +40,7 @@ const live = [
 const orgId = `${SITE.url}/#org`;
 
 /** What Unlimited is, in the App Store description's own words. */
-const UNLIMITED = 'Every wake-up mission, Lark scene, alarm wallpaper, calendar alarm, group alarm (iPhone), profile, rotation and your full Sharpness history. No ads.';
+const UNLIMITED = 'Every wake-up mission, Lark scene, alarm wallpaper, calendar alarm, group alarm, profile, rotation and your full Sharpness history. No ads.';
 
 const graph = [
   {
@@ -68,12 +69,13 @@ const graph = [
     alternateName: ['Loud Alarm Clock - WakeSharp', 'WakeSharp: Loud Alarm Clock'],
     description: shell.siteDescription,
     url: new URL(localePath(locale, '/'), SITE.url).href.replace(/\/$/, ''),
-    inLanguage: [...SITE.appLanguages],
+    inLanguage: [...SITE.iosAppLanguages],
     image: new URL('/og.png', SITE.url).href,
     applicationCategory: 'HealthApplication',
     applicationSubCategory: 'Alarm clock',
     operatingSystem: `${SITE.requirements.ios}, ${SITE.requirements.android}`,
     ...(live.length ? { downloadUrl: live, installUrl: live } : {}),
+    sameAs: [...live, ...SITE.profiles],
     publisher: { '@id': orgId },
     offers: [
       {

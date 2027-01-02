@@ -1,12 +1,12 @@
 {
-  "releaseNotice": "WakeSharp 2.30 ist im App Store. Google Play hat Version 2.9, einige hier beschriebene Funktionen gibt es also vorerst nur auf dem iPhone. Lade das aktuelle Update im App Store oder bei Google Play herunter.",
-  "hero": "Wenn dein Wecker klingelt, gibt dir WakeSharp eine Mission, die du erledigen musst: Spür einen Gegenstand auf und scanne ihn, mach Kniebeugen oder Liegestütze, die dein iPhone mit der Kamera zählt, geh eine Runde oder löse ein paar Rechenaufgaben. Nach dem Schlummern klingelt er innerhalb einer Minute erneut, bis die Mission erledigt ist.",
+  "releaseNotice": "WakeSharp {iosVersion} ist im App Store, Version {androidVersion} bei Google Play. Lade das aktuelle Update im App Store oder bei Google Play herunter.",
+  "hero": "Wenn dein Wecker klingelt, gibt dir WakeSharp eine Mission, die du erledigen musst: Spür einen Gegenstand auf und scanne ihn, mach Kniebeugen oder Liegestütze, die dein Telefon mit der Kamera zählt, geh eine Runde oder löse ein paar Rechenaufgaben. Nach dem Schlummern klingelt er innerhalb einer Minute erneut, bis die Mission erledigt ist.",
   "loudTitle": "Beginne mit einem auffälligen Ton",
-  "loud": "Auf dem iPhone ist Laut eine Kategorie in der Tonauswahl. Höre dir die Töne an und speichere einen für diesen Wecker. Du kannst ihn mit jeder verfügbaren Mission kombinieren. Google Play hat Version 2.9, in der die Kategorie Laut noch fehlt. Höre dir unter Android die angebotenen Töne an und wähle den, den du am deutlichsten wahrnimmst.",
+  "loud": "Laut ist eine Kategorie in der Tonauswahl, auf iPhone und Android. Höre dir die Töne an und speichere einen für diesen Wecker. Du kannst ihn mit jeder verfügbaren Mission kombinieren.",
   "volume": "Auf dem iPhone regelt iOS die Lautstärke des Systemweckers. Ein lauter Ton ändert diese Einstellung nicht. Prüfe auf Android die Weckerlautstärke und erlaube Wecker in Nicht stören. Teste den Ton auf deinem Telefon.",
   "scanTitle": "Aufstehen, finden, scannen",
   "scan": "Wähle etwa eine Flasche, einen Becher oder ein Waschbecken. Richte beim Klingeln die Kamera darauf. Die grüne Bestätigung zeigt, dass WakeSharp das Objekt erkannt hat. Die Erkennung läuft auf deinem Telefon.",
-  "missionsIntro": "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Das ist die Auswahl für iPhone 2.30; Google Play hat Version 2.9, Kniebeugen und Liegestütze gibt es also vorerst nur auf dem iPhone. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.",
+  "missionsIntro": "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Die Auswahl ist auf iPhone und Android gleich. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.",
   "hubTitle": "Weckmissionen, die dich in Bewegung bringen",
   "hubDescription": "Entdecke WakeSharp-Missionen, laute Töne, Gruppenwecker, Kalenderwecker und Schichtrotationen. Wähle eine Aufgabe, die zu deinem Morgen passt.",
   "galleryTitle": "Ein Blick in WakeSharp",
@@ -14,14 +14,14 @@
   "open": "Bild vergrößern",
   "close": "Bild schließen",
   "watch": "Auf dem iPhone verschiebt „Ich bin wach“ auf der Apple Watch den Telefonwecker um eine Minute. Beende die Mission auf dem iPhone, um die Wiederholungen zu stoppen. Die Watch muss geladen, verbunden und eingerichtet sein.",
-  "android": "WakeSharp gibt es auch bei Google Play, dort aktuell als Version 2.9. Audiokanal, Berechtigungen und Akkueinstellungen unterscheiden sich vom iPhone, und die neueren iPhone-Funktionen auf dieser Seite fehlen dort: Kniebeugen, Liegestütze, Gruppenwecker und die Wiederholung nach 30 Sekunden. Diese Bilder zeigen iPhone und Apple Watch, nicht Android oder Wear OS. Prüfe die verfügbaren Missionen und Einstellungen in deiner installierten App.",
+  "android": "WakeSharp gibt es auch bei Google Play, mit denselben Missionen, Gruppenweckern und der Wiederholung nach 30 Sekunden. Audiokanal, Berechtigungen und Akkueinstellungen unterscheiden sich vom iPhone. Diese Bilder zeigen iPhone und Apple Watch, nicht Android oder Wear OS. Prüfe die verfügbaren Missionen und Einstellungen in deiner installierten App.",
   "backup": "Ein WakeSharp-Konto ist nicht nötig, außer für Gruppenwecker. Die freiwillige Anmeldung mit Apple oder Google sichert Wecker, Verlauf, Einstellungen und kleine Vorschaubilder von Fotozielen. Fotoabgleich und Kalenderverarbeitung laufen auf deinem Gerät. Kalenderinhalte bleiben dort. Details stehen in der Datenschutzerklärung.",
   "deleting": "Deinstallieren entfernt lokale Daten, aber weder die optionale Cloud-Sicherung noch dein Abonnement. Lösche die Sicherung unter Einstellungen → Konto → Konto löschen oder auf der Kontolöschseite. Verwalte das Abo separat im Store.",
   "scoreTitle": "Sieh dir deinen Morgen an",
   "score": "Sharpness ist ein täglicher Wert in der App. Sieh ihn dir unter Erfolge an, zusammen mit Verlauf, Serien und Abzeichen, und besuche Lark in Nest. Der Wert ist keine Schlafmessung und keine medizinische Beurteilung. Er sagt nicht, ob du sicher fahren oder arbeiten kannst.",
   "warmup": "Dein Wachheitswert kommt aus den Missionen, die du beim Klingeln abschließt. Das separate mentale Aufwärmen gibt es in der aktuellen App nicht. Rechenaufgaben, Memory und Reihenfolge sind Weckmissionen.",
   "developer": "Ich bin Dipojjal und entwickle WakeSharp bei KineticBit. Mir ist wichtig, klar zu sagen, was die App kann und was vom Telefon abhängt. Wenn etwas unklar ist oder ein Wecker Probleme macht, erreicht mich das Kontaktformular.",
-  "repeat": "Auf dem iPhone klingelt der Wecker nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die Version 2.9 bei Google Play klingelt eine Minute später erneut, bis zu einer Stunde lang. Die eigenen Bedienelemente des Telefons funktionieren weiter.",
+  "repeat": "Der Wecker klingelt nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die eigenen Bedienelemente des Telefons funktionieren weiter.",
   "how": "So funktioniert es",
   "limits": "Darauf solltest du achten",
   "related": "Weitere Funktionen entdecken",
@@ -52,7 +52,7 @@
   "features": [
     [
       "Laute Wecktöne",
-      "Wähle auf dem iPhone einen Ton aus der Kategorie Laut. Prüfe Lautstärke und Berechtigungen, bevor du dich darauf verlässt.",
+      "Wähle einen Ton aus der Kategorie Laut. Prüfe Lautstärke und Berechtigungen, bevor du dich darauf verlässt.",
       [
         "Öffne die Tonauswahl und die Kategorie Laut.",
         "Höre einen Ton an, speichere ihn und wähle eine Mission.",
@@ -97,9 +97,9 @@
     ],
     [
       "Wecker zum Gehen und Trainieren",
-      "Lauf dich wach zählt echte Schritte in der Mission. Erstes Licht will Tageslicht. Auf dem iPhone zählen Kniebeugen und Liegestütze Wiederholungen per Kamera.",
+      "Lauf dich wach zählt echte Schritte in der Mission. Erstes Licht will Tageslicht. Kniebeugen und Liegestütze zählen Wiederholungen per Kamera.",
       [
-        "Wähle Lauf dich wach und erlaube den nötigen Bewegungszugriff, oder wähle auf dem iPhone Kniebeugen oder Liegestütze und erlaube die Kamera.",
+        "Wähle Lauf dich wach und erlaube den nötigen Bewegungszugriff, oder wähle Kniebeugen oder Liegestütze und erlaube die Kamera.",
         "Teste einen kurzen Weg mit dem Telefon in der Hand oder in der Tasche. Prüfe, ob Schritte gezählt werden. Bei Liegestütze legst du das Telefon auf den Boden und lässt die Frontkamera zählen.",
         "Gehe vorsichtig, wenn der Wecker klingelt. Bei Erstes Licht hältst du stattdessen das Telefon ins Tageslicht."
       ]

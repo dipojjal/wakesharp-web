@@ -18,6 +18,7 @@
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { RELEASE } from './lib/product';
 import { z } from 'astro/zod';
 import { CATEGORIES } from './lib/blog-categories';
 import { LOCALE_CODES } from './i18n/config';
@@ -97,7 +98,7 @@ const features = defineCollection({
         lang: z.enum(LOCALE_CODES).default('en'),
         translationOf: z.string().regex(/^[a-z0-9-]+$/),
         updatedDate: z.string(),
-        release: z.literal('2.30'),
+        release: z.literal(RELEASE.version),
         /** The paragraph under the <h1>. */
         lede: z.string().min(1),
         /** Position on the /features hub. */

@@ -44,7 +44,7 @@ export const share = {
     intro: `Biri sizinle birlikte uyanmak istiyor.`,
     opening: `Davetiniz açılıyor…`,
     /** Shown once the link's code checks out. */
-    cta: `Gruba katılmak için bu bağlantıyı WakeSharp yüklü bir iPhone’da açın. Herkesin alarmı aynı saatte, kendi telefonunda çalar ve grup kimin kalktığını görebilir. Katılmak için WakeSharp hesabı gerekir; böylece arkadaşlarınız kalktığınızı görebilir. Grup alarmları şimdilik iPhone’da: Google Play’in 2.9 sürümünde yok.`,
+    cta: `Gruba katılmak için bu bağlantıyı WakeSharp yüklü bir telefonda açın. Herkesin alarmı aynı saatte, kendi telefonunda çalar ve grup kimin kalktığını görebilir. Katılmak için WakeSharp hesabı gerekir; böylece arkadaşlarınız kalktığınızı görebilir. Grup alarmları iPhone’da ve Android’de çalışır.`,
     /** The button that hands the code to the installed app. */
     open: `WakeSharp’ı aç`,
     error: `Bu bağlantı okunamadı. Gönderen kişiden yeniden göndermesini ya da gruptan yeni bir davet bağlantısı paylaşmasını isteyin.`,

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -54,6 +54,15 @@ test('noindex, duplicate-canonical and decoder-shell URLs stay out', () => {
   ]) {
     assert.equal(includeInSitemap(url(path)), false, path);
   }
+});
+
+// Bing, Yandex, Naver and Seznam accept an IndexNow ping only while this file is
+// served at the root and holds its own name. ClicksPal pings with the same key.
+test('the IndexNow key file names itself', () => {
+  const dir = new URL('../../public/', import.meta.url);
+  const keys = readdirSync(dir).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+  assert.equal(keys.length, 1);
+  assert.equal(readFileSync(new URL(keys[0], dir), 'utf8').trim(), keys[0].replace('.txt', ''));
 });
 
 test('robots.txt and the document head advertise /sitemap.xml', () => {
@@ -121,12 +130,8 @@ test('lastmod comes from the built post or feature page, the newest page per ind
     assert.equal(sitemapLastmod(url('/es/features/object-scan-alarm'), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
     assert.equal(sitemapLastmod(url('/features'), dist)?.toISOString(), '2026-11-13T17:00:00.000Z');
     assert.equal(sitemapLastmod(url('/es/features'), dist)?.toISOString(), '2026-11-07T17:00:00.000Z');
-    for (const path of ['/', '/es', '/press']) {
-      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-12-02T17:00:00.000Z', path);
-    }
-    assert.equal(sitemapLastmod(url('/support'), dist)?.toISOString(), '2026-11-13T17:00:00.000Z');
-    for (const path of ['/es/support', '/compare/wakesharp-vs-alarmy']) {
-      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2026-11-07T17:00:00.000Z', path);
+    for (const path of ['/', '/es', '/press', '/support', '/es/support', '/compare/wakesharp-vs-alarmy']) {
+      assert.equal(sitemapLastmod(url(path), dist)?.toISOString(), '2027-01-01T17:00:00.000Z', path);
     }
     assert.equal(sitemapLastmod(url('/about'), dist)?.toISOString(), '2026-10-23T16:00:00.000Z');
     // No recorded date means no lastmod, never a guessed one.

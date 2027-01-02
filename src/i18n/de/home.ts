@@ -8,7 +8,7 @@ export const home = {
       "accent": "Missionen,",
       "post": "der dafür sorgt, dass du aufwachst"
     },
-    "lede": "Wenn dein Wecker klingelt, gibt dir WakeSharp eine Mission, die du erledigen musst: Spür einen Gegenstand auf und scanne ihn, mach Kniebeugen oder Liegestütze, die dein iPhone mit der Kamera zählt, geh eine Runde oder löse ein paar Rechenaufgaben. Nach dem Schlummern klingelt er innerhalb einer Minute erneut, bis die Mission erledigt ist.",
+    "lede": "Wenn dein Wecker klingelt, gibt dir WakeSharp eine Mission, die du erledigen musst: Spür einen Gegenstand auf und scanne ihn, mach Kniebeugen oder Liegestütze, die dein Telefon mit der Kamera zählt, geh eine Runde oder löse ein paar Rechenaufgaben. Nach dem Schlummern klingelt er innerhalb einer Minute erneut, bis die Mission erledigt ist.",
     "phoneAlt": "Nächster Wecker und Morgenübersicht"
   },
   "mission": {
@@ -18,7 +18,7 @@ export const home = {
       "accent": "aus dem Bett holen",
       "post": ""
     },
-    "lede": "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Das ist die Auswahl für iPhone 2.30; Google Play hat Version 2.9, Kniebeugen und Liegestütze gibt es also vorerst nur auf dem iPhone. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.",
+    "lede": "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Die Auswahl ist auf iPhone und Android gleich. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.",
     "missions": [
       {
         "name": "Rechenaufgaben",
@@ -94,13 +94,13 @@ export const home = {
       },
       {
         "name": "Kniebeugen",
-        "kind": "Bewegung · iPhone",
+        "kind": "Bewegung",
         "body": "Mach Kniebeugen, von der Kamera direkt auf deinem Gerät erkannt.",
         "id": "squats"
       },
       {
         "name": "Liegestütze",
-        "kind": "Bewegung · iPhone",
+        "kind": "Bewegung",
         "body": "Mach Liegestütze über deinem Telefon auf dem Boden, gezählt von der Kamera.",
         "id": "push_ups"
       },
@@ -140,7 +140,7 @@ export const home = {
     "cards": [
       {
         "title": "Gruppenwecker",
-        "body": "Erstelle einen Gruppenwecker über den Plus-Button und schick den Einladungslink. Er schaltet sich ein, sobald der erste Freund beitritt, und zeigt jeden Morgen, wer wach ist, wer geschlummert hat und wer noch schläft. Er braucht ein WakeSharp-Konto, damit deine Freunde sehen, dass du wach bist. Vorerst nur auf dem iPhone: Die Version 2.9 bei Google Play hat ihn nicht."
+        "body": "Erstelle einen Gruppenwecker über den Plus-Button und schick den Einladungslink. Er schaltet sich ein, sobald der erste Freund beitritt, und zeigt jeden Morgen, wer wach ist, wer geschlummert hat und wer noch schläft. Er braucht ein WakeSharp-Konto, damit deine Freunde sehen, dass du wach bist. Er funktioniert auf iPhone und Android."
       }
     ],
     "note": "Die Einladung ist ein Link. Das Telefon, das ihn öffnet, tritt der Gruppe bei und stellt den Wecker dann mit einem Tipp ein."
@@ -151,7 +151,7 @@ export const home = {
       "accent": "Beide Telefone.",
       "post": ""
     },
-    "lede": "WakeSharp gibt es auch bei Google Play, dort aktuell als Version 2.9. Audiokanal, Berechtigungen und Akkueinstellungen unterscheiden sich vom iPhone, und die neueren iPhone-Funktionen auf dieser Seite fehlen dort. Diese Bilder zeigen iPhone und Apple Watch, nicht Android oder Wear OS. Prüfe die verfügbaren Missionen und Einstellungen in deiner installierten App. WakeSharp braucht {ios} auf dem iPhone oder {android} auf Android. Die Uhren-Apps brauchen watchOS 26 oder Wear OS 3.",
+    "lede": "WakeSharp gibt es auch bei Google Play, mit denselben Missionen, Gruppenweckern und der Wiederholung nach 30 Sekunden. Audiokanal, Berechtigungen und Akkueinstellungen unterscheiden sich vom iPhone. Diese Bilder zeigen iPhone und Apple Watch, nicht Android oder Wear OS. Prüfe die verfügbaren Missionen und Einstellungen in deiner installierten App. WakeSharp braucht {ios} auf dem iPhone oder {android} auf Android. Die Uhren-Apps brauchen watchOS 26 oder Wear OS 3.",
     "watch": "Auf dem iPhone verschiebt „Ich bin wach“ auf der Apple Watch den Telefonwecker um eine Minute. Beende die Mission auf dem iPhone, um die Wiederholungen zu stoppen. Die Watch muss geladen, verbunden und eingerichtet sein.",
     "account": "Ein WakeSharp-Konto ist nicht nötig, außer für Gruppenwecker. Die freiwillige Anmeldung mit Apple oder Google sichert Wecker, Verlauf, Einstellungen und kleine Vorschaubilder von Fotozielen. Fotoabgleich und Kalenderverarbeitung laufen auf deinem Gerät. Kalenderinhalte bleiben dort. Details stehen in der Datenschutzerklärung."
   },
@@ -207,7 +207,7 @@ export const home = {
         "Schichtrhythmen, Profile und so viele Alarme, wie du brauchst",
         "Die Zuverlässigkeitsprüfung und jeder Alarmton",
         "Jede Lark-Szene, jedes Alarm-Hintergrundbild und jede Feier",
-        "Gruppenwecker auf dem iPhone und die Uhren-App für beide Handgelenke",
+        "Gruppenwecker und die Uhren-App für beide Handgelenke",
         "Keine Werbung"
       ]
     },
@@ -231,11 +231,11 @@ export const home = {
       },
       {
         "q": "Muss ich um 6 Uhr morgens rechnen?",
-        "a": "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Das ist die Auswahl für iPhone 2.30; Google Play hat Version 2.9, Kniebeugen und Liegestütze gibt es also vorerst nur auf dem iPhone. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware."
+        "a": "Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Die Auswahl ist auf iPhone und Android gleich. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware."
       },
       {
         "q": "Kann ich die Mission umgehen?",
-        "a": "Auf dem iPhone klingelt der Wecker nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die Version 2.9 bei Google Play klingelt eine Minute später erneut, bis zu einer Stunde lang. Die eigenen Bedienelemente des Telefons funktionieren weiter. Ein dunkler Raum oder eine verweigerte Berechtigung tauscht die Mission auch nie gegen eine leichtere: Die App warnt dich oder bittet erneut um die Berechtigung."
+        "a": "Der Wecker klingelt nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die eigenen Bedienelemente des Telefons funktionieren weiter. Ein dunkler Raum oder eine verweigerte Berechtigung tauscht die Mission auch nie gegen eine leichtere: Die App warnt dich oder bittet erneut um die Berechtigung."
       },
       {
         "q": "Was macht die Kamera?",

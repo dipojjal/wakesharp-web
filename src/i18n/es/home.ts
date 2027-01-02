@@ -8,7 +8,7 @@ export const home = {
       "accent": "con misiones",
       "post": "que se asegura de que te despiertes"
     },
-    "lede": "Cuando suena tu alarma, WakeSharp te da una misión que completar: busca un objeto y escanéalo, haz sentadillas o flexiones contadas por la cámara de tu iPhone, camina un poco o resuelve unos problemas de matemáticas. Si la pospones, vuelve a sonar en menos de un minuto, hasta que completes la misión.",
+    "lede": "Cuando suena tu alarma, WakeSharp te da una misión que completar: busca un objeto y escanéalo, haz sentadillas o flexiones contadas por la cámara de tu teléfono, camina un poco o resuelve unos problemas de matemáticas. Si la pospones, vuelve a sonar en menos de un minuto, hasta que completes la misión.",
     "phoneAlt": "Tu próxima alarma y el resumen de la mañana"
   },
   "mission": {
@@ -18,7 +18,7 @@ export const home = {
       "accent": "te sacan de la cama",
       "post": ""
     },
-    "lede": "Elige una de estas misiones o pon hasta cuatro en secuencia. Esta es la selección de iPhone 2.30; Google Play tiene la versión 2.9, así que Sentadillas y Flexiones por ahora son solo para iPhone. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.",
+    "lede": "Elige una de estas misiones o pon hasta cuatro en secuencia. La selección es la misma en iPhone y en Android. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes.",
     "missions": [
       {
         "name": "Problemas de matemáticas",
@@ -94,13 +94,13 @@ export const home = {
       },
       {
         "name": "Sentadillas",
-        "kind": "Movimiento · iPhone",
+        "kind": "Movimiento",
         "body": "Haz sentadillas con seguimiento de cámara en el propio dispositivo.",
         "id": "squats"
       },
       {
         "name": "Flexiones",
-        "kind": "Movimiento · iPhone",
+        "kind": "Movimiento",
         "body": "Haz flexiones sobre el teléfono, en el suelo, contadas por la cámara.",
         "id": "push_ups"
       },
@@ -140,7 +140,7 @@ export const home = {
     "cards": [
       {
         "title": "Alarma de grupo",
-        "body": "Crea una alarma de grupo desde el botón de más y envía el enlace de invitación. Se activa cuando se une el primer amigo, y cada mañana muestra quién ya se ha levantado, quién ha pospuesto y quién sigue dormido. Necesita una cuenta de WakeSharp, para que tus amigos vean que te has levantado. Por ahora solo en iPhone: la versión 2.9 de Google Play no la tiene."
+        "body": "Crea una alarma de grupo desde el botón de más y envía el enlace de invitación. Se activa cuando se une el primer amigo, y cada mañana muestra quién ya se ha levantado, quién ha pospuesto y quién sigue dormido. Necesita una cuenta de WakeSharp, para que tus amigos vean que te has levantado. Funciona en iPhone y en Android."
       }
     ],
     "note": "La invitación es un enlace. El teléfono que lo abre se une al grupo y luego configura la alarma con un toque."
@@ -151,7 +151,7 @@ export const home = {
       "accent": "Los dos teléfonos.",
       "post": ""
     },
-    "lede": "WakeSharp también está en Google Play, donde la versión actual es la 2.9. Su canal de audio, sus permisos y sus ajustes de batería difieren de los del iPhone, y no incluye las funciones más recientes del iPhone que se mencionan en esta página. Estas imágenes muestran iPhone y Apple Watch, no Android ni Wear OS. Consulta en la app instalada las misiones y los controles disponibles en tu plataforma. WakeSharp necesita {ios} en iPhone, o {android} en Android. Las apps de reloj necesitan watchOS 26 o Wear OS 3.",
+    "lede": "WakeSharp también está en Google Play, con las mismas misiones, las alarmas de grupo y la repetición a los 30 segundos. Su canal de audio, sus permisos y sus ajustes de batería difieren de los del iPhone. Estas imágenes muestran iPhone y Apple Watch, no Android ni Wear OS. Consulta en la app instalada las misiones y los controles disponibles en tu plataforma. WakeSharp necesita {ios} en iPhone, o {android} en Android. Las apps de reloj necesitan watchOS 26 o Wear OS 3.",
     "watch": "En iPhone, tocar «Ya estoy despierto» en el Apple Watch retrasa la alarma del teléfono un minuto. Completa la misión en el iPhone para detener las repeticiones. El reloj debe estar cargado, conectado y configurado.",
     "account": "No necesitas una cuenta de WakeSharp, salvo para las alarmas de grupo. Iniciar sesión con Apple o Google es opcional y permite guardar alarmas, historial, preferencias y pequeñas miniaturas de fotos objetivo. La comparación de fotos y el calendario se procesan en el dispositivo. Los eventos no salen de él. Consulta la política de privacidad."
   },
@@ -207,7 +207,7 @@ export const home = {
         "Rotaciones de turnos, perfiles y todas las alarmas que necesites",
         "La comprobación de fiabilidad y todos los tonos de alarma",
         "Todas las escenas de Lark, los fondos de alarma y las celebraciones",
-        "Alarmas de grupo en iPhone, y la app de reloj para las dos muñecas",
+        "Alarmas de grupo, y la app de reloj para las dos muñecas",
         "Sin anuncios"
       ]
     },
@@ -231,11 +231,11 @@ export const home = {
       },
       {
         "q": "¿Tengo que hacer cuentas a las 6 de la mañana?",
-        "a": "Elige una de estas misiones o pon hasta cuatro en secuencia. Esta es la selección de iPhone 2.30; Google Play tiene la versión 2.9, así que Sentadillas y Flexiones por ahora son solo para iPhone. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes."
+        "a": "Elige una de estas misiones o pon hasta cuatro en secuencia. La selección es la misma en iPhone y en Android. Las misiones de cámara, movimiento y voz necesitan los permisos y el hardware correspondientes."
       },
       {
         "q": "¿Puedo hacer trampa y saltarme la misión?",
-        "a": "En iPhone, si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. La versión 2.9 de Google Play vuelve a sonar un minuto después, durante una hora como máximo. Los controles del teléfono siguen funcionando. Una habitación a oscuras o un permiso rechazado tampoco cambian la misión por otra más fácil: la app te avisa, o te vuelve a pedir el permiso."
+        "a": "Si la detienes o la pospones, vuelve a sonar en menos de 30 segundos, hasta que completes la misión. Los controles del teléfono siguen funcionando. Una habitación a oscuras o un permiso rechazado tampoco cambian la misión por otra más fácil: la app te avisa, o te vuelve a pedir el permiso."
       },
       {
         "q": "¿Qué hace la cámara?",

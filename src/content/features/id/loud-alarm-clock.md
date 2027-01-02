@@ -1,19 +1,19 @@
 ---
 title: "Nada alarm keras"
 seoTitle: "Nada alarm keras"
-description: "Di iPhone, pilih nada dari kategori Loud dan periksa volume serta izin di ponsel sebelum mengandalkan alarm."
-lede: "Di iPhone, pilih nada dari kategori Loud dan periksa volume serta izin di ponsel sebelum mengandalkan alarm."
+description: "Pilih nada dari kategori Loud dan periksa volume serta izin di ponsel sebelum mengandalkan alarm."
+lede: "Pilih nada dari kategori Loud dan periksa volume serta izin di ponsel sebelum mengandalkan alarm."
 lang: "id"
 translationOf: "loud-alarm-clock"
 order: 0
 missions: []
-updatedDate: "2026-11-13"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/en/tones.webp"
 screenshotAlt: "Kategori Loud dan nada alarm"
 ---
 
-Di iPhone, Loud adalah kategori di pemilih suara alarm. Dengarkan nadanya dan simpan pilihan untuk alarm tersebut. Suara ini bisa dipasangkan dengan misi apa pun yang tersedia. Google Play memiliki versi 2.9, yang belum punya kategori Loud, jadi di Android dengarkan nada yang tersedia dan pilih yang paling mudah Anda sadari.
+Loud adalah kategori di pemilih suara alarm, di iPhone dan Android. Dengarkan nadanya dan simpan pilihan untuk alarm tersebut. Suara ini bisa dipasangkan dengan misi apa pun yang tersedia.
 
 ## Cara menggunakan
 

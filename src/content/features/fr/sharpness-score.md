@@ -7,8 +7,8 @@ lang: "fr"
 translationOf: "sharpness-score"
 order: 8
 missions: []
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/fr/stats.webp"
 screenshotAlt: "Historique et progression"
 ---

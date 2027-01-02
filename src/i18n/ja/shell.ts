@@ -7,7 +7,7 @@ import { shell as en } from '../en/shell';
  */
 export const shell = {
   /** 検索結果で切れないよう90文字前後で、トップページが狙う検索語から始めます。 */
-  siteDescription: "WakeSharpは大きな音と、計算、カメラ、歩行、運動のミッションを組み合わせた目覚ましです。グループアラーム、カレンダーアラーム、毎日のスコアも備え、バージョン2.30をApp Storeで配信中です。",
+  siteDescription: "WakeSharpは大きな音と、計算、カメラ、歩行、運動のミッションを組み合わせた目覚ましです。グループアラーム、カレンダーアラーム、毎日のスコアも備え、iPhoneとAndroidで使えます。",
   tagline: `目覚めるなら、冴えた頭で。ただ起きるだけじゃない。`,
   requirements: { ios: `iOS 26以降`, android: `Android 8.0以降` },
   ogImageAlt: `WakeSharp。目覚めるなら、冴えた頭で。ただ起きるだけじゃない。`,
@@ -58,7 +58,7 @@ export const shell = {
    * （StoreButtons が SITE.appLanguages を読みます）。サイトが日本語版のアプリ
    * があるかのように示唆しないためです。言語名はこのページの言語で書きます。
    */
-  appLanguageNote: `WakeSharpアプリは、英語、スペイン語、ロシア語、トルコ語、ドイツ語、フランス語、アラビア語で利用できます。`,
+  appLanguageNote: `iPhone版のWakeSharpは、日本語を含む45の言語に対応しています。Android版は、英語、スペイン語、ロシア語、トルコ語、ドイツ語、フランス語、アラビア語で利用できます。`,
 
   /**
    * 「As seen on」バッジ（src/components/PressBadge.astro）。ラベルは

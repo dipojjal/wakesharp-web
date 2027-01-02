@@ -7,13 +7,13 @@ lang: "de"
 translationOf: "math-alarm-clock"
 order: 2
 missions: ["math_sprint"]
-updatedDate: "2026-11-07"
-release: "2.30"
+updatedDate: "2027-01-01"
+release: "2.40"
 screenshot: "../../../assets/store/2.29/de/missions.webp"
 screenshotAlt: "Verfügbare Weckmissionen"
 ---
 
-Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Das ist die Auswahl für iPhone 2.30; Google Play hat Version 2.9, Kniebeugen und Liegestütze gibt es also vorerst nur auf dem iPhone. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.
+Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Die Auswahl ist auf iPhone und Android gleich. Kamera, Bewegung und Sprache benötigen passende Berechtigungen und Hardware.
 
 ## So funktioniert es
 
@@ -23,4 +23,4 @@ Wähle eine der folgenden Missionen oder bis zu vier nacheinander. Das ist die A
 
 ## Darauf solltest du achten
 
-Auf dem iPhone klingelt der Wecker nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die Version 2.9 bei Google Play klingelt eine Minute später erneut, bis zu einer Stunde lang. Die eigenen Bedienelemente des Telefons funktionieren weiter.
+Der Wecker klingelt nach Stoppen oder Schlummern innerhalb von 30 Sekunden erneut, bis deine Mission erledigt ist. Die eigenen Bedienelemente des Telefons funktionieren weiter.

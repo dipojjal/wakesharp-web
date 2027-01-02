@@ -69,7 +69,7 @@ Most people trying to fix caffeine start by drinking less, which makes the after
 
 ### 3. Give the afternoon dip what it is actually asking for
 
-The mid-afternoon flatness is a normal feature of the daily rhythm, not proof of a caffeine deficiency. Ten minutes of outdoor daylight, a short walk, a glass of water, or a genuinely short nap earlier in the afternoon all address it without spending your night. None of these feel as decisive as a coffee. That is precisely why the coffee wins, and why deciding in advance beats deciding at 3:20.
+The mid-afternoon flatness is a normal feature of the daily rhythm, not proof of a caffeine deficiency. Ten minutes of outdoor daylight, a short walk, a glass of water, or a genuinely [short nap](/blog/how-long-should-a-nap-be) earlier in the afternoon all address it without spending your night. None of these feel as decisive as a coffee. That is precisely why the coffee wins, and why deciding in advance beats deciding at 3:20.
 
 ### 4. Decaf is not zero, but it is close
 
