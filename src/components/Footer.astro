@@ -24,6 +24,8 @@ interface Props {
 }
 const { pageId, locale, switchTo, fallbackPath, blogHref, ctaLabel, familyPage } = Astro.props;
 const t = getCatalog(locale.code).shell;
+// Single articles are treated like family pages: the footer links /blog, never one article.
+const childPage = familyPage || pageId.startsWith('blog-');
 const href = (p: string): string => localePath(locale, p);
 const year = new Date().getFullYear();
 ---
@@ -85,7 +87,7 @@ const year = new Date().getFullYear();
 
     <div class="mt-8" style="--press-ink: var(--color-night-dim)"><StoreButtons pageId={pageId} placement="footer" localeCode={locale.code} press="compact" label={ctaLabel}/></div>
     {import.meta.env.PUBLIC_POSTHOG_KEY && <button type="button" data-analytics-settings class="mt-6 underline text-sm">{toolCopy(locale.code).settings}</button>}
-    <LanguageList locale={locale} switchTo={switchTo} fallbackPath={fallbackPath} currentAsText={familyPage} />
+    <LanguageList locale={locale} switchTo={switchTo} fallbackPath={fallbackPath} currentAsText={childPage} />
 
     <!--
       The safety notice lives here, on every page, not only inside Terms section 8.
